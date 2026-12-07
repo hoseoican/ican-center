@@ -2000,7 +2000,7 @@ const DEMO = {
  settings:{siteName:'2027년 초등학교 방과후 프로그램 공급사업(소외지역형)', org:'호서대학교 AI·SW교육센터', contact:'담당자 연락처는 운영가이드 확정 후 입력', footZip:'31470', footAddr:'충남 아산시 고속철대로 71', footJibun:'충남 아산시 배방읍 장재리 1781', footNotice:'호서대학교에서 운영하는 모든 사이트의 콘텐츠는 저작권의 보호를 받는 바, 무단 전재, 복사, 배포 등을 금합니다.', footRights:'Copyright © Hoseo University. All rights reserved.'},
  /* 메인 배너: 제목의 [대괄호]는 형광펜 강조, 설명의 [대괄호]는 굵게. 링크는 #메뉴 또는 https:// 주소(새 창) */
  banners:[
-  {order:0,tag:'강사 모집',title:'호서대학교와 함께할\n[방과후 강사]를 찾아요',desc:'[7개 분야 29개] 프로그램을 둘러보고, 마음에 드는 프로그램으로 [강사 신청]을 해 주세요.',btn:'강사 신청하기',link:'#apply',btn2:'프로그램 둘러보기',link2:'#programs',theme:'sky',art:'logo'},
+  {order:0,tag:'강사 모집',title:'호서대학교와 함께할\n[방과후 강사]를 찾아요',get desc(){ return `[${new Set(progs().map(p=>p.field)).size}개 분야 ${progs().length}개] 프로그램을 둘러보고, 마음에 드는 프로그램으로 [강사 신청]을 해 주세요.`; },btn:'강사 신청하기',link:'#apply',btn2:'프로그램 둘러보기',link2:'#programs',theme:'sky',art:'logo'},
   {order:1,tag:'auto',title:'선생님, 이번 달 서류는\n여기서 [한 번에] 끝내세요',desc:'[양식 내려받기]부터 [작성법], [제출], [처리 상태 확인]까지 한 곳에 모았어요. 순서대로 따라오기만 하시면 됩니다.',btn:'강의 후 서류 내기',link:'#post-submit',btn2:'강의 전 서류 내기',link2:'#pre-submit',theme:'rose',art:'folder'},
   {order:2,tag:'매월 마감',title:'매월 [5일]은\n서류 내는 날이에요',desc:'[수업일지]·[출석부]·[인건비 지급 신청서]를 다음 달 5일까지 함께 내 주세요. 늦으면 강사비 지급도 늦어져요.',btn:'제출 가이드 보기',link:'#submit-guide',btn2:'',link2:'',theme:'butter',art:'calendar'},
   {order:3,tag:'강사비 계산기',title:'이번 달 강사비,\n[미리 계산]해 보세요',desc:'[차시]만 넣으면 원천징수를 뺀 예상 입금액이 바로 나와요.',btn:'계산해 보기',link:'#fees',btn2:'',link2:'',theme:'mint',art:'calc'},
@@ -2423,7 +2423,7 @@ QICONS['pre-submit']=`<svg viewBox="0 0 132 118" aria-hidden="true"><defs><linea
   <circle cx="92" cy="88" r="17" fill="url(#qg2)" stroke="#fff" stroke-width="3"/><path d="M92 80v16M84 88h16" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
   <path d="M30 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC93C"/></svg>`;
 const TILES = [
- {r:'programs',t:'프로그램 소개',s:'호서대학교 1학기 프로그램 29개',c:'#2C7BD0',i:'i-grid'},
+ {r:'programs',t:'프로그램 소개',get s(){ return `호서대학교 1학기 프로그램 ${progs().length}개`; },c:'#2C7BD0',i:'i-grid'},
  {r:'apply',t:'강사 신청',s:'분야를 고르고 바로 신청',c:'#E9792A',i:'i-hand'},
  {r:'pre-submit',t:'강의 전 서류',s:'합격 후 내는 서류 5가지',c:'#5B6CD6',i:'i-badge'},
  {r:'post-submit',t:'강의 후 서류',s:'강의를 마치고 내는 서류',c:'#D94452',i:'i-up'},
@@ -3320,7 +3320,10 @@ const PROGS = [{"no": 1, "name": "언플러그드 코딩 놀이", "field": "창�
 const LESSONS = {};
 const PFIELDS=['창의과학','문화예술','체육','교과교육','인문사회','기후환경','학교적응정서'];
 const PFC={'창의과학':'#257de0','문화예술':'#e8622a','체육':'#00a383','교과교육':'#d99400','인문사회':'#dc5f93','기후환경':'#1f8a33','학교적응정서':'#e04446'};
-const progs = () => (D.catalog&&D.catalog.length?D.catalog:PROGS);
+/* 1학기 운영 프로그램 번호: 운영센터 「프로그램」 메뉴의 2027 1학기 목록과 연동(서버 action=progs). 서버가 없거나 응답이 없으면 아래 기본 목록 */
+let TERM1=[5,9,13,22,27,37,40,7,11,35,24,36,21,39];
+const progs = () => { const all=(D.catalog&&D.catalog.length?D.catalog:PROGS); const t=all.filter(p=>TERM1.includes(p.no)); return t.length?t:all; };
+async function loadTerm(){ if(!CONFIG.API_URL) return; try{ const j=await apiGet({action:'progs'}); if(j&&j.ok&&Array.isArray(j.data)&&j.data.length){ const same=j.data.length===TERM1.length&&j.data.every(n=>TERM1.includes(n)); TERM1=j.data.map(Number); if(!same&&['programs','apply','home',''].includes((location.hash||'#home').slice(1).split('?')[0])) render(); } }catch(e){} }
 const progImg = p => p.img || `assets/prog/${p.no}.webp`;
 const gradeHit = (g,want) => { if(want==='all') return true; const m=String(g).match(/(\d)\D+(\d)/); if(!m) return true; const a=+m[1], b=+m[2], [x,y]=want.split('-').map(Number); return a<=y && b>=x; };
 const PG = {f:'전체', g:'all', ai:false, q:''};
@@ -3590,7 +3593,7 @@ function loginBind(px,done){ const f=$('#'+px+'F'); f.onsubmit=async e=>{ e.prev
    AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL}); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n} 선생님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); }
   catch(err){ er.textContent='확인하지 못했어요. 잠시 후 다시 시도해 주세요.'; b.disabled=false; b.textContent='로그인'; } }; }
 function loginGate(el,R){ el.innerHTML=`<div class="lg-gate"><section class="card lg-card"><div class="lg-ic">${buddy('','86')}<span class="lg-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h1 class="pt" style="font-size:28px;margin:6px 0 4px">로그인이 필요해요</h1><p class="lead" style="margin:0 0 18px"><b>${esc(R.label)}</b> 화면은 면접을 거쳐 강사로 확정된 선생님만 볼 수 있어요.</p>${loginForm('lgG')}</section>
-  <aside class="lg-pub"><h2>로그인 없이 볼 수 있어요</h2><a href="#programs" data-go="programs" class="lg-pl" style="--c:#2C7BD0"><span class="nic"><svg class="i"><use href="#i-grid"/></svg></span><span><b>프로그램 소개</b><small>1학기 29개 프로그램</small></span></a><a href="#apply" data-go="apply" class="lg-pl" style="--c:#E9792A"><span class="nic"><svg class="i"><use href="#i-hand"/></svg></span><span><b>강사 신청</b><small>분야를 고르고 바로 신청</small></span></a></aside></div>`;
+  <aside class="lg-pub"><h2>로그인 없이 볼 수 있어요</h2><a href="#programs" data-go="programs" class="lg-pl" style="--c:#2C7BD0"><span class="nic"><svg class="i"><use href="#i-grid"/></svg></span><span><b>프로그램 소개</b><small>1학기 ${progs().length}개 프로그램</small></span></a><a href="#apply" data-go="apply" class="lg-pl" style="--c:#E9792A"><span class="nic"><svg class="i"><use href="#i-hand"/></svg></span><span><b>강사 신청</b><small>분야를 고르고 바로 신청</small></span></a></aside></div>`;
  loginBind('lgG',()=>render()); const c=$('.lg-card',el); c.animate([{opacity:0,transform:'translateY(16px) scale(.98)'},{opacity:1,transform:'none'}],{...spring(220,20)}); $('.lg-lock',el).animate([{transform:'rotate(-18deg) scale(.6)'},{transform:'none'}],{...spring(320,12),delay:200,fill:'backwards'}); setTimeout(()=>$('#lgGN')&&$('#lgGN').focus({preventScroll:true}),120); }
 function authBox(){ let box=$('#authBox'); if(!box){ const m=$('#mode'); box=document.createElement('div'); box.id='authBox'; box.className='auth'; (m?m.parentNode:$('.top')).insertBefore(box,m||null); }
  const u=AUTH.u;
@@ -3986,7 +3989,7 @@ document.addEventListener('click',e=>{
 });
 
 (async()=>{
- await loadContent();
+ await loadContent(); loadTerm();
  const S=D.settings||{};
  if(S.siteName) $('#siteName').innerHTML=esc(S.siteName).replace(/(\([^)]*\))\s*$/,' <em>$1</em>');
  $('#railLogo').src=BADGE; $('#mlogo').src=BADGE; $('#footLogo').src=LOGO;
