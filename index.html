@@ -2208,7 +2208,7 @@ const ROUTES = [
  {id:'write-guide',label:'작성법',icon:'i-pen',c:'#3C8AD9',grp:'guide',auth:true},
  {id:'submit-guide',label:'제출 가이드',icon:'i-route',c:'#26A0A6',grp:'guide',auth:true},
  {id:'fees',label:'강사비',icon:'i-won',c:'#E9792A',grp:'guide',auth:true},
- {id:'forms',label:'자료실',icon:'i-folder',c:'#9A62C6',grp:'guide',auth:true},
+ {id:'forms',label:'자료실',icon:'i-folder',c:'#1F8F86',grp:'guide',auth:true},
  {id:'faq',label:'Q&A',icon:'i-help',c:'#E0608F',auth:true},
  {id:'mypage',label:'마이페이지',icon:'i-user',c:'#3AAE6A',auth:true}
 ];
@@ -2417,10 +2417,10 @@ const QICONS = {
    <ellipse cx="102" cy="78" rx="20" ry="7" fill="#d79a00"/><rect x="82" y="66" width="40" height="12" fill="#F2B400"/><ellipse cx="102" cy="66" rx="20" ry="7" fill="url(#qd2)"/><text x="102" y="70" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="10" fill="#9a6a00">₩</text></g>
   <circle cx="112" cy="40" r="13" fill="url(#qd2)" stroke="#d79a00" stroke-width="2"/><text x="112" y="45" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#9a6a00">₩</text>
   <path d="M110 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC93C"/></svg>`,
- forms: `<svg viewBox="0 0 132 118" aria-hidden="true"><defs><linearGradient id="qe1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C79AF0"/><stop offset="1" stop-color="#8A4FB8"/></linearGradient><linearGradient id="qe2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd69a"/><stop offset="1" stop-color="#2E9E5B"/></linearGradient></defs>
+ forms: `<svg viewBox="0 0 132 118" aria-hidden="true"><defs><linearGradient id="qe1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD3C8"/><stop offset="1" stop-color="#1F8F86"/></linearGradient><linearGradient id="qe2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd69a"/><stop offset="1" stop-color="#2E9E5B"/></linearGradient></defs>
   <path d="M16 34a8 8 0 0 1 8-8h26l10 10h48a8 8 0 0 1 8 8v54a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#7a3fa8"/>
-  <g transform="rotate(-8 50 40)"><rect x="30" y="18" width="46" height="58" rx="6" fill="#fff" stroke="#e7dcf2" stroke-width="2"/><rect x="38" y="28" width="22" height="5" rx="2.5" fill="#d9c3ee"/><rect x="38" y="38" width="30" height="4" rx="2" fill="#efe6f7"/></g>
-  <g transform="rotate(6 80 40)"><rect x="56" y="16" width="46" height="58" rx="6" fill="#fff" stroke="#e7dcf2" stroke-width="2"/><rect x="64" y="26" width="16" height="9" rx="3" fill="#2C7BD0"/><text x="72" y="33" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="6.5" fill="#fff">HWP</text><rect x="64" y="40" width="30" height="4" rx="2" fill="#efe6f7"/></g>
+  <g transform="rotate(-8 50 40)"><rect x="30" y="18" width="46" height="58" rx="6" fill="#fff" stroke="#d6eeea" stroke-width="2"/><rect x="38" y="28" width="22" height="5" rx="2.5" fill="#bfe6e0"/><rect x="38" y="38" width="30" height="4" rx="2" fill="#e3f4f1"/></g>
+  <g transform="rotate(6 80 40)"><rect x="56" y="16" width="46" height="58" rx="6" fill="#fff" stroke="#d6eeea" stroke-width="2"/><rect x="64" y="26" width="16" height="9" rx="3" fill="#2C7BD0"/><text x="72" y="33" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="6.5" fill="#fff">HWP</text><rect x="64" y="40" width="30" height="4" rx="2" fill="#e3f4f1"/></g>
   <path d="M16 52h100v46a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="url(#qe1)"/><path d="M16 52h100v4H16z" fill="#fff" opacity=".25"/>
   <circle cx="98" cy="86" r="17" fill="url(#qe2)" stroke="#fff" stroke-width="3"/><path d="M98 77v15M91 86l7 7 7-7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M112 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC93C"/></svg>`,
@@ -2437,6 +2437,14 @@ QICONS.programs=`<svg viewBox="0 0 132 118" aria-hidden="true"><defs><linearGrad
  <g transform="rotate(7 92 54)"><rect x="70" y="28" width="44" height="56" rx="9" fill="#fff" stroke="#dce7f4" stroke-width="2"/><rect x="76" y="34" width="32" height="22" rx="5" fill="#C9F0DE"/><path d="M80 52l7-8 6 6 4-4 7 6" fill="none" stroke="#2E9E5B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="76" y="62" width="24" height="5" rx="2.5" fill="#cfdcec"/><rect x="76" y="71" width="18" height="4" rx="2" fill="#e6edf5"/></g>
  <rect x="42" y="18" width="48" height="62" rx="10" fill="url(#qp1)"/><rect x="48" y="24" width="36" height="26" rx="6" fill="rgba(255,255,255,.9)"/><path d="M66 29l2.6 5.6 6 .7-4.5 4 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.5-4 6-.7z" fill="#FFC93C"/><rect x="48" y="56" width="28" height="5" rx="2.5" fill="rgba(255,255,255,.85)"/><rect x="48" y="65" width="20" height="4" rx="2" fill="rgba(255,255,255,.55)"/>
  <path d="M108 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC93C"/></svg>`;
+QICONS.classes=`<svg viewBox="0 0 132 118" aria-hidden="true"><defs><linearGradient id="qc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FD1BC"/><stop offset="1" stop-color="#1E9E8A"/></linearGradient><linearGradient id="qc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A8F"/><stop offset="1" stop-color="#E5484D"/></linearGradient></defs>
+ <ellipse cx="64" cy="108" rx="44" ry="5" fill="rgba(30,158,138,.14)"/>
+ <rect x="22" y="22" width="78" height="76" rx="12" fill="#fff" stroke="#d3eee8" stroke-width="2"/><rect x="22" y="22" width="78" height="20" rx="12" fill="url(#qc1)"/><rect x="22" y="34" width="78" height="8" fill="url(#qc1)"/>
+ <rect x="38" y="14" width="6" height="16" rx="3" fill="#178a78"/><rect x="78" y="14" width="6" height="16" rx="3" fill="#178a78"/>
+ <g fill="#e6f5f2"><rect x="32" y="50" width="12" height="10" rx="3"/><rect x="49" y="50" width="12" height="10" rx="3"/><rect x="66" y="50" width="12" height="10" rx="3"/><rect x="83" y="50" width="10" height="10" rx="3"/><rect x="32" y="66" width="12" height="10" rx="3"/><rect x="66" y="66" width="12" height="10" rx="3"/><rect x="83" y="66" width="10" height="10" rx="3"/><rect x="32" y="82" width="12" height="9" rx="3"/><rect x="49" y="82" width="12" height="9" rx="3"/></g>
+ <rect x="49" y="66" width="12" height="10" rx="3" fill="url(#qc1)"/><path d="M52 71l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <g transform="translate(86 70)"><path d="M0 22V9l14-9 14 9v13z" fill="url(#qc2)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="12" width="8" height="10" rx="1.5" fill="#fff"/><path d="M14 -6v6" stroke="#E5484D" stroke-width="2"/><path d="M14 -6h7l-2 2.5 2 2.5h-7" fill="#FFC93C"/></g>
+ <path d="M108 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC93C"/></svg>`;
 QICONS.apply=`<svg viewBox="0 0 132 118" aria-hidden="true"><defs><linearGradient id="qy1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB27A"/><stop offset="1" stop-color="#E9792A"/></linearGradient><linearGradient id="qy2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fdba4"/><stop offset="1" stop-color="#2E9E5B"/></linearGradient></defs>
  <ellipse cx="64" cy="108" rx="42" ry="5" fill="rgba(233,121,42,.13)"/>
  <rect x="30" y="20" width="62" height="80" rx="10" fill="#fff" stroke="#f1dccc" stroke-width="2"/><rect x="48" y="14" width="26" height="12" rx="5" fill="url(#qy1)"/>
@@ -2455,14 +2463,17 @@ QICONS['pre-submit']=`<svg viewBox="0 0 132 118" aria-hidden="true"><defs><linea
 const TILES = [
  {r:'programs',t:'프로그램 소개',get s(){ return `호서대학교 1학기 프로그램 ${progs().length}개`; },c:'#2C7BD0',i:'i-grid'},
  {r:'apply',t:'강사 신청',s:'분야를 고르고 바로 신청',c:'#E9792A',i:'i-hand'},
+ {r:'classes',t:'수업 신청',s:'학교별 수업을 골라 강사로 지원',c:'#1F8F95',i:'i-cal'},
  {r:'pre-submit',t:'강의 전 서류',s:'합격 후 내는 서류 5가지',c:'#5B6CD6',i:'i-badge'},
  {r:'post-submit',t:'강의 후 서류',s:'강의를 마치고 내는 서류',c:'#D94452',i:'i-up'},
  {r:'write-guide',t:'작성법 가이드',s:'서류별로 칸마다 무엇을 쓰는지',c:'#3C8AD9',i:'i-pen'},
  {r:'submit-guide',t:'제출 가이드',s:'언제, 어떤 순서로 내는지',c:'#26A0A6',i:'i-route'},
  {r:'fees',t:'강사비 계산',s:'차시만 넣으면 미리 계산',c:'#F2893A',i:'i-won'},
  {r:'status',t:'제출 조회',s:'검토 상태·보완 요청 확인',c:'#3AAE6A',i:'i-check'},
- {r:'forms',t:'양식 내려받기',s:'최신 양식만 모아 둔 곳',c:'#9A62C6',i:'i-folder'}
+ {r:'forms',t:'양식 내려받기',s:'최신 양식만 모아 둔 곳',c:'#1F8F86',i:'i-folder'}
 ];
+/* 메뉴에 새 화면이 생기면 홈 바로가기 카드에도 자동으로 붙음(홈·마이페이지 제외). 그림이 없으면 메뉴 아이콘으로 */
+ROUTES.filter(r=>r.id&&!['home','mypage','status'].includes(r.id)&&!TILES.some(t=>t.r===r.id)).forEach(r=>TILES.push({r:r.id,t:r.label,s:'바로 가기',c:r.c,i:r.icon}));
 VIEWS.home = el => {
  const openNotice = (param && String(param).startsWith('notice:')) ? +String(param).split(':')[1] : -1;
  const dues = D.schedule.filter(s=>s.type==='마감' && dday(s.date)>=0).sort((a,b)=>String(a.date).localeCompare(b.date));
@@ -2482,7 +2493,7 @@ VIEWS.home = el => {
  </section>
  <section class="quick" id="quick" aria-roledescription="carousel" aria-label="바로가기">
   <div class="qhead"><h2>무엇을 도와드릴까요?</h2><p>카드를 넘기거나 눌러서 바로 이동하세요</p></div>
-  <div class="qstage" id="qstage" tabindex="0">${TILES.map((t,i)=>`<button class="qc" style="--c:${t.c}" data-i="${i}" aria-label="${t.t}: ${t.s}"><span class="chip">${pad(i+1)}</span><span class="ill">${QICONS[t.r]||''}</span><h3>${t.t}</h3><p>${t.s}</p><span class="go">바로 가기<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}</div>
+  <div class="qstage" id="qstage" tabindex="0">${TILES.map((t,i)=>`<button class="qc" style="--c:${t.c}" data-i="${i}" aria-label="${t.t}: ${t.s}"><span class="chip">${pad(i+1)}</span><span class="ill">${QICONS[t.r]||`<svg viewBox="0 0 132 118" aria-hidden="true"><ellipse cx="66" cy="106" rx="40" ry="5" fill="rgba(0,0,0,.06)"/><rect x="30" y="18" width="72" height="80" rx="20" fill="#fff" stroke="#eee" stroke-width="2"/><svg x="44" y="34" width="44" height="44" viewBox="0 0 24 24" class="i" style="color:${t.c}"><use href="#${t.i}"/></svg></svg>`}</span><h3>${t.t}</h3><p>${t.s}</p><span class="go">바로 가기<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}</div>
   <div class="qctl"><button class="nb" id="qPrev" aria-label="이전 카드"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nb" id="qPlay" aria-label="자동 넘김 멈추기"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><div class="qdots" id="qdots">${TILES.map((t,i)=>`<button aria-label="${t.t}"></button>`).join('')}</div><button class="nb" id="qNext" aria-label="다음 카드"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </section>
  <div class="grid g3">
@@ -3298,7 +3309,7 @@ VIEWS['submit-guide'] = el => {
    ${D.docs.map(d=>`<tr><td><strong>${esc(d.name)}</strong></td><td><span class="pill" style="background:${CAT_COLOR[d.category]||'#666'};color:#fff;box-shadow:none">${esc(d.category)}</span></td><td>${esc(d.cycle)}</td><td>${esc(d.due)}</td><td>${esc(d.who)}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="slide" id="s-check"><div class="lab"><span class="part">PART 04</span><h3>제출 전 마지막 확인</h3><p>보완 요청을 줄이는 다섯 가지</p>${buddy('mini')}</div>
    <div class="grid" style="gap:12px">
-    <div class="cards">${[['최신 양식을 썼나요?','i-down','#9A62C6'],['빈칸 없이 채웠나요?','i-list','#3C8AD9'],['학교 확인 서명이 있나요?','i-sign','#26A0A6'],['사진이 흐리거나 잘리지 않았나요?','i-cam','#F2893A'],['주민번호 뒷자리를 가렸나요?','i-shield','#D94452']].map(x=>`<div class="sc" style="--c:${x[2]}"><div class="top2"><h4 style="margin:0">${x[0]}</h4><span class="ico"><svg class="i"><use href="#${x[1]}"/></svg></span></div></div>`).join('')}</div>
+    <div class="cards">${[['최신 양식을 썼나요?','i-down','#1F8F86'],['빈칸 없이 채웠나요?','i-list','#3C8AD9'],['학교 확인 서명이 있나요?','i-sign','#26A0A6'],['사진이 흐리거나 잘리지 않았나요?','i-cam','#F2893A'],['주민번호 뒷자리를 가렸나요?','i-shield','#D94452']].map(x=>`<div class="sc" style="--c:${x[2]}"><div class="top2"><h4 style="margin:0">${x[0]}</h4><span class="ico"><svg class="i"><use href="#${x[1]}"/></svg></span></div></div>`).join('')}</div>
     <div class="sc"><h4>파일 이름은 자동으로 바뀌어요</h4><p style="margin-bottom:8px">어떤 이름으로 올려도 아래 규칙으로 저장되니 고치실 필요 없어요.</p><div class="name-rule">${esc(rule)}</div></div>
    </div></section>
   <div class="actionbar"><span>준비되셨나요? <em>지금 제출</em>해 보세요</span><button class="btn" data-go="write-guide">작성법 먼저 보기</button><button class="btn p" data-go="submit">서류 제출하기</button></div>
