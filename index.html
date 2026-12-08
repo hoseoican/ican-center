@@ -1832,7 +1832,7 @@ body.lp-on{overflow:hidden}
 /* 자세히 */
 .cdv{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px}
 .cdv-bg{position:absolute;inset:0;background:rgba(60,25,30,.28);backdrop-filter:blur(3px)}
-.cdv-c{position:relative;width:min(560px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;border-radius:26px;background:var(--card);box-shadow:0 30px 70px rgba(60,25,30,.25);overflow:hidden;outline:0}
+.cdv-c{position:relative;width:min(1000px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;border-radius:26px;background:var(--card);box-shadow:0 30px 70px rgba(60,25,30,.25);overflow:hidden;outline:0}
 .cdv-face{flex:none;position:relative;overflow:hidden;padding:20px 22px 18px;background:radial-gradient(120% 100% at 30% 0%,color-mix(in srgb,var(--fc) 28%,#fff),color-mix(in srgb,var(--fc) 12%,#fff) 75%)}
 .cdv-face .ccd-blob{width:190px;height:190px;right:-50px;bottom:-70px}
 .cdv-x{position:absolute;right:14px;top:14px;z-index:2;width:36px;height:36px;border:0;border-radius:12px;background:rgba(255,255,255,.75);display:grid;place-items:center;cursor:pointer}
@@ -1840,7 +1840,18 @@ body.lp-on{overflow:hidden}
 .cdv-x:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
 .cdv-pg{position:relative;margin:10px 0 2px;font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.15;color:color-mix(in srgb,var(--fc) 62%,#2a1416)}
 .cdv-sch{position:relative;margin:0;font-size:14px;font-weight:700;color:#4a3b3d}
-.cdv-b{overflow:auto;padding:16px 22px 6px;overscroll-behavior:contain}
+.cdv-b{position:relative;overflow:auto;padding:18px 24px 8px;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}
+.cdv-m{min-width:0}
+.cdv-pi{position:sticky;top:0;align-self:start;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 9%,#fff),#fff 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fc) 22%,#EEE4E5);display:grid;gap:12px}
+.cdv-pil{justify-self:start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--fc) 16%,#fff);color:color-mix(in srgb,var(--fc) 70%,#2a1416)}
+.cdv-pi h3{margin:0;font-family:var(--disp);font-weight:400;font-size:22px;line-height:1.25;color:color-mix(in srgb,var(--fc) 60%,#2a1416);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cdv-ai{font-family:var(--sans,inherit);font-style:normal;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#E3F3F6;color:#16707A}
+.cdv-alias{margin-top:-8px;font-size:12px;color:#8A7B7D;font-weight:600}
+.cdv-pd{margin:0;font-size:14.5px;line-height:1.65;color:#3f3133}
+.cdv-pm{padding:11px 13px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px #F0E4E5}.cdv-pm b{display:block;font-size:12.5px;color:color-mix(in srgb,var(--fc) 65%,#2a1416);margin-bottom:3px}.cdv-pm p{margin:0;font-size:13.5px;line-height:1.6;color:#4a3b3d}
+.cdv-kw{display:flex;flex-wrap:wrap;gap:6px}.cdv-kw span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff;color:#5b4a4c;box-shadow:inset 0 0 0 1px #EEDFE0}
+.cdv-fl b{display:block;font-size:12.5px;color:#4a3b3d;margin-bottom:6px}.cdv-fl ol{margin:0;padding:0;list-style:none;display:grid;gap:4px;position:relative}.cdv-fl li{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:baseline;font-size:13px;line-height:1.45;color:#3f3133}.cdv-fl li span{font-size:11.5px;font-weight:800;color:color-mix(in srgb,var(--fc) 65%,#2a1416)}.cdv-fl li em{font-style:normal;color:#3f3133;font-weight:600;background:none;padding:0}.cdv-fl small{display:block;margin-top:6px;font-size:12px;color:#8A7B7D}
+@media (max-width:820px){.cdv-b{grid-template-columns:1fr}.cdv-pi{position:static}}
 .cdv-g{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
 .cdv-g>div{display:grid;gap:3px;min-width:0}
 .cdv-g span{font-size:11.5px;color:var(--mute);font-weight:700}
@@ -1854,7 +1865,7 @@ body.lp-on{overflow:hidden}
 .cdv-warn.cl{background:#FDEEE6;color:#B2461A}
 .cdv-ft{padding:14px 22px 20px}
 .cdv-ft .btn{width:100%;height:48px;font-size:15.5px}
-@media (max-width:560px){.ccg{grid-template-columns:1fr 1fr;gap:10px}.ccd-pg{font-size:19px}.ccd-face{min-height:150px;padding:12px}.ccd-body,.ccd-ft{padding-left:12px;padding-right:12px}.cdv{padding:0;align-items:end}.cdv-c{border-radius:24px 24px 0 0;max-height:92dvh}.cdv-g{grid-template-columns:1fr}}
+@media (max-width:560px){.ccg{grid-template-columns:1fr 1fr;gap:10px}.ccd-pg{font-size:19px}.ccd-face{min-height:150px;padding:12px}.ccd-body,.ccd-ft{padding-left:12px;padding-right:12px}.cdv{padding:0;align-items:end}.cdv-c{border-radius:24px 24px 0 0;max-height:92dvh}.cdv-g{grid-template-columns:1fr}.cdv-b{grid-template-columns:1fr;padding:16px 18px 6px}.cdv-pi{position:static}}
 .cl-tb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 16px}
 .cl-tb .pgv-seg small{font-size:11px;opacity:.7;margin-left:3px}
 .cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -3755,13 +3766,27 @@ function cardTilt(el){ if(matchMedia('(pointer:coarse)').matches) return; let tx
  el.addEventListener('pointermove',e=>{ const r=el.getBoundingClientRect(); tx=((e.clientX-r.left)/r.width-.5)*10; ty=-((e.clientY-r.top)/r.height-.5)*8; go(); });
  el.addEventListener('pointerleave',()=>{ tx=0; ty=0; go(); }); }
 /* 수업 카드 → 자세히 (카드에서 커지는 모달) */
+const HUB_INFO={"디저트 공방": {"no": 19}, "꿈꾸는 파티시에": {"no": 21}, "뷰티 공방": {"no": 18}, "도전! 스내그 골프": {"no": 24}, "코딩으로 배우는 한국사": {"no": 35}, "리틀 금융 CEO": {"no": 36}, "문해력 논술 토론": {"no": 29}, "논리 스피치": {"no": 42}, "디지털 치어리딩": {"full": "AI 댄스 치어리딩", "ai": true, "d": "치어리딩 기본 동작과 팀 대형을 익히고 AI 동작 인식으로 내 동작을 확인하며 응원 공연을 완성하는 수업", "m": "음악에 맞춘 신체 활동으로 체력·리듬감을 기르고 팀 공연으로 협동심 향상", "k": ["치어리딩", "리듬", "대형 만들기", "AI 동작 인식", "팀 공연"]}, "레고 사이언스": {"full": "상상톡톡 레고사이언스", "ai": false, "d": "레고 부품으로 기어·도르래·지렛대 같은 과학 원리를 직접 만들어 보며 탐구하는 수업", "m": "손으로 만들고 움직여 보며 과학 개념을 이해하고 탐구·설명하는 힘을 기름", "k": ["레고", "기어", "도르래", "지렛대", "과학 탐구"]}, "레고 잉글리시": {"full": "Can-do LEGO English", "ai": false, "d": "레고로 장면을 만들고 그 장면을 영어 문장으로 설명·대화하는 놀이형 영어 수업", "m": "만들기와 말하기를 함께 해 영어 표현을 자연스럽게 반복하고 자신감을 키움", "k": ["레고", "영어 말하기", "Can-Do 문장", "역할 대화"]}, "힐링 베이킹": {"full": "마음 행복 쿠킹 클래스", "ai": false, "d": "오븐 없이 만드는 간단한 베이킹·쿠킹으로 마음을 나누고 함께 먹는 즐거움을 경험하는 수업", "m": "요리 과정에서 성취감과 정서 안정을 얻고, 나누기 활동으로 관계 기술을 익힘", "k": ["베이킹", "쿠킹", "정서 안정", "나눔", "위생·안전"]}, "스토리 체육": {"full": "AI 액션 스토리움", "ai": true, "d": "이야기 속 주인공이 되어 미션을 몸으로 해결하는 스토리형 체육 수업", "m": "놀이와 이야기로 기본 움직임을 익혀 운동을 어려워하는 학생도 즐겁게 참여", "k": ["스토리 체육", "기본 움직임", "미션 놀이", "협동"]}, "상상메이커": {"full": "상상메이커", "ai": false, "d": "생활 속 불편함을 찾아 아이디어를 내고 간단한 공구·키트로 나만의 발명품을 만드는 메이커 수업", "m": "생각→설계→제작→발표 과정을 거치며 창의적 문제 해결력과 성취감 향상", "k": ["메이커", "발명", "만들기", "문제 해결"]}, "AI 자율주행": {"full": "AI 자율주행", "ai": true, "d": "자율주행 자동차 키트를 조립하고 센서·AI 인식 코딩으로 스스로 길을 찾아가는 차를 만드는 수업", "m": "센서·코딩·AI가 실제 기술에서 어떻게 쓰이는지 체험하며 미래 기술 이해와 안전 의식 함양", "k": ["자율주행", "센서", "코딩", "AI 인식", "교통 안전"]}, "자원순환 만들기": {"full": "자원순환 만들기", "ai": false, "d": "버려지는 재료를 새 물건으로 바꾸는 업사이클링 만들기로 자원순환을 배우는 수업", "m": "분리배출·재활용을 직접 해 보며 환경 문제를 내 일로 받아들이는 습관 형성", "k": ["업사이클링", "분리배출", "자원순환", "환경"]}, "애니톡! 일본어": {"full": "애니톡! 일본어", "ai": false, "d": "애니메이션 장면과 노래로 히라가나와 인사·자기소개 등 생활 일본어를 익히는 수업", "m": "친숙한 콘텐츠로 흥미를 붙여 외국어와 다른 문화에 대한 관심을 넓힘", "k": ["히라가나", "생활 일본어", "인사·자기소개", "일본 문화"]}, "초급 생활 중국어": {"full": "초급 생활 중국어", "ai": false, "d": "병음과 성조부터 시작해 인사·숫자·물건 사기 같은 생활 중국어를 말해 보는 수업", "m": "게임과 역할극으로 반복 말하기를 해 처음 배우는 학생도 부담 없이 참여", "k": ["병음·성조", "생활 중국어", "역할극", "중국 문화"]}};
+function progInfo(name){ const h=HUB_INFO[name]; let p=null;
+ if(h&&h.no) p=PROGS.find(x=>x.no===h.no); else if(!h) p=PROGS.find(x=>x.name===name);
+ if(p) return {full:p.name,no:p.no,ai:p.ai,d:p.content,m:p.merit,k:PKEYS[p.no]||[],L:LESSONS[p.no]||[],grade:p.grade};
+ return h?{full:h.full,ai:h.ai,d:h.d,m:h.m,k:h.k||[],L:[]}:null; }
+function progAside(c){ const P=progInfo(c.prog);
+ if(!P) return `<aside class="cdv-pi"><span class="cdv-pil">프로그램 소개</span><h3>${esc(c.prog)}</h3><p class="cdv-pd">학교에서 요청한 <b>${esc(c.field)}</b> 분야 수업이에요. 자세한 수업 내용은 배정 뒤 운영진이 안내해 드려요.</p></aside>`;
+ return `<aside class="cdv-pi" aria-label="프로그램 소개"><span class="cdv-pil">프로그램 소개</span>
+  <h3>${esc(P.full)}${P.ai?'<em class="cdv-ai">AI 활용</em>':''}</h3>${P.full!==c.prog?`<small class="cdv-alias">늘봄허브 이름 · ${esc(c.prog)}</small>`:''}
+  <p class="cdv-pd">${esc(P.d)}</p>
+  <div class="cdv-pm"><b>수업 포인트</b><p>${esc(P.m)}</p></div>
+  ${P.k.length?`<div class="cdv-kw">${P.k.slice(0,6).map(k=>`<span>#${esc(k)}</span>`).join('')}</div>`:''}
+  ${P.L.length?`<div class="cdv-fl"><b>수업 흐름</b><ol>${P.L.slice(0,5).map(l=>`<li><span class="num">${esc(l.t)}</span><em>${esc(String(l.title).replace(/\s*\/\s*/g,' '))}</em></li>`).join('')}</ol>${P.L.length>5?`<small>그 밖에 ${P.L.length-5}개 단원이 더 있어요</small>`:''}</div>`:''}
+ </aside>`; }
 function clsDetail(c,st,from,opt={}){ const w=document.createElement('div'); w.className='cdv'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label',`${c.school} ${c.prog}`);
  const days=(c.sched||[]); const {ap,clash,soft}=st;
  w.innerHTML=`<div class="cdv-bg"></div><section class="cdv-c" style="--fc:${PFC[c.field]||'#8A99A3'}" tabindex="-1">
   <div class="cdv-face"><span class="ccd-blob" aria-hidden="true"></span><button type="button" class="cdv-x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
    <div class="ccd-top"><span class="ccd-f">${esc(c.field)}${c.sub&&c.sub!==c.field?` · ${esc(c.sub)}`:''}</span>${c.type&&c.type!=='학교'?`<span class="ccd-b">${esc(c.type)}</span>`:''}${c.rural?'<span class="ccd-b ru">도서벽지</span>':''}</div>
    <h2 class="cdv-pg">${esc(c.prog)}</h2><p class="cdv-sch">${esc(c.school)} · ${esc(c.area||'')}</p></div>
-  <div class="cdv-b">
+  <div class="cdv-b"><div class="cdv-m">
    <div class="cdv-g"><div><span>수업 일정</span><b>${days.map(([d,a,b])=>`<em>${d} <span class="num">${a}–${b}</span></em>`).join('')||'협의'}</b></div>
     <div><span>운영 기간</span><b class="num">${c.s?`${md2(c.s)} – ${md2(c.e)}`:'기간 협의'}</b></div>
     <div><span>학급 · 인원</span><b><span class="num">${c.ncls}</span>학급 · 학급당 <span class="num">${c.n}</span>명</b></div>
@@ -3772,20 +3797,19 @@ function clsDetail(c,st,from,opt={}){ const w=document.createElement('div'); w.c
     <div><span>지원 마감</span><b class="num">${c.due?md2(c.due):'—'}</b></div></div>
    ${c.req&&c.req.length?`<div class="cdv-rq"><b>학교 요청사항</b><ul>${c.req.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
    ${clash?`<p class="cdv-warn cl">이미 배정된 <b>${esc(clash.school)} ${esc(clash.prog)}</b> 수업과 시간이 겹쳐 지원할 수 없어요.</p>`:soft&&!ap?`<p class="cdv-warn">지원한 <b>${esc(soft.school)} ${esc(soft.prog)}</b> 수업과 시간이 겹쳐요. 둘 다 배정되면 한 곳만 할 수 있어요.</p>`:''}
-  </div>
   <form class="cdv-ap" id="cdvAp" ${opt.apply?'':'hidden'} novalidate><h3>지원서</h3>
    ${c.roles.length>1?`<div class="cdv-row"><span class="cdv-lb" id="cdvRl">신청 역할</span><div class="ap-seg" id="cdvR" role="group" aria-labelledby="cdvRl">${c.roles.map((r,i)=>`<button type="button" data-v="${r}" aria-pressed="${i===0}">${r}</button>`).join('')}</div></div>`:`<p class="cl-role">신청 역할 · <b>${esc(c.roles[0])}</b></p>`}
    <div class="cdv-row"><label class="cdv-lb" for="cdvM">학교·운영진에게 남길 말 <small>(선택)</small></label><textarea id="cdvM" rows="3" maxlength="300" placeholder="비슷한 수업 경험, 이동 가능 여부 등을 적어 주세요…"></textarea></div>
    <label class="cdv-ck"><input type="checkbox" id="cdvC1"><span><b>위 일정·기간·장소·학교 요청사항을 모두 확인했어요</b></span></label>
    <label class="cdv-ck"><input type="checkbox" id="cdvC2"><span><b>모든 회차(${c.ses}차시${c.ncls>1?` × ${c.ncls}학급`:''})에 빠짐없이 참여할게요</b><small>배정된 뒤 결강하면 학교 수업에 큰 어려움이 생겨요. 피치 못할 사정은 미리 알려 주세요.</small></span></label>
-   <p class="lg-err" id="cdvE" role="alert" aria-live="polite"></p></form>
+   <p class="lg-err" id="cdvE" role="alert" aria-live="polite"></p></form></div>${progAside(c)}</div>
   <div class="cdv-ft">${ap?`<span class="ccd-st ${ap.status==='배정 확정'?'ok':ap.status==='미선정'?'no':''}">${ap.status==='신청함'?'지원 완료 · 운영진이 확인하고 있어요':esc(ap.status)}</span>`:clash?'<span class="ccd-st cl">지원할 수 없는 수업이에요</span>':`<button type="button" class="btn p" id="cdvGo">${opt.apply?'지원서 제출하기':'이 수업에 지원하기'}</button>`}</div></section>`;
  document.body.appendChild(w); const card=$('.cdv-c',w), bg=$('.cdv-bg',w);
  const r0=from?from.getBoundingClientRect():null, r1=card.getBoundingClientRect();
  if(r0){ const sx=r0.width/r1.width, sy=r0.height/r1.height; card.style.transformOrigin='0 0'; card.animate([{transform:`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${sx},${sy})`,borderRadius:'22px',opacity:.6},{transform:'none',opacity:1}],{...spring(260,24)}); }
  else card.animate([{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'none'}],{...spring(260,22)});
  bg.animate([{opacity:0},{opacity:1}],{duration:220});
- $$a('.cdv-g>div,.cdv-rq,.cdv-warn,.cdv-ft',card).forEach((n,i)=>n.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{...spring(260,22),delay:120+i*30,fill:'backwards'}));
+ $$a('.cdv-g>div,.cdv-rq,.cdv-warn,.cdv-pi,.cdv-ft',card).forEach((n,i)=>n.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{...spring(260,22),delay:120+i*30,fill:'backwards'}));
  setTimeout(()=>card.focus(),40);
  const close=()=>{ document.removeEventListener('keydown',key,true); const r2=from&&document.contains(from)?from.getBoundingClientRect():null, r3=card.getBoundingClientRect();
   const an=card.animate(r2?[{transform:'none',opacity:1},{transform:`translate(${r2.left-r3.left}px,${r2.top-r3.top}px) scale(${r2.width/r3.width},${r2.height/r3.height})`,opacity:0}]:[{opacity:1},{opacity:0,transform:'scale(.96)'}],{duration:240,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
