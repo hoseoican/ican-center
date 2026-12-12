@@ -571,6 +571,10 @@ p,li{text-wrap:pretty}
 .ftag.lt{color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.12)}
 .lbl{font-weight:700;font-size:15px}
 .pp{position:relative}
+.sp-pop[hidden]{display:none!important}
+.pp-note{margin:2px 4px 6px;padding:8px 10px;border-radius:10px;background:var(--card2);font-size:13px;color:var(--mute)}
+.pp-opt[hidden],.pp-grp[hidden]{display:none!important}
+
 .sp-pop{padding:0;display:flex;flex-direction:column;max-height:380px;overflow:hidden}
 .sp-qw{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex:none}.sp-qw .i{width:18px;height:18px;color:var(--mute);fill:none;stroke:currentColor;stroke-width:2}
 .sp-q,.sp-q:focus{flex:1;border:0!important;box-shadow:none!important;height:34px!important;padding:0!important;border-radius:0!important;background:transparent!important;font:inherit;font-size:15px;outline:none;min-width:0;color:var(--ink)}
@@ -2765,7 +2769,13 @@ async function loadSchools(){ if(SCHOOLS) return SCHOOLS; let L=[];
  if(!L.length){ try{ const O=await openClasses(); const m={}; (O||[]).forEach(c=>{ if(!c.school) return; const o=m[c.school]=m[c.school]||{school:c.school,area:c.area||'',progs:[]}; if(c.prog&&!o.progs.includes(c.prog)) o.progs.push(c.prog); }); L=Object.values(m).sort((a,b)=>a.school.localeCompare(b.school,'ko')); }catch(e){} }
  SCHOOLS=L; return L; }
 const spNk=v=>String(v||'').replace(/\[[^\]]*\]/g,'').replace(/[\s·・]/g,'');
-function spSync(){ const b=$('#spBtn'), v=($('#f-school')||{}).value||''; if(!b) return; b.innerHTML=v?`<span class="pp-name">${esc(v)}</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`:`<span class="pp-ph">학교를 골라 주세요</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`; }
+/* 고른 학교에 맞는 프로그램만 보이게 (학교 목록에 프로그램이 없거나 맞는 게 없으면 전체) */
+function ppFilter(){ const pop=$('#pp-pop'), pb=$('#f-prog'); if(!pop||!pb||!$('#spBtn')) return null; const v=($('#f-school')||{}).value||'', x=(SCHOOLS||[]).find(y=>y.school===v);
+ const want=x?new Set(x.progs.map(spNk)):null, O=[...pop.querySelectorAll('.pp-opt')], ok=want&&O.some(o=>want.has(spNk(o.dataset.v)));
+ O.forEach(o=>{ o.hidden=!!ok&&!want.has(spNk(o.dataset.v)); }); pop.querySelectorAll('.pp-grp').forEach(g=>{ const n=[...g.querySelectorAll('.pp-opt')].filter(o=>!o.hidden).length; g.hidden=!n; const sm=g.querySelector('.pp-gh small'); if(sm) sm.textContent=n+'개'; });
+ let note=pop.querySelector('.pp-note'); if(ok){ if(!note){ note=document.createElement('p'); note.className='pp-note'; pop.prepend(note); } note.textContent=`${v}에서 하는 프로그램만 보여요`; } else if(note) note.remove();
+ return ok?O.filter(o=>!o.hidden):null; }
+function spSync(){ const b=$('#spBtn'), v=($('#f-school')||{}).value||''; if(!b) return; ppFilter(); b.innerHTML=v?`<span class="pp-name">${esc(v)}</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`:`<span class="pp-ph">학교를 골라 주세요</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`; }
 function initSchoolPicker(){ const btn=$('#spBtn'), pop=$('#spPop'), list=$('#spList'), q=$('#spQ'), hid=$('#f-school'); if(!btn) return; let act=-1;
  const opts=()=>[...list.querySelectorAll('.pp-opt')];
  const setAct=i=>{ const o=opts(); if(!o.length) return; act=(i+o.length)%o.length; o.forEach((x,j)=>x.classList.toggle('act',j===act)); o[act].scrollIntoView({block:'nearest'}); };
@@ -2778,13 +2788,15 @@ function initSchoolPicker(){ const btn=$('#spBtn'), pop=$('#spPop'), list=$('#sp
  const open=async()=>{ pop.hidden=false; btn.setAttribute('aria-expanded','true'); $('#spk').classList.add('open'); q.value=''; draw(); setTimeout(()=>q.focus({preventScroll:true}),20); if(SCHOOLS===null){ await loadSchools(); if(!pop.hidden) draw(); } const o=opts(), si=o.findIndex(x=>x.getAttribute('aria-selected')==='true'); if(si>=0) setAct(si); };
  const close=(f=true)=>{ pop.hidden=true; btn.setAttribute('aria-expanded','false'); $('#spk').classList.remove('open'); if(f) btn.focus(); };
  const choose=o=>{ const v=o.dataset.v; hid.value=v; hid.dispatchEvent(new Event('input')); spSync(); close();
-  const x=(SCHOOLS||[]).find(y=>y.school===v), pb=$('#f-prog');
-  if(x&&x.progs.length&&pb&&!pb.dataset.v){ const C=x.progs.map(p=>programsSorted().find(c=>spNk(c.name)===spNk(p))).filter(Boolean); if(C.length===1){ setPicker(C[0].name,C[0].field); pb.dispatchEvent(new Event('pp-change')); } } };
+  const pb=$('#f-prog'), L=ppFilter(); if(!pb||!L) return;
+  const cur0=pb.dataset.v, okCur=L.some(o=>o.dataset.v===cur0);
+  if(L.length===1&&cur0!==L[0].dataset.v){ setPicker(L[0].dataset.v,L[0].dataset.f); pb.dispatchEvent(new Event('pp-change')); }
+  else if(cur0&&!okCur){ setPicker('',''); pb.dispatchEvent(new Event('pp-change')); } };
  btn.onclick=()=>pop.hidden?open():close(false);
  q.oninput=draw;
  q.onkeydown=e=>{ if(e.key==='ArrowDown'){ e.preventDefault(); setAct(act+1); } else if(e.key==='ArrowUp'){ e.preventDefault(); setAct(act-1); } else if(e.key==='Enter'){ e.preventDefault(); const o=opts(); if(o[act]) choose(o[act]); else if(o.length===1) choose(o[0]); } else if(e.key==='Escape'){ e.preventDefault(); close(); } };
  document.addEventListener('pointerdown',e=>{ if(!pop.hidden&&!e.target.closest('#spk')) close(false); });
- spSync(); loadSchools(); }
+ spSync(); loadSchools().then(()=>spSync()); }
 
 function setPicker(prog, field){
  const btn=$('#f-prog'); if(!btn) return; btn.dataset.v=prog||''; btn.dataset.f=field||'';
@@ -2795,7 +2807,7 @@ function setPicker(prog, field){
 /* 프로그램 고르기: 버튼을 누르면 분야별 목록이 열리고, 방향키·Enter·Esc로도 고를 수 있음 */
 function initProgramPicker(){
  const btn=$('#f-prog'), pop=$('#pp-pop'); if(!btn) return;
- const opts=()=>[...pop.querySelectorAll('.pp-opt')]; let act=-1;
+ const opts=()=>[...pop.querySelectorAll('.pp-opt')].filter(x=>!x.hidden); let act=-1;
  const setAct=i=>{ const o=opts(); if(!o.length) return; act=(i+o.length)%o.length; o.forEach((x,j)=>x.classList.toggle('act',j===act)); pop.setAttribute('aria-activedescendant',o[act].id); o[act].scrollIntoView({block:'nearest'}); };
  const open=()=>{ pop.hidden=false; btn.setAttribute('aria-expanded','true'); $('#pp').classList.add('open'); const o=opts(); const s=o.findIndex(x=>x.getAttribute('aria-selected')==='true'); setAct(s<0?0:s); pop.focus({preventScroll:true}); };
  const close=(focusBtn=true)=>{ pop.hidden=true; btn.setAttribute('aria-expanded','false'); $('#pp').classList.remove('open'); if(focusBtn) btn.focus(); };
