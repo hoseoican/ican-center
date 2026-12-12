@@ -3001,21 +3001,22 @@ function drawSubmit(){
  SUB.picked=SUB.phase==='pre'?D.docs.filter(d=>phaseOf(d)==='pre').map(d=>d.id):postDocs().map(d=>d.id); if(SUB.step===2) SUB.step=3;
  const f = $('#sf'); const I = SUB.info;
  if(SUB.step===1){
+  const SPK=`<div class="fld"><span class="lbl" id="f-school-l">학교</span><input type="hidden" id="f-school" name="school" value="${esc(SUB.phase==='pre'?(SUB.info.school||''):'')}">
+     <div class="pp sp" id="spk"><button type="button" class="pp-btn" id="spBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-school-l spBtn"><span class="pp-ph">학교를 골라 주세요</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="pp-pop sp-pop" id="spPop" hidden><div class="sp-qw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="sp-q" id="spQ" type="search" placeholder="학교 이름 검색…" aria-label="학교 검색" autocomplete="off"></div><div id="spList" role="listbox" aria-labelledby="f-school-l" tabindex="-1"></div></div></div></div>`;
   const PPK=`   <div class="fld"><span class="lbl" id="f-prog-l">${SUB.phase==="pre"?"지원 프로그램":"프로그램"}</span>
     <div class="pp" id="pp"><button type="button" class="pp-btn" id="f-prog" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-prog-l f-prog" data-v="${esc(I.prog||'')}" data-f="${esc(I.field||'')}">${I.prog?`${fieldTag(I.field||(programsSorted().find(p=>p.name===I.prog)||{}).field||'')}<span class="pp-name">${esc(I.prog)}</span>`:'<span class="pp-ph">프로그램을 골라 주세요</span>'}<svg class="i chev2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
      <div class="pp-pop" id="pp-pop" role="listbox" aria-labelledby="f-prog-l" tabindex="-1" hidden>${FIELDS.map(f=>{const items=programsSorted().filter(p=>p.field===f.name); if(!items.length) return ''; return `<div class="pp-grp" role="group" aria-label="${esc(f.name)}"><div class="pp-gh">${fieldTag(f.name)}<small>${items.length}개</small></div>${items.map(p=>`<div class="pp-opt" role="option" id="pp-${esc(p.i)}" data-v="${esc(p.name)}" data-f="${esc(p.field)}" aria-selected="${p.name===I.prog}" style="--fb:${fieldOf(p.field).bg}"><i class="pp-dot"></i><span>${esc(p.name)}</span><svg class="i pp-ck" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>`).join('')}</div>`}).join('')}</div></div></div>`;
   f.innerHTML = `<div class="row2">
    <div class="fld"><label for="f-name">이름</label><input id="f-name" name="name" value="${esc(I.name)}" autocomplete="name"></div>
    <div class="fld"><label for="f-phone">연락처</label><input id="f-phone" name="tel" type="tel" value="${esc(I.phone)}" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678…"></div>
-   ${SUB.phase==="pre"?PPK:""}
+   ${SUB.phase==="pre"?SPK+PPK:""}
    <div class="fld"><span class="lbl" id="f-role-l">역할</span><div class="rolepick" role="radiogroup" aria-labelledby="f-role-l">${[['주강사','수업을 맡아 진행해요','M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z'],['보조강사','주강사를 도와 함께해요','M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16.5 11a3 3 0 1 0 0-6M21.5 20a5.5 5.5 0 0 0-4-5.3']].map(([o,s,ic])=>`<label><input type="radio" name="f-role-r" value="${o}" ${(I.role||'주강사')===o?'checked':''}><span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ic}"/></svg></i><b>${o}</b><small>${s}</small></span></label>`).join('')}</div><input type="hidden" id="f-role" value="${esc(I.role||'주강사')}"></div>
   </div>
   ${SUB.phase==="post"?`<fieldset class="as" id="asBox"><legend class="lbl">수업한 학교 <small>한 달에 여러 학교에 갔다면 학교를 추가하세요 · 최대 10곳</small></legend>
    <div class="as-tabs" id="asTabs" role="tablist" aria-label="학교"></div>
    <div class="as-ed" id="asEd"><div class="row2">
-    <div class="fld"><span class="lbl" id="f-school-l">학교</span><input type="hidden" id="f-school" name="school">
-     <div class="pp sp" id="spk"><button type="button" class="pp-btn" id="spBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-school-l spBtn"><span class="pp-ph">학교를 골라 주세요</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="pp-pop sp-pop" id="spPop" hidden><div class="sp-qw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="sp-q" id="spQ" type="search" placeholder="학교 이름 검색…" aria-label="학교 검색" autocomplete="off"></div><div id="spList" role="listbox" aria-labelledby="f-school-l" tabindex="-1"></div></div></div></div>
+    ${SPK}
     ${PPK}</div>
     <button type="button" class="as-del" id="asDel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>이 학교 빼기</span></button>
    </div>
@@ -3055,10 +3056,10 @@ function drawSubmit(){
    const uniq=a=>[...new Set(a.filter(Boolean))];
    let assign=post?CD.assigns().filter(x=>x.school||x.prog||ses.some(s=>s.a===x.id)):[];
    const used=post?assign.filter(x=>ses.some(s=>s.a===x.id)):[];
-   const info = {name:v('name'),phone:v('phone'),school:post?uniq(used.map(x=>x.school)).join(', '):(SUB.info.school||''),prog:post?uniq(used.map(x=>x.prog)).join(', '):(pb.dataset.v||''),field:post?uniq(used.map(x=>x.field)).join(', '):(pb.dataset.f||''),role:v('role'),assign,sessions:ses,month:ses.length?ses[0].date.slice(0,7):ymd(new Date()).slice(0,7)};
+   const info = {name:v('name'),phone:v('phone'),school:post?uniq(used.map(x=>x.school)).join(', '):($('#f-school')?$('#f-school').value:(SUB.info.school||'')),prog:post?uniq(used.map(x=>x.prog)).join(', '):(pb.dataset.v||''),field:post?uniq(used.map(x=>x.field)).join(', '):(pb.dataset.f||''),role:v('role'),assign,sessions:ses,month:ses.length?ses[0].date.slice(0,7):ymd(new Date()).slice(0,7)};
    const nmA=x=>x.school||`학교 ${CD.assigns().findIndex(y=>y.id===x.id)+1}`;
-   const miss = [['name','이름'],['phone','연락처']].concat(post?[]:[['prog','프로그램']]).filter(([k])=>!info[k]).map(x=>x[1]);
-   if(miss.length) return $('#err').textContent = miss.length===1&&miss[0]==='프로그램' ? '프로그램을 골라 주세요.' : miss.join(', ') + '을(를) 입력하거나 골라 주세요.';
+   const miss = [['name','이름'],['phone','연락처']].concat(post?[]:[['school','학교'],['prog','프로그램']]).filter(([k])=>!info[k]).map(x=>x[1]);
+   if(miss.length) return $('#err').textContent = miss.length===1&&(miss[0]==='프로그램'||miss[0]==='학교') ? `${miss[0]}을(를) 골라 주세요.` : miss.join(', ') + '을(를) 입력하거나 골라 주세요.';
    if(post){
     const noName=assign.find(x=>!x.school), noProg=assign.find(x=>!x.prog), noDate=assign.find(x=>!ses.some(s=>s.a===x.id));
     if(!ses.length) return $('#err').textContent='수업한 날짜를 달력에서 하나 이상 골라 주세요.';
@@ -3148,7 +3149,7 @@ async function sendAll(){
    btn.textContent=`올리는 중… ${i+1}/${jobs.length}`;
    const {id,a,file}=jobs[i]; const d=docById(id);
    if(CONFIG.API_URL){
-    const ses=SUB.phase==='post'?(SUB.info.sessions||[]):[]; const j=await apiPost({action:'submit',no,...SUB.info,sessions:undefined,phase:SUB.phase==='pre'?'강의 전':'강의 후',school:SUB.phase==='post'?(a?a.school:SUB.info.school):'',...(a?{prog:a.prog,field:a.field}:{}),classDates:ses.map(s=>`${s.date} ${s.start}~${s.end}`+((SUB.info.assign||[]).length>1?` ${s.school}(${s.prog})`:'')).join(' / '),classCount:ses.length,docId:id,docName:d.name,fileName:file.name,mimeType:file.type||'application/octet-stream',file:await toB64(file)});
+    const ses=SUB.phase==='post'?(SUB.info.sessions||[]):[]; const j=await apiPost({action:'submit',no,...SUB.info,sessions:undefined,phase:SUB.phase==='pre'?'강의 전':'강의 후',school:a?a.school:(SUB.info.school||''),...(a?{prog:a.prog,field:a.field}:{}),classDates:ses.map(s=>`${s.date} ${s.start}~${s.end}`+((SUB.info.assign||[]).length>1?` ${s.school}(${s.prog})`:'')).join(' / '),classCount:ses.length,docId:id,docName:d.name,fileName:file.name,mimeType:file.type||'application/octet-stream',file:await toB64(file)});
     if(!j.ok) throw new Error(j.error==='NOT_REGISTERED' ? '등록된 강사 정보와 맞지 않아요. 이름과 연락처를 다시 확인하거나 담당자에게 문의해 주세요.' : (j.error||'업로드 실패'));
    } else await new Promise(r=>setTimeout(r,450));
    bar.querySelector('i').style.width=((i+1)/jobs.length*100)+'%';
