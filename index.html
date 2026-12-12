@@ -571,6 +571,14 @@ p,li{text-wrap:pretty}
 .ftag.lt{color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.12)}
 .lbl{font-weight:700;font-size:15px}
 .pp{position:relative}
+.sp-pop{padding:0;display:flex;flex-direction:column;max-height:380px;overflow:hidden}
+.sp-qw{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex:none}.sp-qw .i{width:18px;height:18px;color:var(--mute);fill:none;stroke:currentColor;stroke-width:2}
+.sp-q,.sp-q:focus{flex:1;border:0!important;box-shadow:none!important;height:34px!important;padding:0!important;border-radius:0!important;background:transparent!important;font:inherit;font-size:15px;outline:none;min-width:0;color:var(--ink)}
+#spList{overflow-y:auto;overscroll-behavior:contain;padding:6px;flex:1}
+#spList .pp-opt{--fb:#F6D5D8;align-items:center;min-height:46px;padding:6px 10px}
+#spList .pp-opt span{display:grid;gap:1px}.sp-pg{font-size:12px;color:var(--mute);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-msg{margin:0;padding:18px 12px;text-align:center;color:var(--mute);font-size:14px;line-height:1.6}
+
 .pp-btn{display:flex;align-items:center;gap:10px;width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card2);padding:0 12px 0 12px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s}
 .pp-btn:focus-visible,.pp.open .pp-btn{border-color:var(--pri);box-shadow:0 0 0 3px var(--redt);outline:none}
 .pp-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
@@ -2665,7 +2673,7 @@ const CD = (()=>{
   $('#asEd').style.setProperty('--sc',SCH_COLORS[cur().c]);
  };
  const pick=id=>{ if(id===act) return; act=id; editing=null; folded.delete(id); const c=cur();
-  $('#f-school').value=c.school||''; setPicker(c.prog,c.field); $('#tStart').value=c.tStart; $('#tEnd').value=c.tEnd;
+  $('#f-school').value=c.school||''; spSync(); setPicker(c.prog,c.field); $('#tStart').value=c.tStart; $('#tEnd').value=c.tEnd;
   drawTabs(); drawTime(); drawCal(); drawList(); const ed=$('#asEd'); ed.classList.remove('sw'); void ed.offsetWidth; ed.classList.add('sw'); };
  const add=()=>{ if(A.length>=MAX_SCH) return; const used=new Set(A.map(x=>x.c)); const c=SCH_COLORS.findIndex((_,i)=>!used.has(i));
   const id=Math.max(0,...A.map(x=>x.id))+1; const base=cur();
@@ -2727,7 +2735,7 @@ const CD = (()=>{
    A=(assign&&assign.length?assign:[{id:1,c:0,school:'',prog:'',field:'',tStart:'14:00',tEnd:'15:20'}]).map((x,i)=>({id:x.id||i+1,c:x.c??i,school:x.school||'',prog:x.prog||'',field:x.field||'',tStart:x.tStart||'14:00',tEnd:x.tEnd||'15:20'}));
    act=A[0].id; editing=null;
    sel=new Map((prev||[]).map(s=>[sk(s.date,s.a||A[0].id),{start:s.start,end:s.end,custom:!!s.custom}]));
-   const c=cur(); $('#f-school').value=c.school; setPicker(c.prog,c.field); $('#tStart').value=c.tStart; $('#tEnd').value=c.tEnd;
+   const c=cur(); $('#f-school').value=c.school; spSync(); setPicker(c.prog,c.field); $('#tStart').value=c.tStart; $('#tEnd').value=c.tEnd;
    $('#f-school').oninput=e=>{ cur().school=e.target.value.trim(); drawTabs(); };
    $('#f-prog').addEventListener('pp-change',()=>{ const b=$('#f-prog'); cur().prog=b.dataset.v; cur().field=b.dataset.f; drawTabs(); });
    $('#asDel').onclick=del;
@@ -2750,6 +2758,34 @@ const CD = (()=>{
  };
 })();
 /* 프로그램 고르기 단추에 값 넣기 (학교를 바꿀 때) */
+/* 학교 고르기: 관리자가 정한 학교 목록(서버의 '학교목록' 탭, 없으면 '매칭 시트')에서 스크롤·검색으로 고름 */
+let SCHOOLS=null;
+async function loadSchools(){ if(SCHOOLS) return SCHOOLS; let L=[];
+ if(CONFIG.API_URL){ try{ const j=await apiGet({action:'schools'}); if(j&&j.ok) L=j.data||[]; }catch(e){} }
+ if(!L.length){ try{ const O=await openClasses(); const m={}; (O||[]).forEach(c=>{ if(!c.school) return; const o=m[c.school]=m[c.school]||{school:c.school,area:c.area||'',progs:[]}; if(c.prog&&!o.progs.includes(c.prog)) o.progs.push(c.prog); }); L=Object.values(m).sort((a,b)=>a.school.localeCompare(b.school,'ko')); }catch(e){} }
+ SCHOOLS=L; return L; }
+const spNk=v=>String(v||'').replace(/\[[^\]]*\]/g,'').replace(/[\s·・]/g,'');
+function spSync(){ const b=$('#spBtn'), v=($('#f-school')||{}).value||''; if(!b) return; b.innerHTML=v?`<span class="pp-name">${esc(v)}</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`:`<span class="pp-ph">학교를 골라 주세요</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`; }
+function initSchoolPicker(){ const btn=$('#spBtn'), pop=$('#spPop'), list=$('#spList'), q=$('#spQ'), hid=$('#f-school'); if(!btn) return; let act=-1;
+ const opts=()=>[...list.querySelectorAll('.pp-opt')];
+ const setAct=i=>{ const o=opts(); if(!o.length) return; act=(i+o.length)%o.length; o.forEach((x,j)=>x.classList.toggle('act',j===act)); o[act].scrollIntoView({block:'nearest'}); };
+ const draw=()=>{ const t=spNk(q.value), L=(SCHOOLS||[]).filter(x=>!t||spNk(x.school).includes(t)||spNk(x.area).includes(t)), v=hid.value;
+  if(SCHOOLS===null){ list.innerHTML='<p class="sp-msg">학교 목록을 불러오는 중…</p>'; return; }
+  if(!SCHOOLS.length){ list.innerHTML='<p class="sp-msg">아직 등록된 학교가 없어요. 담당자에게 문의해 주세요.</p>'; return; }
+  const by={}; L.forEach(x=>{ const k=x.area||'학교'; (by[k]=by[k]||[]).push(x); }); const keys=Object.keys(by);
+  list.innerHTML=L.length?keys.map(k=>`<div class="pp-grp" role="group" aria-label="${esc(k)}">${keys.length>1?`<div class="pp-gh"><b>${esc(k)}</b><small>${by[k].length}곳</small></div>`:''}${by[k].map((x,i)=>`<div class="pp-opt" role="option" id="sp-${esc(k)}-${i}" data-v="${esc(x.school)}" aria-selected="${x.school===v}"><i class="pp-dot"></i><span>${esc(x.school)}${x.progs.length?`<small class="sp-pg">${x.progs.map(p=>esc(p.replace(/^\s*\[[^\]]*\]\s*/,''))).join(' · ')}</small>`:''}</span><svg class="i pp-ck" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>`).join('')}</div>`).join(''):'<p class="sp-msg">찾는 학교가 없어요. 목록에 없으면 담당자에게 알려 주세요.</p>';
+  act=-1; opts().forEach(o=>o.onclick=()=>choose(o)); };
+ const open=async()=>{ pop.hidden=false; btn.setAttribute('aria-expanded','true'); $('#spk').classList.add('open'); q.value=''; draw(); setTimeout(()=>q.focus({preventScroll:true}),20); if(SCHOOLS===null){ await loadSchools(); if(!pop.hidden) draw(); } const o=opts(), si=o.findIndex(x=>x.getAttribute('aria-selected')==='true'); if(si>=0) setAct(si); };
+ const close=(f=true)=>{ pop.hidden=true; btn.setAttribute('aria-expanded','false'); $('#spk').classList.remove('open'); if(f) btn.focus(); };
+ const choose=o=>{ const v=o.dataset.v; hid.value=v; hid.dispatchEvent(new Event('input')); spSync(); close();
+  const x=(SCHOOLS||[]).find(y=>y.school===v), pb=$('#f-prog');
+  if(x&&x.progs.length&&pb&&!pb.dataset.v){ const C=x.progs.map(p=>programsSorted().find(c=>spNk(c.name)===spNk(p))).filter(Boolean); if(C.length===1){ setPicker(C[0].name,C[0].field); pb.dispatchEvent(new Event('pp-change')); } } };
+ btn.onclick=()=>pop.hidden?open():close(false);
+ q.oninput=draw;
+ q.onkeydown=e=>{ if(e.key==='ArrowDown'){ e.preventDefault(); setAct(act+1); } else if(e.key==='ArrowUp'){ e.preventDefault(); setAct(act-1); } else if(e.key==='Enter'){ e.preventDefault(); const o=opts(); if(o[act]) choose(o[act]); else if(o.length===1) choose(o[0]); } else if(e.key==='Escape'){ e.preventDefault(); close(); } };
+ document.addEventListener('pointerdown',e=>{ if(!pop.hidden&&!e.target.closest('#spk')) close(false); });
+ spSync(); loadSchools(); }
+
 function setPicker(prog, field){
  const btn=$('#f-prog'); if(!btn) return; btn.dataset.v=prog||''; btn.dataset.f=field||'';
  btn.innerHTML = prog ? `${fieldTag(field||(programsSorted().find(p=>p.name===prog)||{}).field||'')}<span class="pp-name">${esc(prog)}</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>` : `<span class="pp-ph">프로그램을 골라 주세요</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
@@ -2956,7 +2992,9 @@ function drawSubmit(){
   ${SUB.phase==="post"?`<fieldset class="as" id="asBox"><legend class="lbl">수업한 학교 <small>한 달에 여러 학교에 갔다면 학교를 추가하세요 · 최대 10곳</small></legend>
    <div class="as-tabs" id="asTabs" role="tablist" aria-label="학교"></div>
    <div class="as-ed" id="asEd"><div class="row2">
-    <div class="fld"><label for="f-school">학교</label><input id="f-school" name="school" autocomplete="off" placeholder="예: ○○초등학교…"></div>
+    <div class="fld"><span class="lbl" id="f-school-l">학교</span><input type="hidden" id="f-school" name="school">
+     <div class="pp sp" id="spk"><button type="button" class="pp-btn" id="spBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-school-l spBtn"><span class="pp-ph">학교를 골라 주세요</span><svg class="i chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="pp-pop sp-pop" id="spPop" hidden><div class="sp-qw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="sp-q" id="spQ" type="search" placeholder="학교 이름 검색…" aria-label="학교 검색" autocomplete="off"></div><div id="spList" role="listbox" aria-labelledby="f-school-l" tabindex="-1"></div></div></div></div>
     ${PPK}</div>
     <button type="button" class="as-del" id="asDel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>이 학교 빼기</span></button>
    </div>
@@ -2988,7 +3026,7 @@ function drawSubmit(){
     </tbody></table></details>
   </div>
   <div class="err" id="err"></div><div class="navbtn"><span></span><button class="btn p" id="nx">다음</button></div>`;
-  initProgramPicker(); if(SUB.phase==='post') CD.init(SUB.info.sessions||[], SUB.info.assign||(SUB.info.school||SUB.info.prog?[{id:1,c:0,school:SUB.info.school||'',prog:SUB.info.prog||'',field:SUB.info.field||'',tStart:SUB.info.tStart,tEnd:SUB.info.tEnd}]:null));
+  initProgramPicker(); initSchoolPicker(); if(SUB.phase==='post') CD.init(SUB.info.sessions||[], SUB.info.assign||(SUB.info.school||SUB.info.prog?[{id:1,c:0,school:SUB.info.school||'',prog:SUB.info.prog||'',field:SUB.info.field||'',tStart:SUB.info.tStart,tEnd:SUB.info.tEnd}]:null));
   f.querySelectorAll('[name="f-role-r"]').forEach(r=>r.onchange=()=>{ $('#f-role').value=r.value; });
   $('#nx').onclick = async () => {
    const v = k => $('#f-'+k).value.trim();
