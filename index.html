@@ -2194,6 +2194,9 @@ function driveDownload(url){ if(!url) return ''; const m=String(url).match(/(?:\
 function driveImage(url){ if(!url) return ''; const m=String(url).match(/(?:\/d\/|id=)([\w-]{20,})/); return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`:url; }
 const ext = n => (n.split('.').pop()||'').toLowerCase();
 const docById = id => D.docs.find(d=>d.id===id);
+/* 강의 후에 내는 서류는 출석부 · 수업 사진 두 가지 */
+const POST_DOCS=['출석부','수업 사진'];
+const postDocs=()=>{ const P=D.docs.filter(d=>phaseOf(d)==='post'), nk=v=>String(v||'').replace(/\s/g,''); const L=POST_DOCS.map(n=>P.find(d=>nk(d.name)===nk(n))||P.find(d=>nk(d.name).includes(nk(n)))).filter(Boolean); return L.length?L:P.filter(d=>String(d.required||'Y').toUpperCase()!=='N'); };
 const phaseOf = d => !d ? 'post' : (String(d.phase||'').includes('전')||d.phase==='pre'||d.category==='강의 전 서류') ? 'pre' : 'post';
 const cats = () => [...new Set(D.docs.map(d=>d.category))];
 /* 글자 강조: [대괄호]는 굵게+노란 밑줄, {중괄호}는 굵은 파란 글씨 */
@@ -2967,7 +2970,7 @@ function initHero(){
 const SUB = { step:1, phase:'post', info:store.get('ican-info')||{}, picked:[], files:{} };
 const PHASE_TXT = {
  pre:{title:'강의 전 서류 제출', lead:'면접에 <b>합격한 뒤</b> 내는 서류예요. 다섯 가지 모두 필수라 <b>세 단계</b>(내 정보 → 파일 첨부 → 확인)면 끝나고, 파일 이름은 <span class="hl">자동으로 정리</span>되니 그대로 올리셔도 돼요.'},
- post:{title:'강의 후 서류 제출', lead:'강의를 <b>마친 뒤</b> 내는 서류예요. 네 단계만 거치면 끝나고, 파일 이름은 <span class="hl">자동으로 정리</span>되니 그대로 올리셔도 돼요.'}
+ post:{title:'강의 후 서류 제출', lead:'강의를 <b>마친 뒤</b> 내는 서류예요. <b>출석부</b>와 <b>수업 사진</b> 두 가지만 내면 되고, <b>세 단계</b>(내 정보 → 파일 첨부 → 확인)면 끝나요. 파일 이름은 <span class="hl">자동으로 정리</span>돼요.'}
 };
 const submitView = phase => el => {
  if(SUB.phase!==phase){ SUB.phase=phase; SUB.step=1; SUB.picked=[]; SUB.files={}; }
@@ -2985,11 +2988,11 @@ VIEWS['post-submit'] = submitView('post');
 function drawSubmit(){
  const ALL=[[1,'내 정보'],[2,'서류 선택'],[3,'파일 첨부'],[4,'확인·제출'],[5,'완료 화면']];
  const adm=isAdmin();
- const flow=ALL.filter(([s])=>!(SUB.phase==='pre'&&s===2) && (s<5||adm)); /* 강의 전 서류는 모두 필수라 '서류 선택'을 건너뜀 */
+ const flow=ALL.filter(([s])=>s!==2 && (s<5||adm)); /* 강의 전·후 서류 모두 정해진 서류만 내서 '서류 선택'을 건너뜀 */
  $('#steps').innerHTML = flow.map(([s,n],i)=>{ const inner=`<i>${SUB.step>s?'✓':i+1}</i>${n}`; const cls=`${SUB.step===s?'on':''} ${SUB.step>s?'done':''}`;
   return adm ? `<li class="${cls}"><button type="button" class="stepbtn" data-step="${s}" ${SUB.step===s?'aria-current="step"':''}>${inner}</button></li>` : `<li class="${cls}">${inner}</li>`; }).join('');
  if(adm) $('#steps').querySelectorAll('.stepbtn').forEach(b=>b.onclick=()=>{ previewFill(+b.dataset.step); SUB.step=+b.dataset.step; drawSubmit(); });
- if(SUB.phase==='pre') SUB.picked=D.docs.filter(d=>phaseOf(d)==='pre').map(d=>d.id);
+ SUB.picked=SUB.phase==='pre'?D.docs.filter(d=>phaseOf(d)==='pre').map(d=>d.id):postDocs().map(d=>d.id); if(SUB.step===2) SUB.step=3;
  const f = $('#sf'); const I = SUB.info;
  if(SUB.step===1){
   const PPK=`   <div class="fld"><span class="lbl" id="f-prog-l">${SUB.phase==="pre"?"지원 프로그램":"프로그램"}</span>
@@ -3064,7 +3067,7 @@ function drawSubmit(){
    if(CONFIG.API_URL){ const nx=$('#nx'); nx.disabled=true; nx.textContent='확인 중…';
     try{ const j=await apiGet({action:'verify',name:info.name,phone:info.phone}); if(!j.registered){ nx.disabled=false; nx.textContent='다음'; return $('#err').textContent='등록된 강사 정보와 맞지 않아요. 이름과 연락처를 다시 확인하거나 담당자에게 문의해 주세요.'; } }
     catch(e){ nx.disabled=false; nx.textContent='다음'; return $('#err').textContent='확인하지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.'; } }
-   SUB.info=info; const keep={...info}; delete keep.sessions; delete keep.month; delete keep.agree; store.set('ican-info',keep); SUB.step = SUB.phase==='pre' ? 3 : 2; drawSubmit();
+   SUB.info=info; const keep={...info}; delete keep.sessions; delete keep.month; delete keep.agree; store.set('ican-info',keep); SUB.step = 3; drawSubmit();
   };
  }
  else if(SUB.step===2){
@@ -3089,7 +3092,7 @@ function drawSubmit(){
    z.ondrop=e=>{e.preventDefault();z.classList.remove('over');addFiles(id,e.dataTransfer.files,z)};
    drawFiles(id,z);
   });
-  $('#pv').onclick=()=>{SUB.step = SUB.phase==='pre' ? 1 : 2; drawSubmit();};
+  $('#pv').onclick=()=>{SUB.step = 1; drawSubmit();};
   $('#nx').onclick=()=>{ const miss=SUB.picked.filter(id=>!(SUB.files[id]||[]).length).map(id=>docById(id).name); if(miss.length) return $('#err').textContent=`파일이 없는 서류: ${miss.join(', ')}`; SUB.step=4; drawSubmit(); };
  }
  else if(SUB.step===4){
@@ -3104,7 +3107,7 @@ function drawSubmit(){
  }
  else if(SUB.step===5){
   f.innerHTML = `<div class="done">${buddy('bob','120')}<h2 style="margin:4px 0 0">제출이 <em>완료</em>되었어요</h2><div class="no">${esc(SUB.no)}</div><p class="note">접수번호를 캡처해 두세요. 처리 상태는 제출 조회에서 볼 수 있습니다.</p><div class="navbtn" style="justify-content:center"><button class="btn" id="again">다른 서류 제출</button><button class="btn p" data-go="status">제출 조회</button></div></div>`;
-  $('#again').onclick=()=>{SUB.step=2;SUB.picked=[];SUB.files={};drawSubmit();};
+  $('#again').onclick=()=>{SUB.step=3;SUB.files={};drawSubmit();};
  }
 }
 function addFiles(id,list,z){
