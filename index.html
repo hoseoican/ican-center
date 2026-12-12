@@ -571,6 +571,12 @@ p,li{text-wrap:pretty}
 .ftag.lt{color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.12)}
 .lbl{font-weight:700;font-size:15px}
 .pp{position:relative}
+.slot-lead{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--card2);font-size:14.5px;line-height:1.6}
+.slot{margin:0 0 18px;padding:14px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--sc) 30%,transparent);background:color-mix(in srgb,var(--sc) 4%,var(--card))}
+.slot .drop{margin-bottom:10px}.slot .drop:last-child{margin-bottom:0}
+.slot-h{display:flex;align-items:center;gap:8px;margin:0 2px 12px;font-size:16px;flex-wrap:wrap}.slot-h i{width:10px;height:10px;border-radius:50%;background:var(--sc)}.slot-h span{font-weight:500;color:var(--mute);font-size:14px}.slot-h em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mute)}
+.slot-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--sc) 14%,#fff);color:color-mix(in srgb,var(--sc) 80%,#000)}
+
 .sp-pop[hidden]{display:none!important}
 .pp-note{margin:2px 4px 6px;padding:8px 10px;border-radius:10px;background:var(--card2);font-size:13px;color:var(--mute)}
 .pp-opt[hidden],.pp-grp[hidden]{display:none!important}
@@ -3080,9 +3086,10 @@ function drawSubmit(){
   $('#nx').onclick=()=>{ SUB.picked=[...f.querySelectorAll('input:checked')].map(i=>i.value); if(!SUB.picked.length) return $('#err').textContent='제출할 서류를 하나 이상 골라 주세요.'; SUB.step=3; drawSubmit(); };
  }
  else if(SUB.step===3){
-  f.innerHTML = SUB.picked.map(id=>{ const d=docById(id); return `<div class="drop" data-id="${esc(id)}">
-   <div class="dh"><strong>${esc(d.name)}</strong><span class="pill hwpo">${HWP_LABEL}만</span>${String(d.issued||'').toUpperCase()==='Y'?`<span class="pill issued">병원·보건소 발급 서류</span>`:`<button type="button" class="btn hwp" data-form="${esc(id)}"><span class="hwpic" aria-hidden="true">한</span>한글 양식 내려받기</button>`}<label class="btn" for="in-${esc(id)}">파일 고르기</label><input class="sr" type="file" id="in-${esc(id)}" multiple accept=".hwp,.hwpx"></div>
-   ${String(d.issued||'').toUpperCase()==='Y'?`<p class="hwptip">병원·보건소에서 받은 서류는 <b>스캔본이나 사진을 한글 문서에 넣어</b>(한글 [입력] → [그림]) 저장한 뒤 올려 주세요.</p>`:''}<p class="note" style="margin:6px 0 0">한글 파일만 올릴 수 있어요 · 끌어다 놓아도 됩니다 · 한 파일 ${CONFIG.MAX_MB}MB까지</p><ul class="files"></ul></div>`; }).join('') +
+  const SL=subSlots(), multi=subMulti(), dropH=({key,id})=>{ const d=docById(id), k=key; return `<div class="drop" data-id="${esc(k)}">
+   <div class="dh"><strong>${esc(d.name)}</strong><span class="pill hwpo">${HWP_LABEL}만</span>${String(d.issued||'').toUpperCase()==='Y'?`<span class="pill issued">병원·보건소 발급 서류</span>`:`<button type="button" class="btn hwp" data-form="${esc(id)}"><span class="hwpic" aria-hidden="true">한</span>한글 양식 내려받기</button>`}<label class="btn" for="in-${esc(k).replace(/@/g,'-')}">파일 고르기</label><input class="sr" type="file" id="in-${esc(k).replace(/@/g,'-')}" multiple accept=".hwp,.hwpx"></div>
+   ${String(d.issued||'').toUpperCase()==='Y'?`<p class="hwptip">병원·보건소에서 받은 서류는 <b>스캔본이나 사진을 한글 문서에 넣어</b>(한글 [입력] → [그림]) 저장한 뒤 올려 주세요.</p>`:''}<p class="note" style="margin:6px 0 0">한글 파일만 올릴 수 있어요 · 끌어다 놓아도 됩니다 · 한 파일 ${CONFIG.MAX_MB}MB까지</p><ul class="files"></ul></div>`; };
+  f.innerHTML = (multi?`<p class="slot-lead">학교를 ${new Set(SL.map(x=>x.a.id)).size}곳 골랐어요. <b>학교마다</b> 출석부와 수업 사진을 따로 올려 주세요.</p>`+[...new Set(SL.map(x=>x.a.id))].map(aid=>{ const L=SL.filter(x=>x.a.id===aid), a=L[0].a, n=(SUB.info.sessions||[]).filter(s=>s.a===aid).length; return `<section class="slot" style="--sc:${SCH_COLORS[a.c]||'#C8323F'}"><h3 class="slot-h"><i></i><b>${esc(a.school||'학교')}</b>${a.field?fieldTag(a.field):''}<span>${esc(a.prog||'')}</span><em>${n}회</em></h3>${L.map(dropH).join('')}</section>`; }).join(''):SL.map(dropH).join('')) +
    `<div class="err" id="err"></div><div class="navbtn"><button class="btn" id="pv">이전</button><button class="btn p" id="nx">다음</button></div>`;
   f.querySelectorAll('[data-form]').forEach(b=>b.onclick=()=>openForm(docById(b.dataset.form)));
   f.querySelectorAll('.drop').forEach(z=>{
@@ -3093,12 +3100,12 @@ function drawSubmit(){
    drawFiles(id,z);
   });
   $('#pv').onclick=()=>{SUB.step = 1; drawSubmit();};
-  $('#nx').onclick=()=>{ const miss=SUB.picked.filter(id=>!(SUB.files[id]||[]).length).map(id=>docById(id).name); if(miss.length) return $('#err').textContent=`파일이 없는 서류: ${miss.join(', ')}`; SUB.step=4; drawSubmit(); };
+  $('#nx').onclick=()=>{ const miss=SL.filter(x=>!(SUB.files[x.key]||[]).length).map(x=>(x.a?`${x.a.school} · `:'')+docById(x.id).name); if(miss.length) return $('#err').textContent=`파일이 없는 서류: ${miss.join(', ')}`; SUB.step=4; drawSubmit(); };
  }
  else if(SUB.step===4){
-  const total = SUB.picked.reduce((a,id)=>a+(SUB.files[id]||[]).length,0);
+  const SL=subSlots(), total = SL.reduce((a,x)=>a+(SUB.files[x.key]||[]).length,0);
   f.innerHTML = `<table class="sum"><tr><th>이름</th><td>${esc(I.name)} (${esc(I.role)})</td></tr><tr><th>연락처</th><td>${esc(I.phone)}</td></tr>${SUB.phase==='post'?`<tr><th>학교·프로그램</th><td><ul class="sum-as">${(I.assign||[]).map(x=>{const n=(I.sessions||[]).filter(s=>s.a===x.id).length; return `<li style="--sc:${SCH_COLORS[x.c]}"><i></i><b>${esc(x.school)}</b>${x.field?fieldTag(x.field):''}<span>${esc(x.prog)}</span><em>${n}회</em></li>`;}).join('')}</ul></td></tr><tr><th>수업 날짜</th><td><b>${(I.sessions||[]).length}회</b><ul class="sum-d">${(I.sessions||[]).map(s=>{const x=(I.assign||[]).find(y=>y.id===s.a)||{c:0}; return `<li style="--sc:${SCH_COLORS[x.c]}">${(I.assign||[]).length>1?'<i class="dot"></i>':''}${fmtLong(s.date)} <span class="note">${esc(ampmTxt(s.start))}~${esc(ampmTxt(s.end).replace(/^(오전|오후) /,''))}${(I.assign||[]).length>1?' · '+esc(x.school||''):''}</span></li>`;}).join('')}</ul></td></tr>`:`<tr><th>지원 프로그램</th><td>${I.field?fieldTag(I.field)+' ':''}${esc(I.prog)}</td></tr>`}
-   <tr><th>서류</th><td>${SUB.picked.map(id=>`<div><strong>${esc(docById(id).name)}</strong> <span class="note">${(SUB.files[id]||[]).map(x=>esc(x.name)).join(', ')}</span></div>`).join('')}</td></tr></table>
+   <tr><th>서류</th><td>${SL.map(x=>`<div>${x.a?`<span class="slot-tag" style="--sc:${SCH_COLORS[x.a.c]||'#C8323F'}">${esc(x.a.school)}</span> `:''}<strong>${esc(docById(x.id).name)}</strong> <span class="note">${(SUB.files[x.key]||[]).map(f=>esc(f.name)).join(', ')}</span></div>`).join('')}</td></tr></table>
    <p class="note" style="margin-top:12px">개인정보 수집·이용 동의: <b>동의함</b> (1단계)</p>
    <div class="bar" id="bar" hidden><i></i></div><div class="err" id="err"></div>
    <div class="navbtn"><button class="btn" id="pv">이전</button><button class="btn p" id="go">${total}개 파일 제출하기</button></div>`;
@@ -3110,6 +3117,10 @@ function drawSubmit(){
   $('#again').onclick=()=>{SUB.step=3;SUB.files={};drawSubmit();};
  }
 }
+/* 파일 칸: 강의 후에 학교를 2곳 이상 골랐으면 학교마다 서류 칸을 따로 둠 (키: 서류ID@학교번호) */
+const subMulti=()=>SUB.phase==='post'&&(SUB.info.assign||[]).filter(a=>(SUB.info.sessions||[]).some(s=>s.a===a.id)).length>1;
+function subSlots(){ if(!subMulti()) return SUB.picked.map(id=>({key:id,id,a:null}));
+ const A=(SUB.info.assign||[]).filter(a=>(SUB.info.sessions||[]).some(s=>s.a===a.id)); return A.flatMap(a=>SUB.picked.map(id=>({key:`${id}@${a.id}`,id,a}))); }
 function addFiles(id,list,z){
  const d=docById(id);
  const bad=[];
@@ -3118,7 +3129,7 @@ function addFiles(id,list,z){
   if(file.size>CONFIG.MAX_MB*1048576){bad.push(`${file.name}: ${CONFIG.MAX_MB}MB 초과`);continue;}
   (SUB.files[id] ||= []).push(file);
  }
- if(bad.length) toast(bad[0]);
+ if(bad.length) toast(bad[0]); else if($('#err')) $('#err').textContent='';
  drawFiles(id,z);
 }
 function drawFiles(id,z){
@@ -3130,14 +3141,14 @@ const toB64 = file => new Promise((res,rej)=>{const r=new FileReader();r.onload=
 async function sendAll(){
  if(!SUB.info.agree) return $('#err').textContent='1단계에서 개인정보 수집·이용에 동의해 주세요.';
  const btn=$('#go'); btn.disabled=true; $('#pv').disabled=true; const bar=$('#bar'); bar.hidden=false;
- const jobs=SUB.picked.flatMap(id=>(SUB.files[id]||[]).map(file=>({id,file})));
+ const jobs=subSlots().flatMap(x=>(SUB.files[x.key]||[]).map(file=>({id:x.id,a:x.a,file})));
  const no='S-'+ymd(new Date()).replace(/-/g,'').slice(2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
  try{
   for(let i=0;i<jobs.length;i++){
    btn.textContent=`올리는 중… ${i+1}/${jobs.length}`;
-   const {id,file}=jobs[i]; const d=docById(id);
+   const {id,a,file}=jobs[i]; const d=docById(id);
    if(CONFIG.API_URL){
-    const ses=SUB.phase==='post'?(SUB.info.sessions||[]):[]; const j=await apiPost({action:'submit',no,...SUB.info,sessions:undefined,phase:SUB.phase==='pre'?'강의 전':'강의 후',school:SUB.phase==='post'?SUB.info.school:'',classDates:ses.map(s=>`${s.date} ${s.start}~${s.end}`+((SUB.info.assign||[]).length>1?` ${s.school}(${s.prog})`:'')).join(' / '),classCount:ses.length,docId:id,docName:d.name,fileName:file.name,mimeType:file.type||'application/octet-stream',file:await toB64(file)});
+    const ses=SUB.phase==='post'?(SUB.info.sessions||[]):[]; const j=await apiPost({action:'submit',no,...SUB.info,sessions:undefined,phase:SUB.phase==='pre'?'강의 전':'강의 후',school:SUB.phase==='post'?(a?a.school:SUB.info.school):'',...(a?{prog:a.prog,field:a.field}:{}),classDates:ses.map(s=>`${s.date} ${s.start}~${s.end}`+((SUB.info.assign||[]).length>1?` ${s.school}(${s.prog})`:'')).join(' / '),classCount:ses.length,docId:id,docName:d.name,fileName:file.name,mimeType:file.type||'application/octet-stream',file:await toB64(file)});
     if(!j.ok) throw new Error(j.error==='NOT_REGISTERED' ? '등록된 강사 정보와 맞지 않아요. 이름과 연락처를 다시 확인하거나 담당자에게 문의해 주세요.' : (j.error||'업로드 실패'));
    } else await new Promise(r=>setTimeout(r,450));
    bar.querySelector('i').style.width=((i+1)/jobs.length*100)+'%';
