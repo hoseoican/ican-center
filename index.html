@@ -2385,6 +2385,33 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 @media (max-width:900px){.kpi-row{grid-template-columns:1fr 1fr}.bt-h{display:none}.bt-r{grid-template-columns:1fr 1fr;row-gap:4px}.bt-n{grid-column:1/-1}.bt-r>.num{text-align:left}.bt-r>.num::before{display:block;font-size:11.5px;color:var(--mute);font-weight:600}.bt-r>.num:nth-child(2)::before{content:"편성액"}.bt-r>.num:nth-child(3)::before{content:"쓴 돈"}.bt-r>.num:nth-child(4)::before{content:"쓸 예정"}.bt-r>.num:nth-child(5)::before{content:"남은 돈"}.bt-g{grid-column:1/-1}}
 @media (max-width:560px){.lf2,.lf3{grid-template-columns:1fr}.sp-r{grid-template-columns:48px 1fr;}.sp-a{grid-column:2}.lab-add{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.lsk i,.lab-rf.spin svg{animation:none}}
+.mch{position:relative;margin-top:6px;padding-bottom:30px;outline:0;border-radius:14px}
+.mch:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--pj,#2C7BD0) 30%,transparent)}
+.mch-s{display:block;overflow:visible}
+.mch-g{stroke:var(--line);stroke-width:1;stroke-dasharray:4 5}.mch-g.z{stroke-dasharray:none}
+.mch-y{font-size:12px;fill:var(--mute);text-anchor:end;font-variant-numeric:tabular-nums}
+.mch-now{stroke:var(--ink);stroke-opacity:.14;stroke-width:1.5;stroke-dasharray:3 4}
+.mch-bud{stroke:var(--pri);stroke-width:1.4;stroke-dasharray:6 5;opacity:.6}.mch-bt{font-size:12px;font-weight:700;fill:var(--pri);text-anchor:end}
+.mch-cx{stroke:var(--ink);stroke-opacity:.25;stroke-width:1}
+.mch-x{position:absolute;left:0;right:0;bottom:2px;height:22px}
+.mch-x span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+.mch-x span.now{color:var(--ink);font-weight:800}
+.mch-tip{position:absolute;z-index:2;min-width:168px;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(40,30,40,.16),0 0 0 1px var(--line);pointer-events:none;display:grid;gap:4px;font-size:13.5px;transition:left .12s var(--ease-out),top .12s var(--ease-out)}
+.mch-tip b{font-size:14px}
+.mch-tip span{display:flex;align-items:center;gap:7px;color:var(--mute)}
+.mch-tip i{width:9px;height:9px;border-radius:3px}
+.mch-tip em{margin-left:auto;font-style:normal;font-weight:800;color:var(--ink)}
+.mch-seg{display:inline-flex;margin-left:auto;padding:3px;border-radius:12px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}
+.mch-seg button{height:32px;padding:0 14px;border:0;border-radius:9px;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--mute);cursor:pointer}
+.mch-seg button[aria-checked="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(40,30,40,.12)}
+#bMon .hd{flex-wrap:wrap}#bMon .lgd i{border-radius:3px}
+/* 예산 현황 글씨 키우기 */
+.bv .hd h2{font-size:22px}
+.bv .kpi span{font-size:15px}.bv .kpi b{font-size:clamp(24px,2.5vw,32px)}.bv .kpi small{font-size:14px}
+.bv .bt-r{font-size:16px;padding:12px 6px}.bv .bt-h{font-size:14px}.bv .bt-n b{font-size:16.5px}.bv .bt-n small{font-size:14px}.bv .bt-g em{font-size:14px}.bv .bt-gh,.bv .bt-gh>span:first-child b{font-size:15.5px}.bv .bt-e{font-size:14.5px}
+.bv .lq-q{font-size:15px}.bv .lq-dt{font-size:12.5px}.bv .lq-c>b{font-size:32px}.bv .lq-l,.bv .lq-a{font-size:14px}
+.bv .lab-h .pill{font-size:15px;padding:4px 14px}
+.bv .btn.sm{font-size:14px}
 </style>
 <script>new MutationObserver(()=>{for(const s of document.querySelectorAll('svg.i:not([aria-hidden]),.ill svg:not([aria-hidden])'))s.setAttribute('aria-hidden','true');for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#C8303D"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -2512,7 +2539,7 @@ const DEMO = {
  settings:{siteName:'2027년 초등학교 방과후 프로그램 공급사업(소외지역형)', org:'호서대학교 AI·SW교육센터', contact:'회계 문의 041-423-2429', footZip:'31470', footAddr:'충남 아산시 고속철대로 71', footJibun:'충남 아산시 배방읍 장재리 1781', footNotice:'호서대학교에서 운영하는 모든 사이트의 콘텐츠는 저작권의 보호를 받는 바, 무단 전재, 복사, 배포 등을 금합니다.', footRights:'Copyright © Hoseo University. All rights reserved.'},
  /* 메인 배너: 제목의 [대괄호]는 형광펜 강조, 설명의 [대괄호]는 굵게. 링크는 #메뉴 또는 https:// 주소(새 창) */
  banners:[
-  {order:0,tag:'모두의 홈',title:'센터 연구원 모두가\n[함께 보는] 홈이에요',desc:'[공지]와 [일정]은 누구나 보고, [예산·집행] 숫자는 로그인하면 모든 사업단 것이 함께 보여요.',btn:'센터 전체 보기',link:'#overview',btn2:'',link2:'',theme:'rose',art:'c1'},
+  {order:0,tag:'모두의 홈',title:'센터 연구원 모두가\n[함께 보는] 홈이에요',desc:'[공지]와 [일정]은 누구나 보고, [예산·집행] 숫자는 로그인하면 모든 사업단 것이 함께 보여요.',btn:'예산 현황 보기',link:'#budget',btn2:'',link2:'',theme:'rose',art:'c1'},
   {order:1,tag:'auto',title:'이번 달 예산,\n이제 [묻지 말고] 확인하세요',desc:'[편성액]·[쓴 돈]·[쓸 예정]·[남은 돈]을 사업단별로 한눈에 볼 수 있어요. 회계 담당자에게 하나씩 묻지 않아도 돼요.',btn:'예산 현황 보기',link:'#budget',btn2:'',link2:'',theme:'butter',art:'c7'},
   {order:2,tag:'지출 내역',title:'지출은 [한 번에],\n남은 돈은 자동으로',desc:'[날짜]·[비목]·[금액]만 고르면 끝. 적는 순간 [예산 현황]과 [남은 돈]에 바로 반영돼요.',btn:'지출 등록',link:'#spend',btn2:'',link2:'',theme:'sky',art:'c6'},
   {order:3,tag:'운영 현황',title:'학교·학급·학생 수,\n[목표까지] 얼마나 왔을까요',desc:'운영 숫자를 [+ / −] 한 번으로 고치고, 모두가 같은 숫자를 봐요.',btn:'운영 현황 보기',link:'#ops',btn2:'',link2:'',theme:'mint',art:'c4'},
@@ -2697,19 +2724,20 @@ const ROUTES = [
  {id:'past',label:'지난 사업',icon:'i-file',c:'#8A93A6',auth:true},
  {id:'programs',label:'프로그램',icon:'i-grid',c:'#3AAE6A',auth:true}
 ];
-const NAVG={acc:{label:'회계',icon:'i-calc',c:'#8A5CC7'},sub:{label:'서류 제출',icon:'i-up',c:'#5B6CD6'},guide:{label:'안내·자료',icon:'i-folder',c:'#26A0A6'}};
+const NAVG={bud:{label:'예산 현황',icon:'i-won',c:'#E9792A'},acc:{label:'회계',icon:'i-calc',c:'#8A5CC7'},sub:{label:'서류 제출',icon:'i-up',c:'#5B6CD6'},guide:{label:'안내·자료',icon:'i-folder',c:'#26A0A6'}};
 const AUTH={get u(){ try{ return JSON.parse(sessionStorage.getItem('ican-inst')||'null'); }catch(e){ return null; } }, set(u){ try{ u?sessionStorage.setItem('ican-inst',JSON.stringify(u)):sessionStorage.removeItem('ican-inst'); }catch(e){} }};
-const NAVOPEN={acc:true,sub:true,guide:false};
+const NAVOPEN={bud:true,acc:true,sub:true,guide:false};
 /* 관리자 미리보기: 서버 연결 전(미리보기)에서만. 실제 운영 주소에서는 꺼짐 */
 const ADMIN={get on(){ if(CONFIG.API_URL) return false; const v=store.get('ican-admin'); return v===null||v===undefined?true:!!v; }, set(v){ if(!CONFIG.API_URL) store.set('ican-admin',!!v); }};
 const canSee=()=>!!AUTH.u||ADMIN.on;
 /* 통합 로그인으로 들어왔는지 (사업단 카드·센터 전체는 통합 로그인에서만) */
 function isAll(){ return canSee(); }
 function drawNav(){ const li=canSee(); const fo=document.querySelector('.fl [data-go="overview"]'); if(fo) fo.hidden=!isAll(); let gi=0, html='<span class="ind" id="navInd" aria-hidden="true"></span>', done={};
- const item=(r,sub)=>`<a href="#${r.id}" data-r="${r.id}" class="${sub?'sub':''}" style="--c:${r.c};--i:${gi++}"><span class="nic"><svg class="i"><use href="#${r.icon}"/></svg>${r.auth&&!li?'<span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>':''}</span><span class="nl">${r.label}</span>${r.auth&&!li?'<span class="sr"> (로그인 필요)</span>':''}</a>`;
- ROUTES.forEach(r=>{ if(r.grp==='acc') return; if(r.id==='overview'&&!isAll()) return; if(r.id==='past'&&!projects().some(p=>p.go==='ended')) return; if(!r.grp){ html+=item(r); return; } if(done[r.grp]) return; done[r.grp]=1; const g=NAVG[r.grp], kids=ROUTES.filter(x=>x.grp===r.grp);
+ const item=(r,sub)=>`<a href="#${r.id}" data-r="${r.id}"${r.pj!=null?` data-pj="${r.pj}"`:''} class="${sub?'sub':''}" style="--c:${r.c};--i:${gi++}"><span class="nic"><svg class="i"><use href="#${r.icon}"/></svg>${r.auth&&!li?'<span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>':''}</span><span class="nl">${r.label}</span>${r.auth&&!li?'<span class="sr"> (로그인 필요)</span>':''}</a>`;
+ ROUTES.forEach(r=>{ if(r.grp==='acc') return; if(r.id==='budget'){ const kids=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here').map(x=>({id:'budget',pj:x.i,label:esc((x.p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(x.p.name)),icon:'i-won',c:x.p.c,auth:true})); const g=NAVG.bud; html+=`<div class="nav-grp ${NAVOPEN.bud?'open':''}" data-g="bud" style="--c:${g.c}"><button type="button" class="nav-gh" aria-expanded="${!!NAVOPEN.bud}" style="--i:${gi++}"><span class="nic"><svg class="i"><use href="#${g.icon}"/></svg></span><span class="nl">${g.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-sub"><div>${kids.map(k=>item(k,true)).join('')}</div></div></div>`; return; } if(r.id==='overview'&&!isAll()) return; if(r.id==='past'&&!projects().some(p=>p.go==='ended')) return; if(!r.grp){ html+=item(r); return; } if(done[r.grp]) return; done[r.grp]=1; const g=NAVG[r.grp], kids=ROUTES.filter(x=>x.grp===r.grp);
   html+=`<div class="nav-grp ${NAVOPEN[r.grp]?'open':''}" data-g="${r.grp}" style="--c:${g.c}"><button type="button" class="nav-gh" aria-expanded="${!!NAVOPEN[r.grp]}" style="--i:${gi++}"><span class="nic"><svg class="i"><use href="#${g.icon}"/></svg></span><span class="nl">${g.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-sub"><div>${kids.map(k=>item(k,true)).join('')}</div></div></div>`; });
  $('#nav').innerHTML=html;
+ document.querySelectorAll('#nav [data-pj]').forEach(a=>a.onclick=async e=>{ e.preventDefault(); const i=+a.dataset.pj; if(i!==pjCur().i) await switchPj(i); if(location.hash==='#budget') render(); else location.hash='budget'; });
  document.querySelectorAll('.nav-gh').forEach(b=>b.onclick=()=>{ const g=b.parentNode, k=g.dataset.g; NAVOPEN[k]=!NAVOPEN[k]; g.classList.toggle('open',NAVOPEN[k]); b.setAttribute('aria-expanded',String(NAVOPEN[k])); setTimeout(()=>{ const ind=$('#navInd'); if(ind){ ind.style.transition='none'; moveInd(); requestAnimationFrame(()=>ind.style.transition=''); } },360); });
 }
 drawNav();
@@ -2781,7 +2809,7 @@ function go(id, p){ if(id==='submit') id = phaseOf(docById(p))==='pre' ? 'pre-su
 function render(){
  let id = (location.hash.slice(1) || 'home'); if(id==='submit') id='post-submit'; if(id==='qna') id='faq'; if(id==='status') id='mypage'; if((ROUTES.find(x=>x.id===id)||{}).grp==='acc') id='budget'; const r = VIEWS[id] ? id : 'home';
  const R=ROUTES.find(x=>x.id===r)||{}; if(R.grp&&!NAVOPEN[R.grp]){ NAVOPEN[R.grp]=true; const g=document.querySelector(`.nav-grp[data-g="${R.grp}"]`); if(g){ g.classList.add('open'); g.querySelector('.nav-gh').setAttribute('aria-expanded','true'); } }
- document.querySelectorAll('#nav a').forEach(a=>{ if(a.dataset.r===r) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+ document.querySelectorAll('#nav a').forEach(a=>{ if(a.dataset.r===r&&(a.dataset.pj==null||+a.dataset.pj===pjCur().i)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
  moveInd();
  clearTimeout(heroTimer); clearTimeout(qTimer); $('#view').innerHTML = ''; if(R.auth&&!canSee()) loginGate($('#view'),R); else VIEWS[r]($('#view')); window.scrollTo({top:0});
  const label=(ROUTES.find(x=>x.id===r)||{}).label||'홈'; document.title = `${label} | 사업 현황 센터 · ${pjCur().p.name||'2027 방과후 공급사업(소외지역형)'}`;
@@ -3336,7 +3364,7 @@ function initQuick(){
 }
 /* 메인 배너 도우미 */
 const ACC_LINK=l=>/^#(spend|close|vouch|ipay|kit|report)\b/.test(l||'');
-const banners = () => [...(D.banners&&D.banners.length?D.banners:DEMO.banners)].filter(b=>!ACC_LINK(b.link)).map(b=>ACC_LINK(b.link2)?{...b,btn2:'',link2:''}:b).sort((a,b)=>Number(a.order)-Number(b.order));
+const banners = () => [...(D.banners&&D.banners.length?D.banners:DEMO.banners)].filter(b=>!ACC_LINK(b.link)&&b.tag!=='센터 전체').map(b=>ACC_LINK(b.link2)?{...b,btn2:'',link2:''}:b).sort((a,b)=>Number(a.order)-Number(b.order));
 const markTitle = s => esc(s).replace(/\\n|\n/g,'<br>').replace(/\[(.+?)\]/g,'<span class="hl"><em>$1</em></span>');
 const markDesc = s => esc(s).replace(/\[(.+?)\]/g,'<b>$1</b>');
 function bannerBtn(text, link, primary){
@@ -4770,8 +4798,8 @@ async function labRecentFill(){ const d=await labReady(); const ul=$('#labRecent
 
 /* ── 예산 현황 ── */
 VIEWS.budget = async el => {
- el.innerHTML=`<div class="lab-h"><h1 class="pt">예산 현황</h1><span class="pill" style="--c:${pjc()}">${esc(pjShort(pjCur().p.name||''))}</span><button type="button" class="btn sm lab-rf" id="bRf" aria-label="새로 불러오기"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button></div>
- <section class="card lab-k">${labSkel(4)}</section><section class="card" id="bGoal">${labSkel(2)}</section><section class="card" id="bTbl">${labSkel(6)}</section><section class="card" id="bMon">${labSkel(3)}</section>`;
+ el.innerHTML=`<div class="bv"><div class="lab-h"><h1 class="pt">예산 현황</h1><span class="pill" style="--c:${pjc()}">${esc(pjShort(pjCur().p.name||''))}</span><button type="button" class="btn sm lab-rf" id="bRf" aria-label="새로 불러오기"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button></div>
+ <section class="card lab-k">${labSkel(4)}</section><section class="card" id="bGoal">${labSkel(2)}</section><section class="card" id="bTbl">${labSkel(6)}</section><section class="card" id="bMon">${labSkel(3)}</section></div>`;
  $('#bRf').onclick=async()=>{ $('#bRf').classList.add('spin'); await labReady(true); render(); };
  const d=await labReady(); if(!el.isConnected||!$('#bTbl')) return; if(!d){ el.querySelector('.lab-k').innerHTML=labEmpty('사업단 시트를 불러오지 못했어요.'); return; }
  const C=labCalc(d);
@@ -4788,12 +4816,56 @@ VIEWS.budget = async el => {
  $('#bAdd').onclick=()=>budDialog(null,()=>render()); $('#bXl').onclick=budImportDialog; $('#bCp').onclick=budCopyDialog;
  $('#bTbl').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>budDialog(d.budget.find(x=>x.row===C.rows[+b.dataset.ed].row),()=>render()));
  $('#bTbl').querySelectorAll('[data-go-cat]').forEach(b=>b.onclick=()=>{ const r=C.rows[+b.dataset.goCat]; go('spend','cat:'+r.key); });
- /* 월별: 쓴 돈(진하게) · 쓸 예정(옅게) */
- const M={}; d.exp.forEach(e=>{ const k=ymOf(e.date); if(!k) return; (M[k] ||= {done:0,plan:0})[e.status==='plan'?'plan':'done']+=e.amount; });
- const ks=Object.keys(M).sort(); const mx=Math.max(1,...ks.map(k=>M[k].done+M[k].plan)); const cur=ymOf(ymd(today));
- $('#bMon').innerHTML=`<div class="hd"><h2>월별 집행</h2><span class="lgd"><i class="d"></i>쓴 돈</span><span class="lgd"><i class="p"></i>쓸 예정</span></div>${ks.length?`<div class="mc" role="list">${ks.map(k=>{ const m=M[k]; return `<div class="mc-c ${k===cur?'now':''}" role="listitem" tabindex="0" aria-label="${ymLabel(k)} 쓴 돈 ${krw(m.done)}, 쓸 예정 ${krw(m.plan)}"><span class="mc-tip"><b class="num">${krw(m.done+m.plan)}</b><small>쓴 돈 ${krw(m.done)}${m.plan?` · 예정 ${krw(m.plan)}`:''}</small></span><span class="mc-b"><i class="p" style="height:${m.plan/mx*100}%"></i><i class="d" style="height:${m.done/mx*100}%"></i></span><small>${ymLabel(k)}</small></div>`; }).join('')}</div>`:labEmpty('아직 적은 집행이 없어요.')}`;
- $('#bMon').querySelectorAll('.mc-b').forEach((b,i)=>b.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{...spring(160,20),delay:i*45,fill:'backwards'}));
+ monChart($('#bMon'),d,pjc());
 };
+
+/* 월별 집행 곡선 그래프: 쓴 돈 · 쓸 예정 (월별 / 누적) */
+function monoPath(P){ const n=P.length; if(!n) return ''; if(n===1) return `M${P[0][0]},${P[0][1]}`;
+ const d=[],m=[]; for(let i=0;i<n-1;i++) d.push((P[i+1][1]-P[i][1])/((P[i+1][0]-P[i][0])||1));
+ m[0]=d[0]; m[n-1]=d[n-2]; for(let i=1;i<n-1;i++) m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+ for(let i=0;i<n-1;i++){ if(d[i]===0){ m[i]=0; m[i+1]=0; continue; } const a=m[i]/d[i], b=m[i+1]/d[i], s=a*a+b*b; if(s>9){ const t=3/Math.sqrt(s); m[i]=t*a*d[i]; m[i+1]=t*b*d[i]; } }
+ let s=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`; for(let i=0;i<n-1;i++){ const [x0,y0]=P[i],[x1,y1]=P[i+1],dx=(x1-x0)/3; s+=`C${(x0+dx).toFixed(1)},${(y0+m[i]*dx).toFixed(1)} ${(x1-dx).toFixed(1)},${(y1-m[i+1]*dx).toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`; } return s; }
+function krwAx(n){ n=Math.round(n); if(n>=1e8) return (n/1e8).toFixed(n%1e8?1:0).replace(/\.0$/,'')+'억'; if(n>=1e4) return NUM.format(Math.round(n/1e4))+'만'; return NUM.format(n); }
+let MCH_MODE='m';
+function monChart(box,d,c){ const ks=monthsOf(d); const M={}; ks.forEach(k=>M[k]={done:0,plan:0}); d.exp.forEach(e=>{ const k=ymOf(e.date); if(k&&M[k]) M[k][e.status==='plan'?'plan':'done']+=e.amount; });
+ const cur=ymOf(ymd(today)), PC='#E2A21B', C=labCalc(d);
+ box.innerHTML=`<div class="hd"><h2>월별 집행</h2><span class="lgd"><i style="background:${c}"></i>쓴 돈</span><span class="lgd"><i style="background:${PC}"></i>쓸 예정</span><div class="mch-seg" role="radiogroup" aria-label="보기 방식"><button type="button" role="radio" data-m="m">월별</button><button type="button" role="radio" data-m="c">누적</button></div></div>
+  <div class="mch" id="mch"><svg class="mch-s" aria-hidden="true"></svg><div class="mch-x"></div><div class="mch-tip" hidden></div></div>
+  <table class="sr"><caption>월별 집행</caption><tr><th>월</th><th>쓴 돈</th><th>쓸 예정</th></tr>${ks.map(k=>`<tr><td>${ymLabel(k)}</td><td>${krw(M[k].done)}</td><td>${krw(M[k].plan)}</td></tr>`).join('')}</table>`;
+ const wrap=$('#mch',box), svg=$('.mch-s',wrap), xl=$('.mch-x',wrap), tip=$('.mch-tip',wrap), RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let anim=true;
+ const draw=()=>{ const W=Math.max(280,wrap.clientWidth), H=Math.max(220,Math.min(300,W*.3)), L=54, R=14, T=14, B=8, iw=W-L-R, ih=H-T-B, n=ks.length;
+  let A=ks.map(k=>M[k].done), P=ks.map(k=>M[k].plan);
+  if(MCH_MODE==='c'){ let a=0,p=0; A=A.map(v=>a+=v); P=ks.map((k,i)=>{ p+=M[k].plan; return A[i]+p; }); }
+  const top=MCH_MODE==='c'?Math.max(C.T.amount,...P,1):Math.max(1,...A,...P), step=Math.pow(10,Math.floor(Math.log10(top/4))), nice=[1,2,2.5,5,10].map(s=>s*step).find(s=>s*4>=top)||step*10, mx=nice*4;
+  const X=i=>L+(n<2?iw/2:iw*i/(n-1)), Y=v=>T+ih-(v/mx)*ih;
+  const pA=A.map((v,i)=>[X(i),Y(v)]), pP=P.map((v,i)=>[X(i),Y(v)]), lA=monoPath(pA), lP=monoPath(pP), base=Y(0);
+  const area=(l,p)=>p.length?`${l}L${p[p.length-1][0].toFixed(1)},${base}L${p[0][0].toFixed(1)},${base}Z`:'';
+  const ci=ks.indexOf(cur);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width',W); svg.setAttribute('height',H);
+  svg.innerHTML=`<defs><linearGradient id="mgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".30"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient><linearGradient id="mgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PC}" stop-opacity=".26"/><stop offset="1" stop-color="${PC}" stop-opacity="0"/></linearGradient><clipPath id="mgC"><rect class="mch-clip" x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>
+   ${[0,1,2,3,4].map(g=>`<line x1="${L}" x2="${W-R}" y1="${Y(nice*g)}" y2="${Y(nice*g)}" class="mch-g ${g?'':'z'}"/><text x="${L-10}" y="${Y(nice*g)+4}" class="mch-y">${g?krwAx(nice*g):'0'}</text>`).join('')}
+   ${MCH_MODE==='c'&&C.T.amount?`<line x1="${L}" x2="${W-R}" y1="${Y(C.T.amount)}" y2="${Y(C.T.amount)}" class="mch-bud"/><text x="${W-R}" y="${Y(C.T.amount)-7}" class="mch-bt">편성액 ${krw(C.T.amount)}</text>`:''}
+   ${ci>=0?`<line x1="${X(ci)}" x2="${X(ci)}" y1="${T}" y2="${base}" class="mch-now"/>`:''}
+   <g clip-path="url(#mgC)"><path d="${area(lP,pP)}" fill="url(#mgP)"/><path d="${area(lA,pA)}" fill="url(#mgA)"/>
+   <path d="${lP}" fill="none" stroke="${PC}" stroke-width="2.2" stroke-linejoin="round"/><path d="${lA}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/></g>
+   <line class="mch-cx" x1="0" x2="0" y1="${T}" y2="${base}" opacity="0"/><circle class="mch-dp" r="5" fill="#fff" stroke="${PC}" stroke-width="2.4" opacity="0"/><circle class="mch-da" r="5.5" fill="#fff" stroke="${c}" stroke-width="2.6" opacity="0"/>`;
+  const every=Math.ceil(n/Math.max(2,Math.floor(iw/64)));
+  xl.innerHTML=ks.map((k,i)=>i%every&&i!==n-1?'':`<span style="left:${X(i)}px" class="${k===cur?'now':''}">${ymLabel(k)}</span>`).join('');
+  if(anim&&!RM){ anim=false; const r=svg.querySelector('.mch-clip'); r.setAttribute('width',0); r.animate?null:0; let t0=null; const f=ts=>{ t0??=ts; const p=Math.min(1,(ts-t0)/900), e=1-Math.pow(1-p,3); r.setAttribute('width',W*e); if(p<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  const cx=svg.querySelector('.mch-cx'), da=svg.querySelector('.mch-da'), dp=svg.querySelector('.mch-dp');
+  const show=i=>{ if(i<0){ tip.hidden=true; [cx,da,dp].forEach(e=>e.setAttribute('opacity',0)); return; } const k=ks[i];
+   cx.setAttribute('x1',X(i)); cx.setAttribute('x2',X(i)); cx.setAttribute('opacity',1); da.setAttribute('cx',X(i)); da.setAttribute('cy',Y(A[i])); da.setAttribute('opacity',1); dp.setAttribute('cx',X(i)); dp.setAttribute('cy',Y(P[i])); dp.setAttribute('opacity',P[i]?1:0);
+   tip.innerHTML=`<b>${ymLabel(k)}${MCH_MODE==='c'?' 누적':''}</b><span><i style="background:${c}"></i>쓴 돈<em class="num">${krw(A[i])}</em></span><span><i style="background:${PC}"></i>${MCH_MODE==='c'?'예정 포함':'쓸 예정'}<em class="num">${krw(P[i])}</em></span>`;
+   tip.hidden=false; const tw=tip.offsetWidth; tip.style.left=Math.min(W-tw-4,Math.max(4,X(i)-tw/2))+'px'; tip.style.top=Math.max(0,Math.min(Y(A[i]),Y(P[i]))-tip.offsetHeight-14)+'px'; };
+  const near=ev=>{ const r=svg.getBoundingClientRect(), x=(ev.clientX-r.left)*(W/r.width); let b=0; for(let i=1;i<n;i++) if(Math.abs(X(i)-x)<Math.abs(X(b)-x)) b=i; return b; };
+  wrap.onpointermove=ev=>show(near(ev)); wrap.onpointerleave=()=>show(-1);
+  wrap.tabIndex=0; wrap.setAttribute('role','img'); wrap.setAttribute('aria-label','월별 집행 그래프. 좌우 화살표로 달을 옮겨 볼 수 있어요'); let ki=ci>=0?ci:n-1;
+  wrap.onkeydown=e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); ki=Math.max(0,Math.min(n-1,ki+(e.key==='ArrowRight'?1:-1))); show(ki); } else if(e.key==='Escape') show(-1); };
+  wrap.onblur=()=>show(-1); };
+ const seg=()=>box.querySelectorAll('.mch-seg button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m===MCH_MODE)));
+ box.querySelectorAll('.mch-seg button').forEach(b=>b.onclick=()=>{ if(MCH_MODE===b.dataset.m) return; MCH_MODE=b.dataset.m; seg(); anim=true; draw(); });
+ seg(); draw(); if(window.ResizeObserver){ let lw=wrap.clientWidth; new ResizeObserver(()=>{ if(Math.abs(wrap.clientWidth-lw)>4&&wrap.isConnected){ lw=wrap.clientWidth; draw(); } }).observe(wrap); } }
 
 /* ── 지출 내역 ── */
 const SP={st:'all',cat:'',mon:'',q:''};
