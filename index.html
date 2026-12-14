@@ -2527,9 +2527,11 @@ const NAVOPEN={sub:true,guide:false};
 /* 관리자 미리보기: 서버 연결 전(미리보기)에서만. 실제 운영 주소에서는 꺼짐 */
 const ADMIN={get on(){ if(CONFIG.API_URL) return false; const v=store.get('ican-admin'); return v===null||v===undefined?true:!!v; }, set(v){ if(!CONFIG.API_URL) store.set('ican-admin',!!v); }};
 const canSee=()=>!!AUTH.u||ADMIN.on;
-function drawNav(){ const li=canSee(); let gi=0, html='<span class="ind" id="navInd" aria-hidden="true"></span>', done={};
+/* 통합 로그인으로 들어왔는지 (사업단 카드·센터 전체는 통합 로그인에서만) */
+function isAll(){ const u=AUTH.u; return !!(u&&(u.mode==='all'||(u.mode==null&&u.reg))); }
+function drawNav(){ const li=canSee(); const fo=document.querySelector('.fl [data-go="overview"]'); if(fo) fo.hidden=!isAll(); let gi=0, html='<span class="ind" id="navInd" aria-hidden="true"></span>', done={};
  const item=(r,sub)=>`<a href="#${r.id}" data-r="${r.id}" class="${sub?'sub':''}" style="--c:${r.c};--i:${gi++}"><span class="nic"><svg class="i"><use href="#${r.icon}"/></svg>${r.auth&&!li?'<span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>':''}</span><span class="nl">${r.label}</span>${r.auth&&!li?'<span class="sr"> (로그인 필요)</span>':''}</a>`;
- ROUTES.forEach(r=>{ if(!r.grp){ html+=item(r); return; } if(done[r.grp]) return; done[r.grp]=1; const g=NAVG[r.grp], kids=ROUTES.filter(x=>x.grp===r.grp);
+ ROUTES.forEach(r=>{ if(r.id==='overview'&&!isAll()) return; if(!r.grp){ html+=item(r); return; } if(done[r.grp]) return; done[r.grp]=1; const g=NAVG[r.grp], kids=ROUTES.filter(x=>x.grp===r.grp);
   html+=`<div class="nav-grp ${NAVOPEN[r.grp]?'open':''}" data-g="${r.grp}" style="--c:${g.c}"><button type="button" class="nav-gh" aria-expanded="${!!NAVOPEN[r.grp]}" style="--i:${gi++}"><span class="nic"><svg class="i"><use href="#${g.icon}"/></svg></span><span class="nl">${g.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-sub"><div>${kids.map(k=>item(k,true)).join('')}</div></div></div>`; });
  $('#nav').innerHTML=html;
  document.querySelectorAll('.nav-gh').forEach(b=>b.onclick=()=>{ const g=b.parentNode, k=g.dataset.g; NAVOPEN[k]=!NAVOPEN[k]; g.classList.toggle('open',NAVOPEN[k]); b.setAttribute('aria-expanded',String(NAVOPEN[k])); setTimeout(()=>{ const ind=$('#navInd'); if(ind){ ind.style.transition='none'; moveInd(); requestAnimationFrame(()=>ind.style.transition=''); } },360); });
@@ -2784,7 +2786,7 @@ const TILES = [
 let QT=TILES, qGo=null;
 ROUTES.filter(r=>r.id&&!['home','mypage','status'].includes(r.id)&&!TILES.some(t=>t.r===r.id)).forEach(r=>TILES.push({r:r.id,t:r.label,s:'바로 가기',c:r.c,i:r.icon}));
 VIEWS.home = el => {
- QT=pjTiles(); { const k=HOME_SEL==='all'?0:QT.findIndex(t=>t.pj===HOME_SEL); quickIdx=k>=0?k:0; }
+ if(isAll()){ QT=pjTiles(); const k=HOME_SEL==='all'?0:QT.findIndex(t=>t.pj===HOME_SEL); quickIdx=k>=0?k:0; } else { QT=TILES.filter(t=>t.r!=='overview'); quickIdx=Math.min(quickIdx,QT.length-1); }
  const openNotice = (param && String(param).startsWith('notice:')) ? +String(param).split(':')[1] : -1;
  const dues = D.schedule.filter(s=>s.type==='마감' && dday(s.date)>=0).sort((a,b)=>String(a.date).localeCompare(b.date));
  const nd = dues[0];
@@ -2802,7 +2804,7 @@ VIEWS.home = el => {
   </div>
  </section>
  <section class="quick" id="quick" aria-roledescription="carousel" aria-label="바로가기">
-  <div class="qhead"><h2>사업단별 예산</h2><p>카드를 누르면 아래에 그 사업단 예산이 보여요</p></div>
+  <div class="qhead">${isAll()?'<h2>사업단별 예산</h2><p>카드를 누르면 아래에 그 사업단 예산이 보여요</p>':'<h2>무엇을 도와드릴까요?</h2><p>카드를 넘기거나 눌러서 바로 이동하세요</p>'}</div>
   <div class="qstage" id="qstage" tabindex="0">${QT.map((t,i)=>`<button class="qc" style="--c:${t.c}" data-i="${i}" aria-label="${t.t}: ${t.s}"><span class="chip">${pad(i+1)}</span><span class="ill">${t.ill||QICONS[t.q||t.r]||`<svg viewBox="0 0 132 118" aria-hidden="true"><ellipse cx="66" cy="106" rx="40" ry="5" fill="rgba(0,0,0,.06)"/><rect x="30" y="18" width="72" height="80" rx="20" fill="#fff" stroke="#eee" stroke-width="2"/><svg x="44" y="34" width="44" height="44" viewBox="0 0 24 24" class="i" style="color:${t.c}"><use href="#${t.i}"/></svg></svg>`}</span><h3>${t.t}</h3><p>${t.s}</p><span class="go">${t.go||'바로 가기'}<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}</div>
   <div class="qctl"><button class="nb" id="qPrev" aria-label="이전 카드"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nb" id="qPlay" aria-label="자동 넘김 멈추기"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><div class="qdots" id="qdots">${QT.map((t,i)=>`<button aria-label="${t.t}"></button>`).join('')}</div><button class="nb" id="qNext" aria-label="다음 카드"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </section>
@@ -3106,7 +3108,7 @@ let quickIdx=0, qTimer=null;
 function initQuick(){
  const stage=$('#qstage'); if(!stage) return;
  const cards=[...stage.children], dots=[...$('#qdots').children], n=cards.length;
- let cur=quickIdx; const Q3D=QT!==TILES; stage.classList.toggle('q3d',Q3D);
+ let cur=quickIdx; const Q3D=QT.some(t=>t.act); stage.classList.toggle('q3d',Q3D);
  let dir=0, sp=200;
  const layout=(drag=0)=>{
   if(!stage.isConnected) return; /* 다른 화면으로 넘어간 뒤에는 멈춤 */
@@ -3158,7 +3160,7 @@ function initQuick(){
  layout(); requestAnimationFrame(()=>{ const c=cards[cur]; c.classList.add('pop'); }); armQ();
 }
 /* 메인 배너 도우미 */
-const banners = () => [...(D.banners&&D.banners.length?D.banners:DEMO.banners)].sort((a,b)=>Number(a.order)-Number(b.order));
+const banners = () => [...(D.banners&&D.banners.length?D.banners:DEMO.banners)].filter(b=>isAll()||b.link!=='#overview').sort((a,b)=>Number(a.order)-Number(b.order));
 const markTitle = s => esc(s).replace(/\\n|\n/g,'<br>').replace(/\[(.+?)\]/g,'<span class="hl"><em>$1</em></span>');
 const markDesc = s => esc(s).replace(/\[(.+?)\]/g,'<b>$1</b>');
 function bannerBtn(text, link, primary){
@@ -4013,8 +4015,8 @@ function loginBind(px,done,multi){ const f=$('#'+px+'F'); const eye=f.querySelec
      if(!j||j.error==='알 수 없는 요청') return fail('서버가 아직 예전 버전이라 로그인할 수 없어요. 담당자에게 알려 주세요.');
      if(!j.ok){ return fail(lgMsg(j)); }
      token=j.token||''; ph=j.phone||''; } else ph=SUB.info.phone||'010-1234-5678';
-   if(!multi){ toks[pj]={token,phone:ph}; projects().forEach((q,k)=>{ if(q.go==='here'&&(q.api||'')===(CONFIG.API_URL||'')) toks[k]={token,phone:ph}; }); } /* 같은 시트의 다른 사업도 같은 로그인으로 */
-   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL&&!HUB.api,token,pj,toks,reg}); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n}님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); }
+   if(!multi) toks[pj]={token,phone:ph}; /* 사업별 로그인은 그 사업만 */
+   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL&&!HUB.api,token,pj,toks,reg,mode:multi?'all':'one'}); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n}님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); }
   catch(err){ er.textContent='시트 서버에 연결하지 못했어요. 담당자에게 웹 앱 액세스 권한(모든 사용자)을 확인해 달라고 알려 주세요.'; b.disabled=false; b.textContent='로그인'; } }; }
 function loginGate(el,R){ el.innerHTML=`<div class="lg-gate"><section class="card lg-card"><div class="lg-ic"><img class="chr-g" src="${CHR[1]}" alt="" width="110" height="147"><span class="lg-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h1 class="pt" style="font-size:28px;margin:6px 0 4px">로그인이 필요해요</h1><p class="lead" style="margin:0 0 18px"><b>${esc(R.label)}</b> 화면은 센터 연구원만 볼 수 있어요. 연구원 명단의 이름과 비밀번호로 로그인해 주세요.</p>${loginForm('lgG')}</section>
   </div>`;
@@ -4335,7 +4337,7 @@ function landing(force,quiet){
  loginBind('lpU',()=>{ const u=AUTH.u||{}, L=$('#lcAllL',w), rg=u.reg||{}; const gb=$('#lpGuest',w); if(gb) gb.hidden=true; $('#lcAllF',w).hidden=true; L.hidden=false;
   L.innerHTML=`<p class="lc-hi"><b>${esc(u.name||'')}</b>님, 들어갈 사업을 골라 주세요.</p><div class="lc-mine">${PJ.map((p,i)=>{ const st=pjState(p); return `<div class="lc-mi" style="--c:${p.c}"><i aria-hidden="true"></i><span>${pjName(p.name)}</span>${st==='here'?(rg[i]==='ok'?`<button type="button" class="btn p sm" data-in="${i}">들어가기</button>`:`<em class="no">${rg[i]==='NOT_REGISTERED'?'참여 안 함':rg[i]==='BAD_PW'?'비밀번호 다름':rg[i]==='LOCKED'?'잠김':'확인 안 됨'}</em>`):st==='link'?`<a class="btn sm" href="${esc(p.go)}" target="_blank" rel="noopener">이동</a>`:'<em>준비 중</em>'}</div>`; }).join('')}</div><button type="button" class="lc-sw" id="lcOut">다른 계정으로 로그인</button>`;
   L.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{...spring(260,22)});
-  $$a('[data-in]',L).forEach(b=>b.onclick=()=>{ b.disabled=true; fin(toW(),+b.dataset.in); });
+  $$a('[data-in]',L).forEach(b=>b.onclick=()=>{ b.disabled=true; HOME_SEL='all'; try{ sessionStorage.setItem('ican-hsel','all'); }catch(e){} fin(toW(),+b.dataset.in); });
   $('#lcOut',L).onclick=()=>{ const gb=$('#lpGuest',w); if(gb) gb.hidden=false; AUTH.set(null); drawNav(); authBox(); L.hidden=true; $('#lcAllF',w).hidden=false; const b=$('#lpUB'); if(b){ b.disabled=false; b.textContent='로그인'; } }; },true);
  w.querySelectorAll('[data-guest]').forEach(a=>a.onclick=e=>{ e.preventDefault(); try{ sessionStorage.setItem('ican-guest','1'); }catch(err){} fin(a.dataset.guest); });
  $('#lpGuest',w).onclick=()=>{ try{ sessionStorage.setItem('ican-guest','1'); }catch(err){} fin('home'); };
@@ -4530,29 +4532,32 @@ function pjTiles(){ const L=projects().map((p,i)=>({p,i})).filter(x=>x.p.go!=='l
   return {pj:i,t:esc(pjShort(p.name)),s:soon?'준비 중':lock?'로그인하면 예산이 보여요':r&&r.C?`편성 ${krw(r.C.T.amount)} · 집행 ${r.C.T.rate}%`:r&&r.need?'통합 로그인하면 보여요':'예산 보기',c:p.c,go:soon?'준비 중':'예산 보기',
    ill:r&&r.C&&!lock?`<span class="qdn">${donut(r.C.T,p.c,104)}</span>`:`<img class="qimg" src="${CHR[[1,7,6,4,5,3][i%6]]}" alt="" width="99" height="132">`,act:soon?()=>toast(`${pjShort(p.name)}은(는) 준비 중이에요`):()=>homeSel(i,true)}; })]; }
 function homeSel(v,fromCard){ HOME_SEL=v; if(!fromCard&&qGo){ const k=v==='all'?0:QT.findIndex(t=>t.pj===v); if(k>=0) qGo(k); } try{ sessionStorage.setItem('ican-hsel',String(v)); }catch(e){} labHomeFill(true); const k=$('#labK'); if(k){ const r=k.getBoundingClientRect(); if(r.top>innerHeight*.75||r.top<0) k.scrollIntoView({behavior:'smooth',block:'start'}); } }
-function labHomeHTML(){ return `<section class="card lab-k" id="labK" aria-busy="true" aria-live="polite"><div class="hd" id="labKh"><span class="ic" style="--c:#5B6CD6"><svg class="i"><use href="#i-won"/></svg></span><h2>센터 전체 예산</h2></div><div id="labKb">${labSkel(4)}</div></section>`; }
+function labHomeHTML(){ return `<section class="card lab-k" id="labK" aria-busy="true" aria-live="polite"><div class="hd" id="labKh"><span class="ic" style="--c:#5B6CD6"><svg class="i"><use href="#i-won"/></svg></span><h2>${isAll()?'센터 전체 예산':'우리 사업단 예산'}</h2></div><div id="labKb">${labSkel(4)}</div></section>`; }
 const labLock=(msg)=>`<div class="lab-lock"><img src="${CHR[3]}" alt="" width="92" height="117"><div><b>로그인하면 사업단 예산이 보여요</b><p>${msg}</p></div><button type="button" class="btn p" data-lab-in>로그인</button></div>`;
 async function labHomeFill(swap){ const box=$('#labKb'), hd=$('#labKh'); if(!box) return;
  if(!canSee()){ $('#labK').removeAttribute('aria-busy'); hd.innerHTML=`<span class="ic" style="--c:#5B6CD6"><svg class="i"><use href="#i-won"/></svg></span><h2>사업단 예산</h2>`; box.innerHTML=labLock('편성액·쓴 돈·쓸 예정·남은 돈은 센터 연구원만 볼 수 있어요. 통합 로그인하면 모든 사업단이 한 번에 보여요.');
   const ul=$('#labRecent'); if(ul){ ul.innerHTML='<li class="empty">로그인하면 최근 집행이 보여요</li>'; const a=$('#lrAdd'); if(a) a.onclick=()=>landing(true); } document.querySelectorAll('[data-lab-in]').forEach(b=>b.onclick=()=>landing(true)); return; }
  if(!swap){ const d0=await labReady(); if(!$('#labKb')) return; if(LAB.fresh){ LAB.fresh=false; render(); return; } }
- const had=!!LAB.all; const all=await labAll(); if(!$('#labKb')) return;
- if(!had&&location.hash.replace('#','')in{'':1,home:1}){ /* 처음 숫자를 받으면 카드에 사업단 숫자를 채워 다시 그림 */ const st=$('#qstage'); if(st){ QT=pjTiles(); st.querySelectorAll('.qc').forEach((c,k)=>{ const t=QT[k]; if(!t) return; c.querySelector('.ill').innerHTML=t.ill; c.querySelector('p').textContent=t.s.replace(/&amp;/g,'&'); c.setAttribute('aria-label',`${t.t}: ${t.s}`); }); dnGrow(st); } }
+ let all, had=true;
+ if(isAll()){ had=!!LAB.all; all=await labAll(); }
+ else { const d=await labReady(); const p=pjCur(); all=[d?{p:p.p,i:p.i,d,C:labCalc(d)}:{p:p.p,i:p.i,err:true}]; }
+ if(!$('#labKb')) return;
+ if(isAll()&&!had&&location.hash.replace('#','')in{'':1,home:1}){ /* 처음 숫자를 받으면 카드에 사업단 숫자를 채워 다시 그림 */ const st=$('#qstage'); if(st){ QT=pjTiles(); st.querySelectorAll('.qc').forEach((c,k)=>{ const t=QT[k]; if(!t) return; c.querySelector('.ill').innerHTML=t.ill; c.querySelector('p').textContent=t.s.replace(/&amp;/g,'&'); c.setAttribute('aria-label',`${t.t}: ${t.s}`); }); dnGrow(st); } }
  $('#labK').removeAttribute('aria-busy');
- const sel=HOME_SEL==='all'?null:all.find(r=>r.i===HOME_SEL);
- $$a('#qstage .qc').forEach((c,k)=>c.classList.toggle('picked',HOME_SEL==='all'?k===0:QT[k]&&QT[k].t===esc(pjShort((projects()[HOME_SEL]||{}).name||''))));
+ const sel=!isAll()?all[0]:HOME_SEL==='all'?null:all.find(r=>r.i===HOME_SEL);
+ if(isAll()) $$a('#qstage .qc').forEach((c,k)=>c.classList.toggle('picked',HOME_SEL==='all'?k===0:QT[k]&&QT[k].t===esc(pjShort((projects()[HOME_SEL]||{}).name||''))));
  if(!sel){ /* 센터 전체 */
   const ok=all.filter(r=>r.C), T=ok.reduce((t,r)=>({amount:t.amount+r.C.T.amount,done:t.done+r.C.T.done,plan:t.plan+r.C.T.plan}),{amount:0,done:0,plan:0}); T.left=T.amount-T.done-T.plan; T.rate=pct(T.done,T.amount);
   hd.innerHTML=`<span class="ic" style="--c:#5B6CD6"><svg class="i"><use href="#i-won"/></svg></span><h2>센터 전체 예산</h2><span class="pill">${ok.length}/${all.length} 사업단</span><a class="more" href="#overview" data-go="overview">센터 전체 자세히</a>`;
   box.innerHTML=kpiHTML(T)+`<div class="hdn">${all.map(r=>`<button type="button" class="hdn-c ${r.C?'':'off'}" data-hs="${r.i}" style="--c:${r.p.c}">${r.C?donut(r.C.T,r.p.c,118):`<span class="hdn-x"><img src="${CHR[2]}" alt="" width="60" height="87"></span>`}<b>${esc(pjShort(r.p.name))}</b><small>${r.C?`<span class="num">${krw(r.C.T.done)}</span> / <span class="num">${krw(r.C.T.amount)}</span>`:r.need?'통합 로그인하면 보여요':'불러오지 못했어요'}</small>${r.C&&r.C.T.plan?`<em>쓸 예정 <span class="num">${krw(r.C.T.plan)}</span></em>`:''}</button>`).join('')}</div>
    <div class="lk-foot"><span class="lgd"><i class="d"></i>쓴 돈</span><span class="lgd"><i class="p"></i>쓸 예정</span><span class="lgd"><i></i>남은 돈</span></div>`;
   box.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.hs; const k=QT.findIndex((t,x)=>x>0&&t.t===esc(pjShort(projects()[i].name))); homeSel(i); });
- } else if(!sel.C){ hd.innerHTML=`<span class="ic" style="--c:${sel.p.c}"><svg class="i"><use href="#i-won"/></svg></span><h2>${pjName(sel.p.name)}</h2><button type="button" class="more" data-hs-all>센터 전체로</button>`;
+ } else if(!sel.C){ hd.innerHTML=`<span class="ic" style="--c:${sel.p.c}"><svg class="i"><use href="#i-won"/></svg></span><h2>${pjName(sel.p.name)}</h2>${isAll()?'<button type="button" class="more" data-hs-all>센터 전체로</button>':''}`;
   box.innerHTML=`<div class="lab-lock"><img src="${CHR[2]}" alt="" width="92" height="133"><div><b>${sel.need?'이 사업단은 통합 로그인하면 보여요':'시트를 불러오지 못했어요'}</b><p>${sel.need?'로그인 창의 「통합 로그인」에서 같은 이름·비밀번호로 들어오면 모든 사업단 예산이 함께 보여요.':'잠시 뒤 다시 열어 주세요.'}</p></div>${sel.need?'<button type="button" class="btn p" data-lab-in>통합 로그인</button>':''}</div>`;
   box.querySelectorAll('[data-lab-in]').forEach(b=>b.onclick=()=>landing(true));
  } else { /* 사업단 하나 */
   const C=sel.C, c=sel.p.c, top=[...C.rows].sort((a,b)=>b.amount-a.amount).slice(0,7), mx=Math.max(1,...top.map(r=>Math.max(r.amount,r.done+r.plan)));
-  hd.innerHTML=`<span class="ic" style="--c:${c}"><svg class="i"><use href="#i-won"/></svg></span><h2 class="hk-n">${pjName(sel.p.name)}</h2><button type="button" class="more" data-hs-all>센터 전체로</button><button type="button" class="btn sm" data-hs-go>예산 현황 자세히</button>`;
+  hd.innerHTML=`<span class="ic" style="--c:${c}"><svg class="i"><use href="#i-won"/></svg></span><h2 class="hk-n">${pjName(sel.p.name)}</h2>${isAll()?'<button type="button" class="more" data-hs-all>센터 전체로</button>':'<span class="more"></span>'}<button type="button" class="btn sm" data-hs-go>예산 현황 자세히</button>`;
   box.innerHTML=`<div class="hk-one" style="--pj:${c}"><div class="hk-dn">${donut(C.T,c,170)}<small>예정 포함 <b class="num">${pct(C.T.done+C.T.plan,C.T.amount)}%</b></small></div><div>${kpiHTML(C.T,'k2')}</div></div>
    <h3 class="hk-h">비목별</h3><ul class="hk-b">${top.map(r=>`<li><span class="hk-bn"><i style="--c:${catColor(sel.d,r.cat)}"></i>${esc(r.cat)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</span><span class="hk-bt"><i class="a" style="width:${r.amount/mx*100}%"></i><i class="d" style="width:${r.done/mx*100}%;--c:${c}"></i><i class="p" style="left:${r.done/mx*100}%;width:${r.plan/mx*100}%;--c:${c}"></i></span><span class="hk-bv num ${r.left<0?'bad':''}">${r.amount?r.rate+'%':'—'}<small>${krw(r.done)} / ${krw(r.amount)}</small></span></li>`).join('')||'<li class="empty">비목이 없어요</li>'}</ul>`;
   box.querySelectorAll('.hk-bt i').forEach((b,k)=>b.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{...spring(150,20),delay:80+k*25,fill:'backwards'}));
@@ -4650,6 +4655,7 @@ VIEWS.ops = async el => {
 
 /* ── 센터 전체: 사업단별 예산 비교 (통합 로그인한 사업만) ── */
 VIEWS.overview = async el => {
+ if(!isAll()){ el.innerHTML=`<div class="lab-h"><h1 class="pt">센터 전체</h1></div><section class="card">${labEmpty('센터 전체는 통합 로그인으로 들어왔을 때만 볼 수 있어요.')}<div style="text-align:center"><button type="button" class="btn p" id="ovIn">통합 로그인</button></div></section>`; $('#ovIn').onclick=()=>landing(true); return; }
  const L=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here');
  el.innerHTML=`<div class="lab-h"><h1 class="pt">센터 전체</h1><span class="pill">${L.length}개 사업단</span></div><section class="card lab-k" id="ovK">${labSkel(4)}</section><div class="ovg" id="ovG">${L.map(()=>`<section class="card ov">${labSkel(3)}</section>`).join('')}</div>`;
  const u=AUTH.u||{}; const res=await Promise.all(L.map(async x=>{ if(!x.p.api&&!HUB.api) return {...x,d:labDemo(x.i)};
