@@ -4315,7 +4315,7 @@ function landing(force,quiet){
     <div class="lc-pane" id="lcOne" role="tabpanel" aria-labelledby="lcT1"><p class="lc-lb" id="lcPjL">사업 선택</p><div class="lc-pj" role="radiogroup" aria-labelledby="lcPjL">${projects().map((p,i)=>`<button type="button" role="radio" aria-checked="false" data-pj="${i}" style="--c:${p.c}"><i aria-hidden="true"></i><span>${pjName(p.name)}</span>${pjState(p)==='soon'?'<em>준비 중</em>':pjState(p)==='link'?'<em class="ln">바로가기</em>':''}<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>`).join('')}</div>
      <div id="lcHere">${loginForm('lpL')}</div>
      <div id="lcElse" class="lc-else" hidden></div></div>
-    <div class="lc-pane" id="lcAll" role="tabpanel" aria-labelledby="lcT2" hidden><p class="lc-info">센터의 여러 사업에 참여하는 분은 <b>한 번만 로그인</b>하고, 참여 중인 사업을 골라 들어가요.</p><div id="lcAllF">${loginForm('lpU')}</div><div id="lcAllL" hidden></div></div>
+    <div class="lc-pane" id="lcAll" role="tabpanel" aria-labelledby="lcT2" hidden><p class="lc-info">한 번 로그인하면 <b>센터의 모든 사업단</b> 예산을 한 화면에서 봐요.</p><div id="lcAllF">${loginForm('lpU')}</div><div id="lcAllL" hidden></div></div>
     ${ADMIN.on?'<button type="button" class="lp-adm" id="lpAdm"><span class="adm-dot"></span>관리자 미리보기로 들어가기</button>':''}<button type="button" class="lp-guest" id="lpGuest">로그인 없이 홈 둘러보기</button></section>
    <p class="lp-foot">문의 041-423-2429 · 호서대학교 AI·SW교육센터</p></div>`;
  document.body.appendChild(w); document.body.classList.add('lp-on');
@@ -4334,7 +4334,8 @@ function landing(force,quiet){
  pjPick(pi);
  const tab=k=>{ $('#lcT1',w).setAttribute('aria-selected',String(k===1)); $('#lcT2',w).setAttribute('aria-selected',String(k===2)); $('#lcOne',w).hidden=k!==1; $('#lcAll',w).hidden=k!==2; const pane=k===1?$('#lcOne',w):$('#lcAll',w); pane.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{...spring(300,26)}); setTimeout(()=>{ const n=k===1?$('#lpLN'):$('#lpUN'); n&&!n.closest('[hidden]')&&n.focus({preventScroll:true}); },60); };
  $('#lcT1',w).onclick=()=>tab(1); $('#lcT2',w).onclick=()=>tab(2);
- loginBind('lpU',()=>{ const u=AUTH.u||{}, L=$('#lcAllL',w), rg=u.reg||{}; const gb=$('#lpGuest',w); if(gb) gb.hidden=true; $('#lcAllF',w).hidden=true; L.hidden=false;
+ loginBind('lpU',()=>{ const u=AUTH.u||{}, L=$('#lcAllL',w), rg=u.reg||{}; const gb=$('#lpGuest',w); if(gb) gb.hidden=true;
+  /* 통합 로그인은 고를 것 없이 바로 센터 전체 화면으로 */ HOME_SEL='all'; try{ sessionStorage.setItem('ican-hsel','all'); }catch(e){} const k0=Object.keys(rg).map(Number).find(k=>rg[k]==='ok'); if(k0!=null){ $('#lcAllF',w).hidden=true; fin('home',k0); return; } $('#lcAllF',w).hidden=true; L.hidden=false;
   L.innerHTML=`<p class="lc-hi"><b>${esc(u.name||'')}</b>님, 들어갈 사업을 골라 주세요.</p><div class="lc-mine">${PJ.map((p,i)=>{ const st=pjState(p); return `<div class="lc-mi" style="--c:${p.c}"><i aria-hidden="true"></i><span>${pjName(p.name)}</span>${st==='here'?(rg[i]==='ok'?`<button type="button" class="btn p sm" data-in="${i}">들어가기</button>`:`<em class="no">${rg[i]==='NOT_REGISTERED'?'참여 안 함':rg[i]==='BAD_PW'?'비밀번호 다름':rg[i]==='LOCKED'?'잠김':'확인 안 됨'}</em>`):st==='link'?`<a class="btn sm" href="${esc(p.go)}" target="_blank" rel="noopener">이동</a>`:'<em>준비 중</em>'}</div>`; }).join('')}</div><button type="button" class="lc-sw" id="lcOut">다른 계정으로 로그인</button>`;
   L.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{...spring(260,22)});
   $$a('[data-in]',L).forEach(b=>b.onclick=()=>{ b.disabled=true; HOME_SEL='all'; try{ sessionStorage.setItem('ican-hsel','all'); }catch(e){} fin(toW(),+b.dataset.in); });
