@@ -2442,6 +2442,27 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 .gd-t b{font-size:20px;margin-left:auto}.gd-t small{font-size:13.5px;font-weight:800;color:var(--mute)}.gd-t small.up{color:#2C7BD0}.gd-t small.dn{color:var(--pri)}
 .bv .hk-one{grid-template-columns:auto 1fr;gap:28px}
 @media (max-width:860px){.bv .hk-one{grid-template-columns:1fr}.gd-r{grid-template-columns:1fr}}
+.bcal .hd{align-items:center}.bcal .hd .btn{margin-left:auto}
+.bc-w{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.bc-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bc-hd strong{font-size:20px;min-width:130px;text-align:center}
+.bc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.bc-g>small{text-align:center;font-size:13.5px;font-weight:700;color:var(--mute);padding:4px 0}
+.bc-d{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-height:92px;padding:8px;border:0;border-radius:14px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);font:inherit;text-align:left;cursor:pointer;min-width:0;transition:transform .16s var(--ease-out),box-shadow .15s ease}
+.bc-d.x{background:none;box-shadow:none;cursor:default}
+.bc-d b{font-size:15px;font-weight:800}.bc-d.sun b{color:var(--pri)}.bc-d.sat b{color:#2C7BD0}
+.bc-d.on b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff}
+.bc-d.sel{box-shadow:inset 0 0 0 2px var(--pri);background:#fff}
+.bc-d:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pri) 40%,var(--line))}.bc-d:active{transform:scale(.97)}
+.bc-d i{display:block;font-style:normal;font-size:12.5px;font-weight:600;padding:2px 6px;border-radius:6px;background:#FFF3D6;color:#7A5A12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-d i.due{background:#FDE3E5;color:var(--pri)}
+.bc-d em{font-style:normal;font-size:12px;color:var(--mute);font-weight:700}
+.bc-s h3{display:flex;align-items:center;gap:8px;font-size:17px;margin:4px 0 10px}.bc-s h3 .more{margin-left:auto}
+.bc-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bc-l li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card2);font-size:15px}
+.bc-l li.empty{display:flex;flex-direction:column;gap:10px;color:var(--mute);justify-content:center;text-align:center}
+.bc-l time{font-size:13px;color:var(--mute)}
+@media (max-width:980px){.bc-w{grid-template-columns:1fr}.bc-d{min-height:64px;padding:6px}.bc-d i{font-size:11px}}
+@media (max-width:560px){.bc-d i{display:none}.bc-d{min-height:48px}}
 </style>
 <script>new MutationObserver(()=>{for(const s of document.querySelectorAll('svg.i:not([aria-hidden]),.ill svg:not([aria-hidden])'))s.setAttribute('aria-hidden','true');for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#C8303D"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -3035,7 +3056,8 @@ VIEWS.home = el => {
   <div class="qctl"><button class="nb" id="qPrev" aria-label="이전 카드"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nb" id="qPlay" aria-label="자동 넘김 멈추기"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><div class="qdots" id="qdots">${QT.map((t,i)=>`<button aria-label="${t.t}"></button>`).join('')}</div><button class="nb" id="qNext" aria-label="다음 카드"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </section>
  ${labHomeHTML()}
- <div class="grid g2 hm2">
+ ${bigCalHTML()}
+ <div class="grid hm2">
   <section class="card nc" id="notices">
    <div class="hd"><span class="bell mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#gbell"/></svg></span><h2>공지사항</h2><span class="pill">${D.notices.length}건</span></div>
    <ul class="nlist" id="nlist">${[...D.notices].map((n,i)=>({n,i})).sort((a,b)=>(b.n.important==='Y')-(a.n.important==='Y')||String(b.n.date).localeCompare(a.n.date)).map(({n,i},j)=>{const d=new Date(n.date); const fresh=dday(n.date)>=-3; return `<li class="${n.important==='Y'?'imp':''} ${i===openNotice?'open':''} ${j>=NOTICE_SHOW&&i!==openNotice?'extra':''}">
@@ -3045,17 +3067,9 @@ VIEWS.home = el => {
     ${n.body?`<div class="nbody2"><div>${markText(n.body)}</div></div>`:''}</li>`}).join('') || '<li class="empty">공지가 없습니다</li>'}</ul>
    ${D.notices.length>NOTICE_SHOW?`<button class="nmore" id="nmore" aria-expanded="false"><span>공지 ${D.notices.length-NOTICE_SHOW}건 더보기</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`:''}
   </section>
-  <section class="card cal" id="calCard">
-   <div class="hd"><span class="calic" aria-hidden="true"><b>${today.getMonth()+1}월</b><i>${today.getDate()}</i></span><div class="calt"><h2>오늘, ${today.getMonth()+1}월 ${today.getDate()}일 <small>(${'일월화수목금토'[today.getDay()]})</small></h2><span class="note">${nd?`가장 가까운 마감 <b style="color:var(--warn)">D-${dday(nd.date)||'DAY'}</b>`:'예정된 마감이 없어요'}</span></div>
-    <button class="calbtn" id="calToggle" aria-expanded="false" aria-controls="calMonth"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>달력 펼치기</span></button></div>
-   <div class="week">${week.map(d=>`<button class="wd" data-day="${ymd(d)}"><small>${'일월화수목금토'[d.getDay()]}</small><b class="${ymd(d)===ymd(today)?'on':''} ${has.has(ymd(d))?'has':''}">${d.getDate()}</b></button>`).join('')}</div>
-   <div class="calm" id="calMonth"><div><div class="calm-in" id="calMonthIn"></div></div></div>
-   <ul class="tl2" id="calList"></ul>
-   <div class="legend"><span><i class="lg on"></i>오늘</span><span><i class="lg has"></i>일정</span></div>
-  </section>
  </div>`;
  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ const li=b.closest('li'); if(!li.querySelector('.nbody2')) return; const o=li.classList.toggle('open'); b.setAttribute('aria-expanded',o); });
- initCal(sched);
+ initBigCal();
  const nm=$('#nmore'); if(nm) nm.onclick=()=>{ const o=$('#nlist').classList.toggle('all'); nm.setAttribute('aria-expanded',o); nm.querySelector('span').textContent = o ? '접기' : `공지 ${D.notices.length-NOTICE_SHOW}건 더보기`; };
  if(openNotice>=0) setTimeout(()=>$('#notices').scrollIntoView({behavior:'smooth',block:'center'}),50);
  initHero();
@@ -3065,6 +3079,46 @@ VIEWS.home = el => {
 
 
 /* 홈 달력: 이번 주 줄 + 펼치는 한 달 달력 + 날짜를 누르면 그날 일정만 */
+/* 큰 달력: 달 전체를 펼쳐 보여 주고, 날짜를 누르면 그날 일정. 로그인하면 일정 추가·수정·삭제 (시트 '일정' 탭) */
+let BC_VIEW=null, BC_SEL=null;
+function bigCalHTML(){ return `<section class="card bcal" id="bCal"><div class="hd"><span class="calic" aria-hidden="true"><b>${today.getMonth()+1}월</b><i>${today.getDate()}</i></span><h2>일정</h2><button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul></div></div></section>`; }
+function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||new Date(today.getFullYear(),today.getMonth(),1);
+ const S=[...D.schedule].sort((a,b)=>String(a.date).localeCompare(b.date)), by={}; S.forEach(s=>(by[s.date] ||= []).push(s));
+ const chip=s=>{ const dd=dday(s.date); return dd===0?'오늘':dd>0?'D-'+dd:fmtDate(s.date); };
+ const drawM=()=>{ const y=BC_VIEW.getFullYear(), m=BC_VIEW.getMonth(), first=new Date(y,m,1), days=new Date(y,m+1,0).getDate(); let c='';
+  for(let i=0;i<first.getDay();i++) c+='<span class="bc-d x"></span>';
+  for(let d=1;d<=days;d++){ const k=ymd(new Date(y,m,d)), ev=by[k]||[], wd=new Date(y,m,d).getDay();
+   c+=`<button type="button" class="bc-d ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${wd===0?'sun':wd===6?'sat':''}" data-day="${k}" aria-label="${m+1}월 ${d}일${ev.length?' 일정 '+ev.length+'개':''}"><b>${d}</b>${ev.slice(0,2).map(s=>`<i class="${s.type==='마감'?'due':''}">${esc(s.title)}</i>`).join('')}${ev.length>2?`<em>+${ev.length-2}</em>`:''}</button>`; }
+  $('#bcM',box).innerHTML=`<div class="bc-hd"><button type="button" class="mnav" data-mv="-1" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong>${y}년 ${m+1}월</strong><button type="button" class="mnav" data-mv="1" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="more" data-mv="0">오늘</button></div><div class="bc-g">${'일월화수목금토'.split('').map(w=>`<small>${w}</small>`).join('')}${c}</div>`;
+  $$a('[data-mv]',box).forEach(b=>b.onclick=()=>{ const v=+b.dataset.mv; BC_VIEW=v?new Date(y,m+v,1):new Date(today.getFullYear(),today.getMonth(),1); if(!v) BC_SEL=null; drawAll(); });
+  $$a('.bc-d[data-day]',box).forEach(b=>{ b.onclick=()=>{ BC_SEL=BC_SEL===b.dataset.day?null:b.dataset.day; drawAll(); }; b.ondblclick=()=>schedDialog({date:b.dataset.day}); }); };
+ const drawL=()=>{ const L=BC_SEL?(by[BC_SEL]||[]):S.filter(s=>dday(s.date)>=0).slice(0,8);
+  $('#bcH',box).innerHTML=BC_SEL?`${fmtDate(BC_SEL)} 일정 <button type="button" class="more" id="bcAll">다가오는 일정</button>`:'다가오는 일정';
+  $('#bcL',box).innerHTML=L.map(s=>`<li class="${s.type==='마감'?'due':''}"><span class="dchip ${s.type==='마감'?'red':''}">${chip(s)}</span><span class="tt">${markText(s.title)}</span><time>${fmtDate(s.date)}</time><button type="button" class="bt-e" data-ed="${S.indexOf(s)}">수정</button></li>`).join('')||`<li class="empty">${BC_SEL?'이날 일정이 없어요':'다가오는 일정이 없어요'}${BC_SEL?`<button type="button" class="btn sm" id="bcAddD">이날 일정 추가</button>`:''}</li>`;
+  const a=$('#bcAll',box); if(a) a.onclick=()=>{ BC_SEL=null; drawAll(); };
+  const ad=$('#bcAddD',box); if(ad) ad.onclick=()=>schedDialog({date:BC_SEL});
+  $$a('[data-ed]',box).forEach(b=>b.onclick=()=>schedDialog(S[+b.dataset.ed])); };
+ const drawAll=()=>{ drawM(); drawL(); };
+ $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today)});
+ drawAll(); }
+async function schedSave(action,item){ if(!canSee()){ landing(true); return null; }
+ if(!CONFIG.API_URL){ let L=[...D.schedule]; if(action==='schedDel') L=L.filter(s=>s!==item.ref); else if(item.ref) L=L.map(s=>s===item.ref?{...s,date:item.date,title:item.title,type:item.type}:s); else L.push({date:item.date,title:item.title,type:item.type}); D={...D,schedule:L}; return {ok:true}; }
+ const u=AUTH.u||{}; try{ const j=await apiPost({action,token:u.token||'',pj:pjCur().p.name,item:{row:item.row||'',old:item.old||'',date:item.date,title:item.title,type:item.type}});
+  if(j&&j.ok){ await loadContent(); return j; } toast(j&&j.error==='NEED_LOGIN'?'로그인이 끝났어요. 다시 로그인해 주세요':j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 일정을 고칠 수 있어요':'저장하지 못했어요: '+((j&&j.error)||'')); }catch(e){ toast('시트 서버에 연결하지 못했어요'); } return null; }
+function schedDialog(s){ if(!canSee()){ landing(true); return; } const isNew=!s||!s.title; s=s||{};
+ const {md,close}=labDlg(isNew?'일정 추가':'일정 수정',`<form class="lf" id="scF" novalidate>
+  <div class="lf2"><label>날짜<input id="scD" type="date" value="${esc(s.date||ymd(today))}" required></label><label>구분<select id="scT"><option value="일정" ${s.type!=='마감'?'selected':''}>일정</option><option value="마감" ${s.type==='마감'?'selected':''}>마감</option></select></label></div>
+  <label>제목<input id="scN" value="${esc(s.title||'')}" placeholder="예: 월간 정산 회의…" autocomplete="off" maxlength="100" required></label>
+  <p class="lf-e" id="scE" role="alert"></p><div class="lf-a">${isNew?'':'<button type="button" class="btn" id="scX">삭제</button>'}<button type="submit" class="btn p" id="scB">${isNew?'추가':'저장'}</button></div></form>`);
+ setTimeout(()=>$('#scN',md).focus(),60);
+ const done=msg=>{ close(); toast(msg); BC_SEL=$('#scD',md).value||BC_SEL; const v=new Date(BC_SEL); if(!isNaN(v)) BC_VIEW=new Date(v.getFullYear(),v.getMonth(),1); initBigCal(); };
+ $('#scF',md).onsubmit=async ev=>{ ev.preventDefault(); const date=$('#scD',md).value, title=$('#scN',md).value.trim(), er=$('#scE',md);
+  if(!date){ er.textContent='날짜를 골라 주세요'; return; } if(!title){ er.textContent='제목을 적어 주세요'; $('#scN',md).focus(); return; }
+  const b=$('#scB',md); b.disabled=true; b.textContent='저장 중…';
+  const r=await schedSave('schedSave',{ref:isNew?null:s,row:s.row,old:s.title,date,title,type:$('#scT',md).value});
+  if(r) done(isNew?'일정을 추가했어요':'일정을 고쳤어요'); else { b.disabled=false; b.textContent=isNew?'추가':'저장'; } };
+ const x=$('#scX',md); if(x) x.onclick=async()=>{ if(x.dataset.sure!=='1'){ x.dataset.sure='1'; x.textContent='한 번 더 누르면 삭제'; return; } x.disabled=true; const r=await schedSave('schedDel',{ref:s,row:s.row,old:s.title,date:s.date,title:s.title,type:s.type}); if(r) done('일정을 지웠어요'); else x.disabled=false; }; }
+
 function initCal(sched){
  const list=$('#calList'), monthBox=$('#calMonthIn'), tg=$('#calToggle'); if(!list) return;
  let view=new Date(today.getFullYear(),today.getMonth(),1), sel=null;
