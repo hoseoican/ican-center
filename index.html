@@ -2463,6 +2463,24 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 .bc-l time{font-size:13px;color:var(--mute)}
 @media (max-width:980px){.bc-w{grid-template-columns:1fr}.bc-d{min-height:64px;padding:6px}.bc-d i{font-size:11px}}
 @media (max-width:560px){.bc-d i{display:none}.bc-d{min-height:48px}}
+.bc-f select{height:36px;padding:0 30px 0 12px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700}
+.bcal .hd .bc-f{margin-left:auto}.bcal .hd .btn{margin-left:0}
+.bc-d.pay b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2.5px #2FA36B;color:#1E7A4E}
+.bc-d.pay.on b{background:var(--pri);color:#fff;box-shadow:0 0 0 2.5px #2FA36B,0 0 0 4.5px #fff inset}
+.bc-pt{font-size:11.5px;font-weight:700;color:#1E7A4E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-d i.bs,.bc-d i.bm,.bc-d i.be{background:#E3EEFB;color:#1F5FA8}
+.bc-d i{position:relative;z-index:1;height:21px;line-height:17px;flex:none}
+.bc-d i.bs{margin-right:-11px;border-radius:6px 0 0 6px;overflow:visible;text-overflow:clip}
+.bc-d i.bm{margin:0 -11px;border-radius:0}
+.bc-d i.be{margin-left:-11px;border-radius:0 6px 6px 0}
+.bc-d i.due.bs,.bc-d i.due.bm,.bc-d i.due.be{background:#FDE3E5;color:var(--pri)}
+.bc-d{overflow:visible}
+.bc-pj{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.bc-rp{margin-left:6px;font-size:11.5px;font-weight:800;color:#1E7A4E}
+.bc-l li.pay .dchip{background:#E2F4EA;color:#1E7A4E}
+.bc-lg{display:flex;gap:14px;margin-top:12px;font-size:13px;color:var(--mute)}.bc-lg span{display:inline-flex;align-items:center;gap:6px}
+.bc-lg i{width:12px;height:12px;border-radius:50%}.bc-lg i.o{box-shadow:inset 0 0 0 2.5px #2FA36B}.bc-lg i.g{background:#FFE7A8;border-radius:4px}.bc-lg i.r{background:#FDE3E5;border-radius:4px}
+.sc-rp{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-weight:700}
 </style>
 <script>new MutationObserver(()=>{for(const s of document.querySelectorAll('svg.i:not([aria-hidden]),.ill svg:not([aria-hidden])'))s.setAttribute('aria-hidden','true');for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#C8303D"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -2604,7 +2622,10 @@ const DEMO = {
  schedule:[
   {date:ymd(new Date(today.getFullYear(),today.getMonth()+1,0)), title:'이번 달 지출 내역 [입력 마감]', type:'마감'},
   {date:ymd(addDays(new Date(today.getFullYear(),today.getMonth()+1,0),5)), title:'월간 정산 회의', type:'일정'},
-  {date:ymd(addDays(today,3)), title:'사업단 운영 현황 점검', type:'일정'}
+  {date:ymd(addDays(today,3)), title:'사업단 운영 현황 점검', type:'일정'},
+  {date:`${today.getFullYear()}-01-10`, title:'강사비 지급일', type:'지출일', rep:'매월'},
+  {date:`${today.getFullYear()}-01-25`, title:'인건비 지급일', type:'지출일', rep:'매월'},
+  {date:ymd(addDays(today,7)), end:ymd(addDays(today,9)), title:'현장 점검 출장', type:'일정', pj:'2027 초등학교 방과후 프로그램 공급사업(소외지역형)'}
  ],
  docs:[
   {id:'R1',name:'강사 서류',category:'강의 전 서류',phase:'강의 전',cycle:'최초 1회',due:'합격 안내 후 7일',who:'합격 강사',formats:'hwp,hwpx',form:'',desc:'강사 이력카드·개인정보 동의서·신분증·통장 사본 등 기본 서류',required:'Y'},
@@ -3079,45 +3100,70 @@ VIEWS.home = el => {
 
 
 /* 홈 달력: 이번 주 줄 + 펼치는 한 달 달력 + 날짜를 누르면 그날 일정만 */
-/* 큰 달력: 달 전체를 펼쳐 보여 주고, 날짜를 누르면 그날 일정. 로그인하면 일정 추가·수정·삭제 (시트 '일정' 탭) */
-let BC_VIEW=null, BC_SEL=null;
-function bigCalHTML(){ return `<section class="card bcal" id="bCal"><div class="hd"><span class="calic" aria-hidden="true"><b>${today.getMonth()+1}월</b><i>${today.getDate()}</i></span><h2>일정</h2><button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul></div></div></section>`; }
+/* 큰 달력: 달 전체를 펼쳐 보여 주고, 날짜를 누르면 그날 일정. 로그인하면 일정 추가·수정·삭제 (시트 '일정' 탭)
+   구분: 일정 · 마감 · 지출일(날짜에 동그라미) / 끝 날짜를 넣으면 며칠 이어지는 일정 / 반복 '매월'이면 달마다 같은 날
+   사업: 비우면 센터 공통, 사업 이름을 넣으면 그 사업단 일정 (사업단별 사이트 달력과 같은 탭을 함께 씀) */
+let BC_VIEW=null, BC_SEL=null, BC_PJ='';
+const SC_T=['일정','마감','지출일'];
+function ymdAdd(k,n){ return ymd(addDays(new Date(k+'T00:00:00'),n)); }
+function dayDiff(a,b){ return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5); }
+/* 한 일정이 from~to 사이에 실제로 놓이는 날들 [{s,e}] */
+function schedOcc(s,from,to){ const st=s.date, len=Math.max(0,s.end&&s.end>st?dayDiff(st,s.end):0), out=[];
+ if(s.rep==='매월'){ const d0=+st.slice(8,10); let [y,m]=from.slice(0,7).split('-').map(Number); m-=1; if(m<1){ m=12; y--; }
+  for(let k=0;k<4;k++){ const last=new Date(y,m,0).getDate(), a=`${y}-${String(m).padStart(2,'0')}-${String(Math.min(d0,last)).padStart(2,'0')}`, e=ymdAdd(a,len); if(a>=st&&e>=from&&a<=to) out.push({s:a,e}); m++; if(m>12){ m=1; y++; } } }
+ else { const e=ymdAdd(st,len); if(e>=from&&st<=to) out.push({s:st,e}); }
+ return out; }
+function pjOfSched(s){ if(!s.pj) return null; return projects().find(p=>p.name===s.pj||pjShort(p.name)===s.pj||(p.name.match(/\(([^)]+)\)\s*$/)||[])[1]===s.pj)||{name:s.pj,c:'#8A93A6'}; }
+function bigCalHTML(){ const P=projects().filter(p=>p.go==='here'); return `<section class="card bcal" id="bCal"><div class="hd"><span class="calic" aria-hidden="true"><b>${today.getMonth()+1}월</b><i>${today.getDate()}</i></span><h2>일정</h2>
+ <label class="bc-f"><span class="sr">사업 고르기</span><select id="bcF"><option value="">모든 일정</option><option value="-">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</option>`).join('')}</select></label>
+ <button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul><div class="bc-lg"><span><i class="o"></i>지출일</span><span><i class="g"></i>일정</span><span><i class="r"></i>마감</span></div></div></div></section>`; }
 function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||new Date(today.getFullYear(),today.getMonth(),1);
- const S=[...D.schedule].sort((a,b)=>String(a.date).localeCompare(b.date)), by={}; S.forEach(s=>(by[s.date] ||= []).push(s));
- const chip=s=>{ const dd=dday(s.date); return dd===0?'오늘':dd>0?'D-'+dd:fmtDate(s.date); };
- const drawM=()=>{ const y=BC_VIEW.getFullYear(), m=BC_VIEW.getMonth(), first=new Date(y,m,1), days=new Date(y,m+1,0).getDate(); let c='';
-  for(let i=0;i<first.getDay();i++) c+='<span class="bc-d x"></span>';
-  for(let d=1;d<=days;d++){ const k=ymd(new Date(y,m,d)), ev=by[k]||[], wd=new Date(y,m,d).getDay();
-   c+=`<button type="button" class="bc-d ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${wd===0?'sun':wd===6?'sat':''}" data-day="${k}" aria-label="${m+1}월 ${d}일${ev.length?' 일정 '+ev.length+'개':''}"><b>${d}</b>${ev.slice(0,2).map(s=>`<i class="${s.type==='마감'?'due':''}">${esc(s.title)}</i>`).join('')}${ev.length>2?`<em>+${ev.length-2}</em>`:''}</button>`; }
+ const F=$('#bcF',box); F.value=BC_PJ; F.onchange=()=>{ BC_PJ=F.value; drawAll(); };
+ const all=()=>[...D.schedule].filter(s=>s&&s.date&&(!BC_PJ||(BC_PJ==='-'?!s.pj:pjOfSched(s)&&pjOfSched(s).name===BC_PJ)));
+ const lbl=s=>{ const p=pjOfSched(s); return p?`<span class="bc-pj" style="--c:${p.c}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</span>`:''; };
+ let S=[], by={};
+ const build=(from,to)=>{ S=all(); by={}; S.forEach((s,si)=>schedOcc(s,from,to).forEach(o=>{ const n=dayDiff(o.s,o.e); for(let k=0;k<=n;k++){ const d=ymdAdd(o.s,k); if(d<from||d>to) continue; (by[d] ||= []).push({s,si,pos:n?(k===0?'bs':k===n?'be':'bm'):'',occ:o}); } }));
+  Object.values(by).forEach(L=>L.sort((a,b)=>(b.pos?1:0)-(a.pos?1:0)||dayDiff(a.occ.s,a.occ.e)<dayDiff(b.occ.s,b.occ.e))); };
+ const chip=d=>{ const dd=dday(d); return dd===0?'오늘':dd>0?'D-'+dd:fmtDate(d); };
+ const drawM=()=>{ const y=BC_VIEW.getFullYear(), m=BC_VIEW.getMonth(), first=new Date(y,m,1), days=new Date(y,m+1,0).getDate(); build(ymd(first),ymd(new Date(y,m,days)));
+  let c=''; for(let i=0;i<first.getDay();i++) c+='<span class="bc-d x"></span>';
+  for(let d=1;d<=days;d++){ const k=ymd(new Date(y,m,d)), ev=by[k]||[], wd=new Date(y,m,d).getDay(), pay=ev.filter(x=>x.s.type==='지출일'), rest=ev.filter(x=>x.s.type!=='지출일'||x.pos);
+   c+=`<button type="button" class="bc-d ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${wd===0?'sun':wd===6?'sat':''} ${pay.length?'pay':''}" data-day="${k}" aria-label="${m+1}월 ${d}일${pay.length?' 지출일':''}${ev.length?' 일정 '+ev.length+'개':''}"><b title="${pay.map(x=>esc(x.s.title)).join(', ')}">${d}</b>${pay.length?`<small class="bc-pt">${esc(pay[0].s.title)}</small>`:''}${rest.slice(0,3).map(x=>`<i class="${x.s.type==='마감'?'due':''} ${x.pos} ${wd===0&&x.pos==='bm'||wd===0&&x.pos==='be'?'cont':''}">${x.pos&&x.pos!=='bs'&&wd!==0?'&nbsp;':esc(x.s.title)}</i>`).join('')}${rest.length>3?`<em>+${rest.length-3}</em>`:''}</button>`; }
   $('#bcM',box).innerHTML=`<div class="bc-hd"><button type="button" class="mnav" data-mv="-1" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong>${y}년 ${m+1}월</strong><button type="button" class="mnav" data-mv="1" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="more" data-mv="0">오늘</button></div><div class="bc-g">${'일월화수목금토'.split('').map(w=>`<small>${w}</small>`).join('')}${c}</div>`;
   $$a('[data-mv]',box).forEach(b=>b.onclick=()=>{ const v=+b.dataset.mv; BC_VIEW=v?new Date(y,m+v,1):new Date(today.getFullYear(),today.getMonth(),1); if(!v) BC_SEL=null; drawAll(); });
   $$a('.bc-d[data-day]',box).forEach(b=>{ b.onclick=()=>{ BC_SEL=BC_SEL===b.dataset.day?null:b.dataset.day; drawAll(); }; b.ondblclick=()=>schedDialog({date:b.dataset.day}); }); };
- const drawL=()=>{ const L=BC_SEL?(by[BC_SEL]||[]):S.filter(s=>dday(s.date)>=0).slice(0,8);
+ const drawL=()=>{ let L;
+  if(BC_SEL){ build(BC_SEL,BC_SEL); L=(by[BC_SEL]||[]).map(x=>({s:x.s,si:x.si,o:x.occ})); }
+  else { const to=ymdAdd(ymd(today),62); build(ymd(today),to); const seen=new Set(); L=[]; Object.keys(by).sort().forEach(d=>by[d].forEach(x=>{ const key=x.si+'|'+x.occ.s; if(seen.has(key)) return; seen.add(key); L.push({s:x.s,si:x.si,o:x.occ}); })); L=L.slice(0,8); }
   $('#bcH',box).innerHTML=BC_SEL?`${fmtDate(BC_SEL)} 일정 <button type="button" class="more" id="bcAll">다가오는 일정</button>`:'다가오는 일정';
-  $('#bcL',box).innerHTML=L.map(s=>`<li class="${s.type==='마감'?'due':''}"><span class="dchip ${s.type==='마감'?'red':''}">${chip(s)}</span><span class="tt">${markText(s.title)}</span><time>${fmtDate(s.date)}</time><button type="button" class="bt-e" data-ed="${S.indexOf(s)}">수정</button></li>`).join('')||`<li class="empty">${BC_SEL?'이날 일정이 없어요':'다가오는 일정이 없어요'}${BC_SEL?`<button type="button" class="btn sm" id="bcAddD">이날 일정 추가</button>`:''}</li>`;
+  $('#bcL',box).innerHTML=L.map(x=>{ const s=x.s, o=x.o; return `<li class="${s.type==='마감'?'due':s.type==='지출일'?'pay':''}"><span class="dchip ${s.type==='마감'?'red':''}">${chip(o.s)}</span><span class="tt">${lbl(s)}${markText(s.title)}${s.rep==='매월'?'<small class="bc-rp">매월</small>':''}</span><time>${fmtDate(o.s)}${o.e!==o.s?'~'+fmtDate(o.e):''}</time><button type="button" class="bt-e" data-ed="${x.si}">수정</button></li>`; }).join('')||`<li class="empty">${BC_SEL?'이날 일정이 없어요':'다가오는 일정이 없어요'}${BC_SEL?`<button type="button" class="btn sm" id="bcAddD">이날 일정 추가</button>`:''}</li>`;
   const a=$('#bcAll',box); if(a) a.onclick=()=>{ BC_SEL=null; drawAll(); };
   const ad=$('#bcAddD',box); if(ad) ad.onclick=()=>schedDialog({date:BC_SEL});
-  $$a('[data-ed]',box).forEach(b=>b.onclick=()=>schedDialog(S[+b.dataset.ed])); };
+  const SS=all(); $$a('[data-ed]',box).forEach(b=>b.onclick=()=>schedDialog(SS[+b.dataset.ed])); };
  const drawAll=()=>{ drawM(); drawL(); };
- $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today)});
+ $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today),pj:BC_PJ&&BC_PJ!=='-'?BC_PJ:''});
  drawAll(); }
 async function schedSave(action,item){ if(!canSee()){ landing(true); return null; }
- if(!CONFIG.API_URL){ let L=[...D.schedule]; if(action==='schedDel') L=L.filter(s=>s!==item.ref); else if(item.ref) L=L.map(s=>s===item.ref?{...s,date:item.date,title:item.title,type:item.type}:s); else L.push({date:item.date,title:item.title,type:item.type}); D={...D,schedule:L}; return {ok:true}; }
- const u=AUTH.u||{}; try{ const j=await apiPost({action,token:u.token||'',pj:pjCur().p.name,item:{row:item.row||'',old:item.old||'',date:item.date,title:item.title,type:item.type}});
+ const pick=({date,end,title,type,rep,pj})=>({date,end,title,type,rep,pj});
+ if(!CONFIG.API_URL){ let L=[...D.schedule]; if(action==='schedDel') L=L.filter(s=>s!==item.ref); else if(item.ref) L=L.map(s=>s===item.ref?{...s,...pick(item)}:s); else L.push(pick(item)); D={...D,schedule:L}; return {ok:true}; }
+ const u=AUTH.u||{}; try{ const j=await apiPost({action,token:u.token||'',pj:pjCur().p.name,item:{row:item.row||'',old:item.old||'',...pick(item)}});
   if(j&&j.ok){ await loadContent(); return j; } toast(j&&j.error==='NEED_LOGIN'?'로그인이 끝났어요. 다시 로그인해 주세요':j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 일정을 고칠 수 있어요':'저장하지 못했어요: '+((j&&j.error)||'')); }catch(e){ toast('시트 서버에 연결하지 못했어요'); } return null; }
-function schedDialog(s){ if(!canSee()){ landing(true); return; } const isNew=!s||!s.title; s=s||{};
+function schedDialog(s){ if(!canSee()){ landing(true); return; } const isNew=!s||!s.title; s=s||{}; const P=projects().filter(p=>p.go==='here'), cur=pjOfSched(s);
  const {md,close}=labDlg(isNew?'일정 추가':'일정 수정',`<form class="lf" id="scF" novalidate>
-  <div class="lf2"><label>날짜<input id="scD" type="date" value="${esc(s.date||ymd(today))}" required></label><label>구분<select id="scT"><option value="일정" ${s.type!=='마감'?'selected':''}>일정</option><option value="마감" ${s.type==='마감'?'selected':''}>마감</option></select></label></div>
   <label>제목<input id="scN" value="${esc(s.title||'')}" placeholder="예: 월간 정산 회의…" autocomplete="off" maxlength="100" required></label>
+  <div class="lf2"><label>구분<select id="scT">${SC_T.map(t=>`<option ${(s.type||'일정')===t?'selected':''}>${t}</option>`).join('')}</select></label><label>사업<select id="scP"><option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${cur&&cur.name===p.name?'selected':''}>${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</option>`).join('')}</select></label></div>
+  <div class="lf2"><label>날짜<input id="scD" type="date" value="${esc(s.date||ymd(today))}" required></label><label>끝 날짜<input id="scE2" type="date" value="${esc(s.end||'')}" aria-describedby="scEh"><small class="lf-h" id="scEh">며칠 이어지면 넣기</small></label></div>
+  <label class="sc-rp"><input type="checkbox" id="scR" ${s.rep==='매월'?'checked':''}> 매월 같은 날 반복</label>
   <p class="lf-e" id="scE" role="alert"></p><div class="lf-a">${isNew?'':'<button type="button" class="btn" id="scX">삭제</button>'}<button type="submit" class="btn p" id="scB">${isNew?'추가':'저장'}</button></div></form>`);
  setTimeout(()=>$('#scN',md).focus(),60);
+ $('#scT',md).onchange=e=>{ if(e.target.value==='지출일') $('#scR',md).checked=true; };
  const done=msg=>{ close(); toast(msg); BC_SEL=$('#scD',md).value||BC_SEL; const v=new Date(BC_SEL); if(!isNaN(v)) BC_VIEW=new Date(v.getFullYear(),v.getMonth(),1); initBigCal(); };
- $('#scF',md).onsubmit=async ev=>{ ev.preventDefault(); const date=$('#scD',md).value, title=$('#scN',md).value.trim(), er=$('#scE',md);
-  if(!date){ er.textContent='날짜를 골라 주세요'; return; } if(!title){ er.textContent='제목을 적어 주세요'; $('#scN',md).focus(); return; }
+ $('#scF',md).onsubmit=async ev=>{ ev.preventDefault(); const date=$('#scD',md).value, end=$('#scE2',md).value, title=$('#scN',md).value.trim(), er=$('#scE',md);
+  if(!title){ er.textContent='제목을 적어 주세요'; $('#scN',md).focus(); return; } if(!date){ er.textContent='날짜를 골라 주세요'; return; } if(end&&end<date){ er.textContent='끝 날짜가 시작 날짜보다 앞이에요'; $('#scE2',md).focus(); return; }
   const b=$('#scB',md); b.disabled=true; b.textContent='저장 중…';
-  const r=await schedSave('schedSave',{ref:isNew?null:s,row:s.row,old:s.title,date,title,type:$('#scT',md).value});
+  const r=await schedSave('schedSave',{ref:isNew?null:s,row:s.row,old:s.title,date,end:end&&end>date?end:'',title,type:$('#scT',md).value,rep:$('#scR',md).checked?'매월':'',pj:$('#scP',md).value});
   if(r) done(isNew?'일정을 추가했어요':'일정을 고쳤어요'); else { b.disabled=false; b.textContent=isNew?'추가':'저장'; } };
- const x=$('#scX',md); if(x) x.onclick=async()=>{ if(x.dataset.sure!=='1'){ x.dataset.sure='1'; x.textContent='한 번 더 누르면 삭제'; return; } x.disabled=true; const r=await schedSave('schedDel',{ref:s,row:s.row,old:s.title,date:s.date,title:s.title,type:s.type}); if(r) done('일정을 지웠어요'); else x.disabled=false; }; }
+ const x=$('#scX',md); if(x) x.onclick=async()=>{ if(x.dataset.sure!=='1'){ x.dataset.sure='1'; x.textContent='한 번 더 누르면 삭제'; return; } x.disabled=true; const r=await schedSave('schedDel',{ref:s,row:s.row,old:s.title,...s}); if(r) done('일정을 지웠어요'); else x.disabled=false; }; }
 
 function initCal(sched){
  const list=$('#calList'), monthBox=$('#calMonthIn'), tg=$('#calToggle'); if(!list) return;
@@ -4795,7 +4841,7 @@ function opsDialog(o,done){ const isNew=!o; o=o||{name:'',goal:0,done:0,unit:'',
 
 /* ── 홈: 사업단 카드 → 아래 예산 (센터 전체 = 통합) ── */
 /* 모든 사업단 숫자 모으기: 통합 로그인한 사업단 시트를 한꺼번에 읽음 (미리보기는 예시) */
-async function labAll(force){ const u=AUTH.u||{}; const key=JSON.stringify([HUB.api,Object.keys(u.toks||{}),u.token||'',ADMIN.on]);
+async function labAll(force){ const u=AUTH.u||{}; const key=JSON.stringify([HUB.api,Object.keys(u.toks||{}),u.token||'',ADMIN.on,projects().map(p=>p.name+'|'+p.go)]);
  if(!force&&LAB.all&&LAB.allKey===key) return LAB.all;
  const L=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here');
  const res=await Promise.all(L.map(async x=>{ if(!HUB.api) return {...x,d:labDemo(x.i)};
@@ -4838,6 +4884,7 @@ async function labHomeFill(swap){ const box=$('#labKb'), hd=$('#labKh'); if(!box
  if(!$('#labKb')) return;
  if(isAll()&&!had&&location.hash.replace('#','')in{'':1,home:1}){ /* 처음 숫자를 받으면 카드에 사업단 숫자를 채워 다시 그림 */ const st=$('#qstage'); if(st){ QT=pjTiles(); st.querySelectorAll('.qc').forEach((c,k)=>{ const t=QT[k]; if(!t) return; c.querySelector('.ill').innerHTML=t.ill; c.querySelector('p').textContent=t.s.replace(/&amp;/g,'&'); c.setAttribute('aria-label',`${t.t}: ${t.s}`); }); dnGrow(st); } }
  $('#labK').removeAttribute('aria-busy');
+ if(HOME_SEL!=='all'&&!all.some(r=>r.i===HOME_SEL)&&projects()[HOME_SEL]&&projects()[HOME_SEL].go==='here'){ all=await labAll(true); if(!$('#labKb')) return; }
  const sel=!isAll()?all[0]:HOME_SEL==='all'?null:all.find(r=>r.i===HOME_SEL);
  if(isAll()) $$a('#qstage .qc').forEach((c,k)=>c.classList.toggle('picked',HOME_SEL==='all'?k===0:QT[k]&&QT[k].t===esc(pjShort((projects()[HOME_SEL]||{}).name||''))));
  if(!sel){ /* 센터 전체 */
