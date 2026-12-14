@@ -2531,6 +2531,8 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 .lk-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;margin-bottom:16px;border-radius:16px;background:#EEF8F2;box-shadow:inset 0 0 0 1px #CDEEDC;font-size:15px}
 .lk-bar b{color:#1E7A4E}.lk-bar .sp{flex:1}
 .bv.lnk #bXl,.bv.lnk #bCp,.bv.lnk #bAdd,.bv.lnk [data-gr],.bv.lnk [data-ed]{display:none!important}
+.bc-k{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:800;background:#EEF0F4;color:#4A5160}
+.exd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}.exd dt{color:var(--mute);font-weight:700}.exd dd{margin:0}
 </style>
 <script>new MutationObserver(()=>{for(const s of document.querySelectorAll('svg.i:not([aria-hidden]),.ill svg:not([aria-hidden])'))s.setAttribute('aria-hidden','true');for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#C8303D"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -3154,6 +3156,12 @@ VIEWS.home = el => {
    구분: 일정 · 마감 · 지출일(날짜에 동그라미) / 끝 날짜를 넣으면 며칠 이어지는 일정 / 반복 '매월'이면 달마다 같은 날
    사업: 비우면 센터 공통, 사업 이름을 넣으면 그 사업단 일정 (사업단별 사이트 달력과 같은 탭을 함께 씀) */
 let BC_VIEW=null, BC_SEL=null, BC_PJ='';
+/* 연결된 사업단 사이트(운영센터 등)가 보낸 행사·팀 일정. 로그인했을 때만 서버가 줌, 여기서는 보기만 */
+function extSched(){ if(!canSee()) return []; const d=(LAB.data&&LAB.data.extSched)?LAB.data:((LAB.all||[]).find(r=>r.d&&r.d.extSched)||{}).d; return ((d&&d.extSched)||[]).filter(x=>x&&x.date).map(x=>({...x,type:'일정',ext:true,end:x.end&&x.end>x.date?x.end:''})); }
+function extDialog(s){ const {md,close}=labDlg(s.title,`<div class="lkd"><p class="lkd-st"><b>${esc(s.src||'사업단 사이트')}</b>에서 받은 ${esc(s.kind||'일정')}${(c=>c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28===0)(String(s.kind||'일정').slice(-1).charCodeAt(0))?'예요':'이에요'}</p>
+  <dl class="exd"><dt>날짜</dt><dd>${fmtDate(s.date)}${s.end?' ~ '+fmtDate(s.end):''}${s.time?' · '+esc(s.time):''}</dd>${s.place?`<dt>장소</dt><dd>${esc(s.place)}</dd>`:''}<dt>사업</dt><dd>${esc(pjShort(s.pj||''))}</dd></dl>
+  <p class="lkd-n">이 일정은 ${esc(s.src||'사업단 사이트')}에서 고치면 여기에도 바뀌어요.</p>
+  <div class="lf-a">${s.site?`<a class="btn" href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.src||'사업단 사이트')}에서 고치기</a>`:''}<button type="button" class="btn p" id="exX">닫기</button></div></div>`); $('#exX',md).onclick=close; }
 const SC_T=['일정','마감','지출일'];
 function ymdAdd(k,n){ return ymd(addDays(new Date(k+'T00:00:00'),n)); }
 function dayDiff(a,b){ return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5); }
@@ -3169,14 +3177,14 @@ function bigCalHTML(){ const P=projects().filter(p=>p.go==='here'); return `<sec
  <button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul><div class="bc-lg"><span><i class="o"></i>지출일</span><span><i class="g" style="background:#CDEBFB"></i>일정</span><span><i class="r" style="background:#F9C1C5"></i>마감</span></div></div></div></section>`; }
 function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||new Date(today.getFullYear(),today.getMonth(),1);
  const F=$('#bcF',box); F.value=BC_PJ; F.onchange=()=>{ BC_PJ=F.value; drawAll(); };
- const all=()=>[...D.schedule].filter(s=>s&&s.date&&(!BC_PJ||(BC_PJ==='-'?!s.pj:pjOfSched(s)&&pjOfSched(s).name===BC_PJ)));
+ const all=()=>[...D.schedule,...extSched()].filter(s=>s&&s.date&&(!BC_PJ||(BC_PJ==='-'?!s.pj:pjOfSched(s)&&pjOfSched(s).name===BC_PJ)));
  const lbl=s=>{ const p=pjOfSched(s); return p?`<span class="bc-pj" style="--c:${p.c}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</span>`:''; };
  let S=[], by={};
  const build=(from,to)=>{ S=all(); by={}; S.forEach((s,si)=>schedOcc(s,from,to).forEach(o=>{ const n=dayDiff(o.s,o.e); for(let k=0;k<=n;k++){ const d=ymdAdd(o.s,k); if(d<from||d>to) continue; (by[d] ||= []).push({s,si,pos:n?(k===0?'bs':k===n?'be':'bm'):'',occ:o}); } }));
   Object.values(by).forEach(L=>L.sort((a,b)=>(b.pos?1:0)-(a.pos?1:0)||dayDiff(a.occ.s,a.occ.e)<dayDiff(b.occ.s,b.occ.e))); };
  const chip=d=>{ const dd=dday(d); return dd===0?'오늘':dd>0?'D-'+dd:fmtDate(d); };
  const PAL=['#CDEBFB','#D5F5C4','#FFE49A','#F2DDFB','#FDC9A4','#E6E6E6','#FBD3E6','#C9F0EA'];
- const colOf=s=>{ const p=pjOfSched(s); if(p&&p.c) return `color-mix(in srgb,${p.c} 32%,#fff)`; if(s.type==='마감') return '#F9C1C5'; let h=0; for(const ch of String(s.title)) h=(h*31+ch.charCodeAt(0))>>>0; return PAL[h%PAL.length]; };
+ const colOf=s=>{ if(s.kind==='팀 일정') return '#E7E4EE'; const p=pjOfSched(s); if(p&&p.c) return `color-mix(in srgb,${p.c} 32%,#fff)`; if(s.type==='마감') return '#F9C1C5'; let h=0; for(const ch of String(s.title)) h=(h*31+ch.charCodeAt(0))>>>0; return PAL[h%PAL.length]; };
  const drawM=()=>{ const y=BC_VIEW.getFullYear(), m=BC_VIEW.getMonth(), first=new Date(y,m,1), days=new Date(y,m+1,0).getDate();
   const g0=addDays(first,-first.getDay()), nW=Math.ceil((first.getDay()+days)/7), gEnd=ymd(addDays(g0,nW*7-1)); build(ymd(g0),gEnd);
   const SS=all(); let html='';
@@ -3187,21 +3195,21 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
    const nL=Math.max(2,lanes.length), H=40+nL*28+10;
    let cells=''; for(let d=0;d<7;d++){ const dt=addDays(g0,w*7+d), k=ymd(dt), inM=dt.getMonth()===m, pay=(by[k]||[]).filter(x=>x.s.type==='지출일');
     cells+=`<button type="button" class="bc-c ${inM?'':'out'} ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${d===0?'sun':d===6?'sat':''} ${pay.length?'pay':''}" data-day="${k}" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일${pay.length?' '+esc(pay[0].s.title):''}"><b>${dt.getDate()}</b>${pay.length?`<small class="bc-pt">${esc(pay[0].s.title)}</small>`:''}</button>`; }
-   const bars=segs.map(g=>`<button type="button" class="bc-bar ${g.cl?'cl':''} ${g.cr?'cr':''}" data-si="${g.si}" style="left:calc(${g.c0}/7*100% + 4px);width:calc(${g.c1-g.c0+1}/7*100% - 8px);top:${40+g.l*28}px;background:${colOf(g.s)}" title="${esc(g.s.title)}">${esc(g.s.title)}</button>`).join('');
+   const bars=segs.map(g=>`<button type="button" class="bc-bar ${g.cl?'cl':''} ${g.cr?'cr':''}" data-si="${g.si}" style="left:calc(${g.c0}/7*100% + 4px);width:calc(${g.c1-g.c0+1}/7*100% - 8px);top:${40+g.l*28}px;background:${colOf(g.s)}" title="${esc(g.s.title.replace(/[\[\]{}]/g,''))}">${esc(g.s.title.replace(/[\[\]{}]/g,''))}</button>`).join('');
    html+=`<div class="bc-wk" style="height:${H}px">${cells}${bars}</div>`; }
   $('#bcM',box).innerHTML=`<div class="bc-hd"><button type="button" class="mnav" data-mv="-1" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong>${y}년 ${m+1}월</strong><button type="button" class="mnav" data-mv="1" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="more" data-mv="0">오늘</button></div>
    <div class="bc-tb"><div class="bc-wh">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map((w,i)=>`<span class="${i===0?'sun':i===6?'sat':''}">${w}</span>`).join('')}</div>${html}</div>`;
   $$a('[data-mv]',box).forEach(b=>b.onclick=()=>{ const v=+b.dataset.mv; BC_VIEW=v?new Date(y,m+v,1):new Date(today.getFullYear(),today.getMonth(),1); if(!v) BC_SEL=null; drawAll(); });
   $$a('.bc-c',box).forEach(b=>{ b.onclick=()=>{ BC_SEL=BC_SEL===b.dataset.day?null:b.dataset.day; drawAll(); }; b.ondblclick=()=>schedDialog({date:b.dataset.day}); });
-  $$a('.bc-bar',box).forEach(b=>b.onclick=()=>schedDialog(SS[+b.dataset.si])); };
+  $$a('.bc-bar',box).forEach(b=>b.onclick=()=>{ const x=SS[+b.dataset.si]; x.ext?extDialog(x):schedDialog(x); }); };
  const drawL=()=>{ let L;
   if(BC_SEL){ build(BC_SEL,BC_SEL); L=(by[BC_SEL]||[]).map(x=>({s:x.s,si:x.si,o:x.occ})); }
   else { const to=ymdAdd(ymd(today),62); build(ymd(today),to); const seen=new Set(); L=[]; Object.keys(by).sort().forEach(d=>by[d].forEach(x=>{ const key=x.si+'|'+x.occ.s; if(seen.has(key)) return; seen.add(key); L.push({s:x.s,si:x.si,o:x.occ}); })); L=L.slice(0,8); }
   $('#bcH',box).innerHTML=BC_SEL?`${fmtDate(BC_SEL)} 일정 <button type="button" class="more" id="bcAll">다가오는 일정</button>`:'다가오는 일정';
-  $('#bcL',box).innerHTML=L.map(x=>{ const s=x.s, o=x.o; return `<li class="${s.type==='마감'?'due':s.type==='지출일'?'pay':''}"><span class="dchip ${s.type==='마감'?'red':''}">${chip(o.s)}</span><span class="tt">${lbl(s)}${markText(s.title)}${s.rep==='매월'?'<small class="bc-rp">매월</small>':''}</span><time>${fmtDate(o.s)}${o.e!==o.s?'~'+fmtDate(o.e):''}</time><button type="button" class="bt-e" data-ed="${x.si}">수정</button></li>`; }).join('')||`<li class="empty">${BC_SEL?'이날 일정이 없어요':'다가오는 일정이 없어요'}${BC_SEL?`<button type="button" class="btn sm" id="bcAddD">이날 일정 추가</button>`:''}</li>`;
+  $('#bcL',box).innerHTML=L.map(x=>{ const s=x.s, o=x.o; return `<li class="${s.type==='마감'?'due':s.type==='지출일'?'pay':''}"><span class="dchip ${s.type==='마감'?'red':''}">${chip(o.s)}</span><span class="tt">${lbl(s)}${s.ext?`<small class="bc-k">${esc(s.kind||'')}</small>`:''}${markText(s.title)}${s.rep==='매월'?'<small class="bc-rp">매월</small>':''}</span><time>${fmtDate(o.s)}${o.e!==o.s?'~'+fmtDate(o.e):''}</time><button type="button" class="bt-e" data-ed="${x.si}">${s.ext?'보기':'수정'}</button></li>`; }).join('')||`<li class="empty">${BC_SEL?'이날 일정이 없어요':'다가오는 일정이 없어요'}${BC_SEL?`<button type="button" class="btn sm" id="bcAddD">이날 일정 추가</button>`:''}</li>`;
   const a=$('#bcAll',box); if(a) a.onclick=()=>{ BC_SEL=null; drawAll(); };
   const ad=$('#bcAddD',box); if(ad) ad.onclick=()=>schedDialog({date:BC_SEL});
-  const SS=all(); $$a('[data-ed]',box).forEach(b=>b.onclick=()=>schedDialog(SS[+b.dataset.ed])); };
+  const SS=all(); $$a('[data-ed]',box).forEach(b=>b.onclick=()=>{ const x=SS[+b.dataset.ed]; x.ext?extDialog(x):schedDialog(x); }); };
  const drawAll=()=>{ drawM(); drawL(); };
  $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today),pj:BC_PJ&&BC_PJ!=='-'?BC_PJ:''});
  drawAll(); }
@@ -4743,7 +4751,7 @@ const pct=(a,b)=>b>0?Math.round(a/b*1000)/10:0;
 const ymOf=d=>String(d||'').slice(0,7);
 const ymLabel=k=>{ const [y,m]=String(k).split('-'); return `${+m}월`; };
 /* 예시 데이터: 사업마다 다르게 (미리보기 전용) */
-function labDemo(i){ if(LAB_DEMO[i]) return LAB_DEMO[i]; const d=labDemo0(i); if(/소외지역형/.test((projects()[i]||{}).name||'')){ d.linked={at:ymd(today)+' 10:20',by:'강민규',src:'운영센터',site:LINK_DEMO.site}; d.ops=LINK_DEMO.ops.map((o,k)=>({row:'L'+k,...o})); } return d; }
+function labDemo(i){ if(LAB_DEMO[i]) return LAB_DEMO[i]; const d=labDemo0(i); if(/소외지역형/.test((projects()[i]||{}).name||'')){ d.linked={at:ymd(today)+' 10:20',by:'강민규',src:'운영센터',site:LINK_DEMO.site}; d.ops=LINK_DEMO.ops.map((o,k)=>({row:'L'+k,...o})); const pn=projects()[i].name; d.extSched=[{id:'ev1',kind:'행사',title:'강사 역량 강화 연수',date:ymd(addDays(today,4)),end:ymd(addDays(today,5)),time:'14:00',place:'호서대 아산캠퍼스'},{id:'st1',kind:'팀 일정',title:'최수지 연차',date:ymd(addDays(today,2)),end:''},{id:'st2',kind:'팀 일정',title:'한이슬 출장',date:ymd(addDays(today,8)),end:ymd(addDays(today,9))}].map(x=>({...x,pj:pn,src:'운영센터',site:LINK_DEMO.site})); } return d; }
 function labDemo0(i){
  const P=projects()[i]||{name:'사업'}; const seed=[0,1,2][i%3];
  const BUD=[
@@ -4946,7 +4954,7 @@ async function labHomeFill(swap){ const box=$('#labKb'), hd=$('#labKh'); if(!box
  else { const d=await labReady(); const p=pjCur(); all=[d?{p:p.p,i:p.i,d,C:labCalc(d)}:{p:p.p,i:p.i,err:true}]; }
  if(!$('#labKb')) return;
  if(isAll()&&!had&&location.hash.replace('#','')in{'':1,home:1}){ /* 처음 숫자를 받으면 카드에 사업단 숫자를 채워 다시 그림 */ const st=$('#qstage'); if(st){ QT=pjTiles(); st.querySelectorAll('.qc').forEach((c,k)=>{ const t=QT[k]; if(!t) return; c.querySelector('.ill').innerHTML=t.ill; c.querySelector('p').textContent=t.s.replace(/&amp;/g,'&'); c.setAttribute('aria-label',`${t.t}: ${t.s}`); }); dnGrow(st); } }
- $('#labK').removeAttribute('aria-busy');
+ $('#labK').removeAttribute('aria-busy'); if($('#bCal')&&extSched().length) initBigCal();
  if(HOME_SEL!=='all'&&!all.some(r=>r.i===HOME_SEL)&&projects()[HOME_SEL]&&projects()[HOME_SEL].go==='here'){ all=await labAll(true); if(!$('#labKb')) return; }
  const sel=!isAll()?all[0]:HOME_SEL==='all'?null:all.find(r=>r.i===HOME_SEL);
  if(isAll()) $$a('#qstage .qc').forEach((c,k)=>c.classList.toggle('picked',HOME_SEL==='all'?k===0:QT[k]&&QT[k].t===esc(pjShort((projects()[HOME_SEL]||{}).name||''))));
