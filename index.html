@@ -2533,6 +2533,18 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 .bv.lnk #bXl,.bv.lnk #bCp,.bv.lnk #bAdd,.bv.lnk [data-gr],.bv.lnk [data-ed]{display:none!important}
 .bc-k{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:800;background:#EEF0F4;color:#4A5160}
 .exd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}.exd dt{color:var(--mute);font-weight:700}.exd dd{margin:0}
+.pdl{display:grid;gap:12px}.pdl h3{margin:6px 0 0;font-size:16px}.pdl h3 small{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
+.pdl-pj{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px}.pdl-pj select{flex:1;height:40px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line);padding:0 12px;font:inherit;background:#fff}
+.pdl-own{margin:0;padding:8px 12px;border-radius:10px;background:#FFF6E2;color:#7A5A12;font-size:13.5px}
+.pdl-g{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.pdl .pd-b{height:38px;border:0;border-radius:50%;background:var(--card2);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .15s ease,box-shadow .15s ease,transform .12s cubic-bezier(.23,1,.32,1)}
+.pdl .pd-b.end{grid-column:span 2;border-radius:19px}.pdl .pd-b:active{transform:scale(.94)}
+.pdl .pd-b:focus-visible{outline:3px solid rgba(47,163,107,.35);outline-offset:2px}
+.pdl .pd-b[aria-pressed="true"]{background:#E4F5EC;color:#11663F;box-shadow:inset 0 0 0 2.5px #2FA36B}
+.pdl .one .pd-b[aria-pressed="true"]{background:#E5F0FB;color:#1F5FA8;box-shadow:inset 0 0 0 2.5px #2F7FC8}
+.pdl .pd-s{margin:0;padding:12px 14px;border-radius:12px;background:#EEF8F2;color:#11663F;font-size:14.5px;font-weight:700}
+.bc-c.card b{box-shadow:0 0 0 2.5px #2F7FC8;color:#1F5FA8}.bc-c.pay.card b{box-shadow:0 0 0 2.5px #2FA36B,0 0 0 5px #2F7FC8}
+.bc-lg i.o.cd{box-shadow:inset 0 0 0 2.5px #2F7FC8}
 </style>
 <script>new MutationObserver(()=>{for(const s of document.querySelectorAll('svg.i:not([aria-hidden]),.ill svg:not([aria-hidden])'))s.setAttribute('aria-hidden','true');for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#C8303D"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -2657,7 +2669,7 @@ const today = new Date(); today.setHours(0,0,0,0);
 const next5 = new Date(today.getFullYear(), today.getMonth()+(today.getDate()>5?1:0), 5);
 
 const DEMO = {
- settings:{siteName:'2027년 초등학교 방과후 프로그램 공급사업(소외지역형)', org:'호서대학교 AI·SW교육센터', contact:'회계 문의 041-423-2429', footZip:'31470', footAddr:'충남 아산시 고속철대로 71', footJibun:'충남 아산시 배방읍 장재리 1781', footNotice:'호서대학교에서 운영하는 모든 사이트의 콘텐츠는 저작권의 보호를 받는 바, 무단 전재, 복사, 배포 등을 금합니다.', footRights:'Copyright © Hoseo University. All rights reserved.'},
+ settings:{paydays:'{"공통":{"days":[10,25],"card":15}}',siteName:'2027년 초등학교 방과후 프로그램 공급사업(소외지역형)', org:'호서대학교 AI·SW교육센터', contact:'회계 문의 041-423-2429', footZip:'31470', footAddr:'충남 아산시 고속철대로 71', footJibun:'충남 아산시 배방읍 장재리 1781', footNotice:'호서대학교에서 운영하는 모든 사이트의 콘텐츠는 저작권의 보호를 받는 바, 무단 전재, 복사, 배포 등을 금합니다.', footRights:'Copyright © Hoseo University. All rights reserved.'},
  /* 메인 배너: 제목의 [대괄호]는 형광펜 강조, 설명의 [대괄호]는 굵게. 링크는 #메뉴 또는 https:// 주소(새 창) */
  banners:[
   {order:0,tag:'모두의 홈',title:'센터 연구원 모두가\n[함께 보는] 홈이에요',desc:'[공지]와 [일정]은 누구나 보고, [예산·집행] 숫자는 로그인하면 모든 사업단 것이 함께 보여요.',btn:'예산 현황 보기',link:'#budget',btn2:'',link2:'',theme:'rose',art:'c1'},
@@ -3162,7 +3174,35 @@ function extDialog(s){ const {md,close}=labDlg(s.title,`<div class="lkd"><p clas
   <dl class="exd"><dt>날짜</dt><dd>${fmtDate(s.date)}${s.end?' ~ '+fmtDate(s.end):''}${s.time?' · '+esc(s.time):''}</dd>${s.place?`<dt>장소</dt><dd>${esc(s.place)}</dd>`:''}<dt>사업</dt><dd>${esc(pjShort(s.pj||''))}</dd></dl>
   <p class="lkd-n">이 일정은 ${esc(s.src||'사업단 사이트')}에서 고치면 여기에도 바뀌어요.</p>
   <div class="lf-a">${s.site?`<a class="btn" href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.src||'사업단 사이트')}에서 고치기</a>`:''}<button type="button" class="btn p" id="exX">닫기</button></div></div>`); $('#exX',md).onclick=close; }
-const SC_T=['일정','마감','지출일'];
+const SC_T=['일정','마감'];
+/* 지출일·법인카드 결제일: 현황 센터에서만 정하고(설정 탭 paydays) 사업단 사이트는 받아 씀. 32 = 말일 */
+function payCfgC(){ try{ const o=JSON.parse((D.settings||{}).paydays||'{}'); return o&&typeof o==='object'?o:{}; }catch(e){ return {}; } }
+const pdLab=d=>d>=32?'말일':d+'일';
+function paySched(){ const C=payCfgC(), out=[]; Object.entries(C).forEach(([k,v])=>{ if(!v) return; const pj=k==='공통'?'':k, dd=d=>`2020-01-${String(Math.min(d,31)).padStart(2,'0')}`;
+  (v.days||[]).forEach(d=>out.push({type:'지출일',rep:'매월',date:dd(d),title:'지출일',pj,cfg:true}));
+  if(v.card) out.push({type:'지출일',kind:'card',rep:'매월',date:dd(v.card),title:'법인카드 결제',pj,cfg:true}); }); return out; }
+function payDialog(){ if(!canSee()){ landing(true); return; } const P=projects().filter(p=>p.go==='here'); let C=payCfgC(), key='공통';
+ const {md,close}=labDlg('지출일 설정',`<div class="pdl">
+  <p class="lkd-n">여기서 정한 날은 현황 센터 달력과 연결된 사업단 사이트(운영센터 등)에 똑같이 들어가요. 사업단에서는 고칠 수 없고 받아서 써요.</p>
+  <label class="pdl-pj">적용할 곳<select id="pdP"><option value="공통">센터 공통 (모든 사업단)</option>${P.map(p=>`<option value="${esc(p.name)}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}만 따로</option>`).join('')}</select></label>
+  <p class="pdl-own" id="pdO" hidden></p>
+  <h3>지출일 <small>여러 날 고를 수 있어요</small></h3><div class="pdl-g" id="pdD"></div>
+  <h3>법인카드 결제일 <small>쓴 다음 달 이날 빠져나가요</small></h3><div class="pdl-g one" id="pdC"></div>
+  <p class="pd-s" id="pdS" aria-live="polite"></p>
+  <div class="lf-a"><button type="button" class="btn" id="pdR" hidden>공통 따르기로 되돌리기</button><button type="button" class="btn p" id="pdB">저장</button></div></div>`,{wide:true});
+ let days=new Set(), card=0;
+ const grid=(box,isOn,on)=>{ box.innerHTML=Array.from({length:32},(_,i)=>i+1).map(d=>`<button type="button" class="pd-b ${d===32?'end':''}" data-d="${d}" aria-pressed="${isOn(d)}">${d===32?'말일':d}</button>`).join(''); box.querySelectorAll('.pd-b').forEach(b=>b.onclick=()=>{ on(+b.dataset.d); b.animate([{transform:'scale(.9)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'}); draw(); }); };
+ const sum=()=>{ $('#pdS',md).textContent=`${key==='공통'?'센터 공통':pjShort(key)} · 지출일 ${days.size?'매달 '+[...days].sort((a,b)=>a-b).map(pdLab).join(' · '):'없음'} · 법인카드 ${card?'다음 달 '+pdLab(card):'없음'}`; };
+ const draw=()=>{ grid($('#pdD',md),d=>days.has(d),d=>{ days.has(d)?days.delete(d):days.add(d); }); grid($('#pdC',md),d=>card===d,d=>{ card=card===d?0:d; }); sum(); };
+ const load=()=>{ const own=key!=='공통'&&C[key], v=C[key]||C['공통']||{days:[],card:0}; days=new Set(v.days||[]); card=+v.card||0;
+  const o=$('#pdO',md); o.hidden=key==='공통'; o.textContent=own?'이 사업단은 따로 정한 날을 써요.':'지금은 센터 공통 날짜를 따라요. 바꿔서 저장하면 이 사업단만 따로 정해져요.'; $('#pdR',md).style.display=own?'':'none'; draw(); };
+ $('#pdP',md).onchange=e=>{ key=e.target.value; load(); };
+ const put=async item=>{ if(!CONFIG.API_URL){ if(item.clear) delete C[item.pj]; else C[item.pj]={days:item.days,card:item.card}; D={...D,settings:{...(D.settings||{}),paydays:JSON.stringify(C)}}; return true; }
+  try{ const j=await apiPost({action:'payDaySave',token:(AUTH.u||{}).token||'',pj:pjCur().p.name,item}); if(j&&j.ok){ C=j.data; D={...D,settings:{...(D.settings||{}),paydays:JSON.stringify(C)}}; return true; } toast(j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 지출일을 정할 수 있어요':'저장하지 못했어요'); }catch(e){ toast('시트 서버에 연결하지 못했어요'); } return false; };
+ $('#pdB',md).onclick=async()=>{ const b=$('#pdB',md); b.disabled=true; b.textContent='저장 중…'; const ok=await put({pj:key,days:[...days].sort((a,b)=>a-b),card});
+  if(ok){ close(); toast('지출일을 저장했어요. 사업단 사이트는 다음에 보낼 때 받아 가요'); initBigCal(); } else { b.disabled=false; b.textContent='저장'; } };
+ const r=$('#pdR',md); r.onclick=async()=>{ if(r.dataset.sure!=='1'){ r.dataset.sure='1'; r.textContent='한 번 더 누르면 되돌려요'; return; } r.disabled=true; if(await put({pj:key,clear:true})){ close(); toast('센터 공통 날짜를 따르게 했어요'); initBigCal(); } else r.disabled=false; };
+ load(); }
 function ymdAdd(k,n){ return ymd(addDays(new Date(k+'T00:00:00'),n)); }
 function dayDiff(a,b){ return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5); }
 /* 한 일정이 from~to 사이에 실제로 놓이는 날들 [{s,e}] */
@@ -3174,10 +3214,10 @@ function schedOcc(s,from,to){ const st=s.date, len=Math.max(0,s.end&&s.end>st?da
 function pjOfSched(s){ if(!s.pj) return null; return projects().find(p=>p.name===s.pj||pjShort(p.name)===s.pj||(p.name.match(/\(([^)]+)\)\s*$/)||[])[1]===s.pj)||{name:s.pj,c:'#8A93A6'}; }
 function bigCalHTML(){ const P=projects().filter(p=>p.go==='here'); return `<section class="card bcal" id="bCal"><div class="hd"><span class="calic" aria-hidden="true"><b>${today.getMonth()+1}월</b><i>${today.getDate()}</i></span><h2>일정</h2>
  <label class="bc-f"><span class="sr">사업 고르기</span><select id="bcF"><option value="">모든 일정</option><option value="-">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</option>`).join('')}</select></label>
- <button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul><div class="bc-lg"><span><i class="o"></i>지출일</span><span><i class="g" style="background:#CDEBFB"></i>일정</span><span><i class="r" style="background:#F9C1C5"></i>마감</span></div></div></div></section>`; }
+ <button type="button" class="btn sm" id="bcPay">지출일 설정</button><button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul><div class="bc-lg"><span><i class="o"></i>지출일</span><span><i class="o cd"></i>법인카드</span><span><i class="g" style="background:#CDEBFB"></i>일정</span><span><i class="r" style="background:#F9C1C5"></i>마감</span></div></div></div></section>`; }
 function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||new Date(today.getFullYear(),today.getMonth(),1);
  const F=$('#bcF',box); F.value=BC_PJ; F.onchange=()=>{ BC_PJ=F.value; drawAll(); };
- const all=()=>[...D.schedule,...extSched()].filter(s=>s&&s.date&&(!BC_PJ||(BC_PJ==='-'?!s.pj:pjOfSched(s)&&pjOfSched(s).name===BC_PJ)));
+ const all=()=>[...D.schedule.filter(s=>s.type!=='지출일'),...paySched(),...extSched().filter(s=>s.kind!=='지출일')].filter(s=>s&&s.date&&(!BC_PJ||(BC_PJ==='-'?!s.pj:pjOfSched(s)&&pjOfSched(s).name===BC_PJ)));
  const lbl=s=>{ const p=pjOfSched(s); return p?`<span class="bc-pj" style="--c:${p.c}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</span>`:''; };
  let S=[], by={};
  const build=(from,to)=>{ S=all(); by={}; S.forEach((s,si)=>schedOcc(s,from,to).forEach(o=>{ const n=dayDiff(o.s,o.e); for(let k=0;k<=n;k++){ const d=ymdAdd(o.s,k); if(d<from||d>to) continue; (by[d] ||= []).push({s,si,pos:n?(k===0?'bs':k===n?'be':'bm'):'',occ:o}); } }));
@@ -3193,8 +3233,8 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
    const segs=[]; SS.forEach((s,si)=>{ if(s.type==='지출일'&&!(s.end&&s.end>s.date)) return; schedOcc(s,ws,we).forEach(o=>{ const a=o.s<ws?ws:o.s, e=o.e>we?we:o.e; segs.push({s,si,c0:dayDiff(ws,a),c1:dayDiff(ws,e),cl:o.s<ws,cr:o.e>we}); }); });
    segs.sort((p,q)=>p.c0-q.c0||(q.c1-q.c0)-(p.c1-p.c0)); const lanes=[]; segs.forEach(g=>{ let l=0; while((lanes[l]||[]).some(x=>!(g.c1<x.c0||g.c0>x.c1))) l++; (lanes[l] ||= []).push(g); g.l=l; });
    const nL=Math.max(2,lanes.length), H=40+nL*28+10;
-   let cells=''; for(let d=0;d<7;d++){ const dt=addDays(g0,w*7+d), k=ymd(dt), inM=dt.getMonth()===m, pay=(by[k]||[]).filter(x=>x.s.type==='지출일');
-    cells+=`<button type="button" class="bc-c ${inM?'':'out'} ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${d===0?'sun':d===6?'sat':''} ${pay.length?'pay':''}" data-day="${k}" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일${pay.length?' '+esc(pay[0].s.title):''}"><b>${dt.getDate()}</b>${pay.length?`<small class="bc-pt">${esc(pay[0].s.title)}</small>`:''}</button>`; }
+   let cells=''; for(let d=0;d<7;d++){ const dt=addDays(g0,w*7+d), k=ymd(dt), inM=dt.getMonth()===m, pay=(by[k]||[]).filter(x=>x.s.type==='지출일'&&x.s.kind!=='card'), cardD=(by[k]||[]).filter(x=>x.s.kind==='card');
+    cells+=`<button type="button" class="bc-c ${inM?'':'out'} ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${d===0?'sun':d===6?'sat':''} ${pay.length?'pay':''} ${cardD.length?'card':''}" data-day="${k}" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일${pay.length?' '+esc(pay[0].s.title):''}"><b>${dt.getDate()}</b>${pay.length||cardD.length?`<small class="bc-pt">${[pay.length?'지출일':'',cardD.length?'법인카드':''].filter(Boolean).join(' · ')}</small>`:''}</button>`; }
    const bars=segs.map(g=>`<button type="button" class="bc-bar ${g.cl?'cl':''} ${g.cr?'cr':''}" data-si="${g.si}" style="left:calc(${g.c0}/7*100% + 4px);width:calc(${g.c1-g.c0+1}/7*100% - 8px);top:${40+g.l*28}px;background:${colOf(g.s)}" title="${esc(g.s.title.replace(/[\[\]{}]/g,''))}">${esc(g.s.title.replace(/[\[\]{}]/g,''))}</button>`).join('');
    html+=`<div class="bc-wk" style="height:${H}px">${cells}${bars}</div>`; }
   $('#bcM',box).innerHTML=`<div class="bc-hd"><button type="button" class="mnav" data-mv="-1" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong>${y}년 ${m+1}월</strong><button type="button" class="mnav" data-mv="1" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="more" data-mv="0">오늘</button></div>
@@ -3206,11 +3246,12 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
   if(BC_SEL){ build(BC_SEL,BC_SEL); L=(by[BC_SEL]||[]).map(x=>({s:x.s,si:x.si,o:x.occ})); }
   else { const to=ymdAdd(ymd(today),62); build(ymd(today),to); const seen=new Set(); L=[]; Object.keys(by).sort().forEach(d=>by[d].forEach(x=>{ const key=x.si+'|'+x.occ.s; if(seen.has(key)) return; seen.add(key); L.push({s:x.s,si:x.si,o:x.occ}); })); L=L.slice(0,8); }
   $('#bcH',box).innerHTML=BC_SEL?`${fmtDate(BC_SEL)} 일정 <button type="button" class="more" id="bcAll">다가오는 일정</button>`:'다가오는 일정';
-  $('#bcL',box).innerHTML=L.map(x=>{ const s=x.s, o=x.o; return `<li class="${s.type==='마감'?'due':s.type==='지출일'?'pay':''}"><span class="dchip ${s.type==='마감'?'red':''}">${chip(o.s)}</span><span class="tt">${lbl(s)}${s.ext?`<small class="bc-k">${esc(s.kind||'')}</small>`:''}${markText(s.title)}${s.rep==='매월'?'<small class="bc-rp">매월</small>':''}</span><time>${fmtDate(o.s)}${o.e!==o.s?'~'+fmtDate(o.e):''}</time><button type="button" class="bt-e" data-ed="${x.si}">${s.ext?'보기':'수정'}</button></li>`; }).join('')||`<li class="empty">${BC_SEL?'이날 일정이 없어요':'다가오는 일정이 없어요'}${BC_SEL?`<button type="button" class="btn sm" id="bcAddD">이날 일정 추가</button>`:''}</li>`;
+  $('#bcL',box).innerHTML=L.map(x=>{ const s=x.s, o=x.o; return `<li class="${s.type==='마감'?'due':s.type==='지출일'?'pay':''}"><span class="dchip ${s.type==='마감'?'red':''}">${chip(o.s)}</span><span class="tt">${lbl(s)}${s.ext?`<small class="bc-k">${esc(s.kind||'')}</small>`:''}${markText(s.title)}${s.rep==='매월'?'<small class="bc-rp">매월</small>':''}</span><time>${fmtDate(o.s)}${o.e!==o.s?'~'+fmtDate(o.e):''}</time><button type="button" class="bt-e" data-ed="${x.si}">${s.ext?'보기':s.cfg?'설정':'수정'}</button></li>`; }).join('')||`<li class="empty">${BC_SEL?'이날 일정이 없어요':'다가오는 일정이 없어요'}${BC_SEL?`<button type="button" class="btn sm" id="bcAddD">이날 일정 추가</button>`:''}</li>`;
   const a=$('#bcAll',box); if(a) a.onclick=()=>{ BC_SEL=null; drawAll(); };
   const ad=$('#bcAddD',box); if(ad) ad.onclick=()=>schedDialog({date:BC_SEL});
-  const SS=all(); $$a('[data-ed]',box).forEach(b=>b.onclick=()=>{ const x=SS[+b.dataset.ed]; x.ext?extDialog(x):schedDialog(x); }); };
+  const SS=all(); $$a('[data-ed]',box).forEach(b=>b.onclick=()=>{ const x=SS[+b.dataset.ed]; x.cfg?payDialog():x.ext?extDialog(x):schedDialog(x); }); };
  const drawAll=()=>{ drawM(); drawL(); };
+ $('#bcPay',box).onclick=payDialog;
  $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today),pj:BC_PJ&&BC_PJ!=='-'?BC_PJ:''});
  drawAll(); }
 async function schedSave(action,item){ if(!canSee()){ landing(true); return null; }
@@ -3221,7 +3262,7 @@ async function schedSave(action,item){ if(!canSee()){ landing(true); return null
 function schedDialog(s){ if(!canSee()){ landing(true); return; } const isNew=!s||!s.title; s=s||{}; const P=projects().filter(p=>p.go==='here'), cur=pjOfSched(s);
  const {md,close}=labDlg(isNew?'일정 추가':'일정 수정',`<form class="lf" id="scF" novalidate>
   <label>제목<input id="scN" value="${esc(s.title||'')}" placeholder="예: 월간 정산 회의…" autocomplete="off" maxlength="100" required></label>
-  <div class="lf2"><label>구분<select id="scT">${SC_T.map(t=>`<option ${(s.type||'일정')===t?'selected':''}>${t}</option>`).join('')}</select></label><label>사업<select id="scP"><option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${cur&&cur.name===p.name?'selected':''}>${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</option>`).join('')}</select></label></div>
+  <div class="lf2"><label>구분<select id="scT">${[...SC_T,...(s.type==='지출일'?['지출일']:[])].map(t=>`<option ${(s.type||'일정')===t?'selected':''}>${t}</option>`).join('')}</select></label><label>사업<select id="scP"><option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${cur&&cur.name===p.name?'selected':''}>${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</option>`).join('')}</select></label></div>
   <div class="lf2"><label>날짜<input id="scD" type="date" value="${esc(s.date||ymd(today))}" required></label><label>끝 날짜<input id="scE2" type="date" value="${esc(s.end||'')}" aria-describedby="scEh"><small class="lf-h" id="scEh">며칠 이어지면 넣기</small></label></div>
   <label class="sc-rp"><input type="checkbox" id="scR" ${s.rep==='매월'?'checked':''}> 매월 같은 날 반복</label>
   <p class="lf-e" id="scE" role="alert"></p><div class="lf-a">${isNew?'':'<button type="button" class="btn" id="scX">삭제</button>'}<button type="submit" class="btn p" id="scB">${isNew?'추가':'저장'}</button></div></form>`);
