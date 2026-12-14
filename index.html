@@ -2188,6 +2188,25 @@ body.lp-on{overflow:hidden}
 .lg-ic img.chr-g{width:110px;height:auto}
 .lp-guest{display:block;width:100%;margin-top:10px;min-height:44px;border:0;border-radius:14px;background:none;font:inherit;font-size:14px;font-weight:700;color:#5A6585;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.lp-guest:hover{color:#2F5FD0}
 @media (max-width:560px){.lab-lock{grid-template-columns:auto 1fr}.lab-lock .btn{grid-column:1/-1}}
+.dn{display:block;overflow:visible}.dn-v{font:900 26px var(--disp);fill:var(--ink)}.dn-l{font:700 11px "Noto Sans KR",sans-serif;fill:var(--mute)}
+.qc .ill img.qimg{display:block;height:100%;width:auto;margin:0 auto;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(60,20,25,.14))}
+.qc .ill .qdn{display:grid;place-items:center;height:100%}.qc .ill .qdn svg{width:auto;height:100%;filter:none}
+.qc.on .dn-v,.qc.on .dn-l{fill:#fff}.qc.on .dn circle:first-child{stroke:rgba(255,255,255,.28)}.qc.on .dn-d{stroke:#fff}.qc.on .dn-p{stroke:#fff}
+.qc.picked::after{content:"";position:absolute;left:50%;bottom:10px;width:28px;height:4px;margin-left:-14px;border-radius:4px;background:var(--c)}.qc.on.picked::after{background:#fff}
+.hdn{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.hdn-c{display:grid;justify-items:center;gap:4px;padding:16px 10px 14px;border:0;border-radius:18px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);font:inherit;color:inherit;cursor:pointer;transition:transform .18s var(--ease-out),box-shadow .18s}
+.hdn-c:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2px var(--c),0 10px 22px rgba(60,20,25,.08)}.hdn-c:active{transform:scale(.97)}
+.hdn-c b{margin-top:6px;font-size:15px;font-weight:800;text-align:center;word-break:keep-all}.hdn-c small{font-size:12.5px;color:var(--mute)}.hdn-c small .num{color:var(--ink);font-weight:800}.hdn-c em{font-style:normal;font-size:12px;color:var(--c);font-weight:700}
+.hdn-c.off{opacity:.8}.hdn-x{display:grid;place-items:center;width:118px;height:118px}
+.hk-n{flex:none}.hk-n .pj-p{font-size:.8em;color:var(--mute)}#labKh .btn.sm{margin-left:4px}#labKh .more{margin-left:auto}
+.hk-one{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}.hk-dn{display:grid;justify-items:center;gap:6px}.hk-dn small{font-size:12.5px;color:var(--mute)}.hk-dn small b{color:var(--ink)}
+.kpi-row.k2{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+.hk-h{margin:20px 0 8px;font-size:15px;font-weight:800}
+.hk-b{list-style:none;margin:0;padding:0;display:grid;gap:10px}.hk-b li{display:grid;grid-template-columns:minmax(110px,170px) 1fr minmax(120px,auto);align-items:center;gap:14px}
+.hk-bn{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;min-width:0}.hk-bn i{flex:none;width:8px;height:18px;border-radius:4px;background:var(--c)}.hk-bn small{font-size:12px;color:var(--mute);font-weight:500}
+.hk-bt{position:relative;height:18px;border-radius:6px}.hk-bt i{position:absolute;top:0;bottom:0;left:0;border-radius:6px;transform-origin:left}.hk-bt .a{background:var(--line)}.hk-bt .d{background:var(--c)}.hk-bt .p{background:color-mix(in srgb,var(--c) 35%,transparent);background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgba(255,255,255,.45) 4px 6px);border-radius:0 6px 6px 0}
+.hk-bv{text-align:right;font-weight:900;font-size:15px}.hk-bv small{display:block;font-size:11.5px;font-weight:600;color:var(--mute)}.hk-bv.bad{color:var(--pri)}
+@media (max-width:760px){.hk-one{grid-template-columns:1fr}.hk-b li{grid-template-columns:1fr auto}.hk-bt{grid-column:1/-1;grid-row:2}}
 #pgdApply{display:none!important}.lg-gate{grid-template-columns:minmax(0,600px)!important;justify-content:center}#bTbl>.hd .btn{margin-left:auto}
 @media (max-width:900px){.kpi-row{grid-template-columns:1fr 1fr}.bt-h{display:none}.bt-r{grid-template-columns:1fr 1fr;row-gap:4px}.bt-n{grid-column:1/-1}.bt-r>.num{text-align:left}.bt-r>.num::before{display:block;font-size:11.5px;color:var(--mute);font-weight:600}.bt-r>.num:nth-child(2)::before{content:"편성액"}.bt-r>.num:nth-child(3)::before{content:"쓴 돈"}.bt-r>.num:nth-child(4)::before{content:"쓸 예정"}.bt-r>.num:nth-child(5)::before{content:"남은 돈"}.bt-g{grid-column:1/-1}}
 @media (max-width:560px){.lf2,.lf3{grid-template-columns:1fr}.sp-r{grid-template-columns:48px 1fr;}.sp-a{grid-column:2}.lab-add{margin-left:0}}
@@ -2752,8 +2771,10 @@ const TILES = [
  {r:'programs',t:'프로그램',get s(){ return `프로그램 ${progs().length}개`; },c:'#3AAE6A',i:'i-grid'}
 ];
 /* 메뉴에 새 화면이 생기면 홈 바로가기 카드에도 자동으로 붙음(홈·마이페이지 제외). 그림이 없으면 메뉴 아이콘으로 */
+let QT=TILES, qGo=null;
 ROUTES.filter(r=>r.id&&!['home','mypage','status'].includes(r.id)&&!TILES.some(t=>t.r===r.id)).forEach(r=>TILES.push({r:r.id,t:r.label,s:'바로 가기',c:r.c,i:r.icon}));
 VIEWS.home = el => {
+ QT=pjTiles();
  const openNotice = (param && String(param).startsWith('notice:')) ? +String(param).split(':')[1] : -1;
  const dues = D.schedule.filter(s=>s.type==='마감' && dday(s.date)>=0).sort((a,b)=>String(a.date).localeCompare(b.date));
  const nd = dues[0];
@@ -2770,12 +2791,12 @@ VIEWS.home = el => {
    <div class="hbtns"><button id="hPrev" aria-label="이전 배너"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hPlay" aria-label="자동 넘김 멈추기"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button id="hNext" aria-label="다음 배너"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
  </section>
- ${labHomeHTML()}
  <section class="quick" id="quick" aria-roledescription="carousel" aria-label="바로가기">
-  <div class="qhead"><h2>무엇을 도와드릴까요?</h2><p>카드를 넘기거나 눌러서 바로 이동하세요</p></div>
-  <div class="qstage" id="qstage" tabindex="0">${TILES.map((t,i)=>`<button class="qc" style="--c:${t.c}" data-i="${i}" aria-label="${t.t}: ${t.s}"><span class="chip">${pad(i+1)}</span><span class="ill">${QICONS[t.q||t.r]||`<svg viewBox="0 0 132 118" aria-hidden="true"><ellipse cx="66" cy="106" rx="40" ry="5" fill="rgba(0,0,0,.06)"/><rect x="30" y="18" width="72" height="80" rx="20" fill="#fff" stroke="#eee" stroke-width="2"/><svg x="44" y="34" width="44" height="44" viewBox="0 0 24 24" class="i" style="color:${t.c}"><use href="#${t.i}"/></svg></svg>`}</span><h3>${t.t}</h3><p>${t.s}</p><span class="go">바로 가기<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}</div>
-  <div class="qctl"><button class="nb" id="qPrev" aria-label="이전 카드"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nb" id="qPlay" aria-label="자동 넘김 멈추기"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><div class="qdots" id="qdots">${TILES.map((t,i)=>`<button aria-label="${t.t}"></button>`).join('')}</div><button class="nb" id="qNext" aria-label="다음 카드"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="qhead"><h2>사업단별 예산</h2><p>카드를 누르면 아래에 그 사업단 예산이 보여요</p></div>
+  <div class="qstage" id="qstage" tabindex="0">${QT.map((t,i)=>`<button class="qc" style="--c:${t.c}" data-i="${i}" aria-label="${t.t}: ${t.s}"><span class="chip">${pad(i+1)}</span><span class="ill">${t.ill||QICONS[t.q||t.r]||`<svg viewBox="0 0 132 118" aria-hidden="true"><ellipse cx="66" cy="106" rx="40" ry="5" fill="rgba(0,0,0,.06)"/><rect x="30" y="18" width="72" height="80" rx="20" fill="#fff" stroke="#eee" stroke-width="2"/><svg x="44" y="34" width="44" height="44" viewBox="0 0 24 24" class="i" style="color:${t.c}"><use href="#${t.i}"/></svg></svg>`}</span><h3>${t.t}</h3><p>${t.s}</p><span class="go">${t.go||'바로 가기'}<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}</div>
+  <div class="qctl"><button class="nb" id="qPrev" aria-label="이전 카드"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nb" id="qPlay" aria-label="자동 넘김 멈추기"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><div class="qdots" id="qdots">${QT.map((t,i)=>`<button aria-label="${t.t}"></button>`).join('')}</div><button class="nb" id="qNext" aria-label="다음 카드"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </section>
+ ${labHomeHTML()}
  <div class="grid g3">
   <section class="card nc" id="notices">
    <div class="hd"><span class="bell mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#gbell"/></svg></span><h2>공지사항</h2><span class="pill">${D.notices.length}건</span></div>
@@ -3093,8 +3114,9 @@ function initQuick(){
    c.classList.toggle('on',a===0); c.tabIndex=a===0?0:-1; c.setAttribute('aria-hidden',a>side?'true':'false');
   });
   dots.forEach((d,i)=>{d.classList.toggle('on',i===cur); d.setAttribute('aria-current',i===cur?'true':'false');});
-  $('#qdots').style.setProperty('--qc',TILES[cur].c);
+  $('#qdots').style.setProperty('--qc',QT[cur].c);
  };
+ qGo=i=>goQ(i);
  const goQ=(i,auto)=>{ dir=Math.sign(i-cur)||1; cur=(i+n)%n; quickIdx=cur; stage.classList.toggle('auto',!!auto); layout(); dir=0; armQ(); const c=cards[cur]; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); };
  /* 10초마다 다음 카드로 (마우스를 올리거나 누르고 있으면 잠시 멈춤) */
  let hold=false, qPaused=false;
@@ -3105,10 +3127,10 @@ function initQuick(){
  stage.parentElement.addEventListener('focusin',()=>{hold=true; clearTimeout(qTimer);});
  stage.parentElement.addEventListener('focusout',e=>{ if(!stage.parentElement.contains(e.relatedTarget)){hold=false; armQ();} });
  document.addEventListener('visibilitychange',()=>{ if(document.hidden) clearTimeout(qTimer); else armQ(); });
- cards.forEach((c,i)=>c.onclick=e=>{ if(moved) return; if(i===cur) go(TILES[i].r); else goQ(i); });
+ cards.forEach((c,i)=>c.onclick=e=>{ if(moved) return; if(i===cur){ QT[i].act?QT[i].act():go(QT[i].r); } else { goQ(i); if(QT[i].act) QT[i].act(); } });
  dots.forEach((d,i)=>d.onclick=()=>goQ(i));
  $('#qPrev').onclick=()=>goQ(cur-1); $('#qNext').onclick=()=>goQ(cur+1);
- stage.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();goQ(cur+1);} else if(e.key==='ArrowLeft'){e.preventDefault();goQ(cur-1);} else if(e.key==='Enter'&&e.target===stage){go(TILES[cur].r);} });
+ stage.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();goQ(cur+1);} else if(e.key==='ArrowLeft'){e.preventDefault();goQ(cur-1);} else if(e.key==='Enter'&&e.target===stage){ QT[cur].act?QT[cur].act():go(QT[cur].r); } });
  let sx=null, moved=false;
  /* 마우스·손가락으로 끌어서 넘기기: 끄는 동안 카드가 손을 따라오고, 놓으면 가까운 카드로 착 붙음 */
  stage.addEventListener('dragstart',e=>e.preventDefault());
@@ -4357,7 +4379,7 @@ async function labReady(force){ const k=labKey(); if(!force&&LAB.key===k&&LAB.da
  try{ return await LAB.busy; } finally{ LAB.busy=null; } }
 function labExpired(){ toast('로그인 시간이 지나 다시 로그인해 주세요'); AUTH.set(null); drawNav(); authBox(); landing(true); }
 /* 저장: 서버에 적고, 화면 데이터도 바로 고침 */
-async function labSave(action,item){ const d=LAB.data; if(!d) return null;
+async function labSave(action,item){ const d=LAB.data; if(!d) return null; LAB.all=null;
  if(!CONFIG.API_URL){ const u=AUTH.u||{name:'미리보기'}; const now=ymd(today);
   if(action==='expSave'){ if(item.id){ const i=d.exp.findIndex(e=>e.id===item.id); d.exp[i]={...d.exp[i],...item,mby:u.name,mat:now}; return d.exp[i]; } const e={...item,id:'N'+Date.now(),by:u.name,at:now}; d.exp.push(e); return e; }
   if(action==='expDel'){ d.exp=d.exp.filter(e=>e.id!==item.id); return {ok:true}; }
@@ -4464,16 +4486,67 @@ function opsDialog(o,done){ const isNew=!o; o=o||{name:'',goal:0,done:0,unit:'',
   const res=await labSave('opsSave',{row:o.row||'',name:nm,done:n($('#opD',md).value),goal:n($('#opG',md).value),unit:$('#opU',md).value.trim(),memo:$('#opM',md).value.trim()});
   if(res){ close(); toast('저장했어요'); done&&done(); } else { b.disabled=false; b.textContent=isNew?'추가':'저장'; } }; }
 
-/* ── 홈: 우리 사업단 예산 한눈에 ── */
-function labHomeHTML(){ return `<section class="card lab-k" id="labK" aria-busy="true"><div class="hd"><span class="ic" style="--c:${pjc()}"><svg class="i"><use href="#i-won"/></svg></span><h2>우리 사업단 예산</h2><span class="pill">${esc(pjShort(pjCur().p.name||''))}</span><a class="more" href="#budget" data-go="budget">예산 현황</a></div><div id="labKb">${labSkel(4)}</div></section>`; }
-const labLock=(msg)=>`<div class="lab-lock"><img src="${CHR[3]}" alt="" width="92" height="117"><div><b>로그인하면 우리 사업단 숫자가 보여요</b><p>${msg}</p></div><button type="button" class="btn p" data-lab-in>로그인</button></div>`;
-async function labHomeFill(){ if(!canSee()){ const box=$('#labKb'); if(box){ $('#labK').removeAttribute('aria-busy'); box.innerHTML=labLock('편성액·쓴 돈·쓸 예정·남은 돈은 센터 연구원만 볼 수 있어요.'); } const ul=$('#labRecent'); if(ul){ ul.innerHTML='<li class="empty">로그인하면 최근 집행이 보여요</li>'; const a=$('#lrAdd'); if(a) a.onclick=()=>landing(true); } document.querySelectorAll('[data-lab-in]').forEach(b=>b.onclick=()=>landing(true)); return; }
- const d=await labReady(); const box=$('#labKb'); if(!box) return; if(LAB.fresh){ LAB.fresh=false; render(); return; } $('#labK').removeAttribute('aria-busy');
- if(!d){ box.innerHTML=labEmpty('사업단 시트를 아직 불러오지 못했어요.'); return; }
- const C=labCalc(d); const warn=C.rows.filter(r=>r.left<0);
- box.innerHTML=kpiHTML(C.T)+`<div class="lk-foot"><span class="lgd"><i class="d"></i>쓴 돈</span><span class="lgd"><i class="p"></i>쓸 예정</span><span class="lgd"><i></i>남은 돈</span>${warn.length?`<a href="#budget" data-go="budget" class="lk-warn"><svg class="i"><use href="#i-warn"/></svg>예산 초과 ${warn.length}개 비목</a>`:''}</div>`;
- box.querySelectorAll('.kpi').forEach(springIn); const bd=box.querySelector('.lbar .d'), bp=box.querySelector('.lbar .p'); [bd,bp].forEach((b,i)=>b&&b.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{...spring(140,18),delay:120+i*120,fill:'backwards'}));
- const rl=$('#labRecent'); if(rl) labRecentFill(); }
+/* ── 홈: 사업단 카드 → 아래 예산 (센터 전체 = 통합) ── */
+/* 모든 사업단 숫자 모으기: 통합 로그인한 사업단 시트를 한꺼번에 읽음 (미리보기는 예시) */
+async function labAll(force){ const u=AUTH.u||{}; const key=JSON.stringify([HUB.api,Object.keys(u.toks||{}),u.token||'',ADMIN.on]);
+ if(!force&&LAB.all&&LAB.allKey===key) return LAB.all;
+ const L=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here');
+ const res=await Promise.all(L.map(async x=>{ if(!HUB.api) return {...x,d:labDemo(x.i)};
+  if(x.i===pjCur().i&&(x.p.api||'')===CONFIG.API_URL){ const d=await labReady(); if(d) return {...x,d}; }
+  const t=(u.toks||{})[x.i]; if(!t||!t.token) return {...x,need:true};
+  try{ const j=await apiPost({action:'data',token:t.token},x.p.api); if(j&&j.ok){ const d=j.data||{}; d.budget=d.budget||[]; d.ops=d.ops||[]; d.exp=(d.exp||[]).map(e=>({...e,amount:Number(e.amount)||0,status:e.status==='plan'||e.status==='쓸 예정'?'plan':'done'})); return {...x,d}; } return {...x,need:j&&j.error==='NEED_LOGIN',err:true}; }catch(e){ return {...x,err:true}; } }));
+ res.forEach(r=>{ if(r.d){ r.C=labCalc(r.d); } });
+ LAB.all=res; LAB.allKey=key; return res; }
+/* 도넛: 쓴 돈(진하게) + 쓸 예정(옅게) */
+function donut(T,c,sz=120,label=true){ const r=44, L=2*Math.PI*r, a=T.amount||0, d=a?Math.min(1,T.done/a):0, pl=a?Math.min(1-d,T.plan/a):0;
+ return `<svg class="dn" viewBox="0 0 120 120" width="${sz}" height="${sz}" role="img" aria-label="집행률 ${T.rate}%"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="15"/>
+  <circle class="dn-p" cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-opacity=".32" stroke-width="15" stroke-dasharray="${(d+pl)*L} ${L}" transform="rotate(-90 60 60)" stroke-linecap="butt"/>
+  <circle class="dn-d" cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-width="15" stroke-dasharray="${d*L} ${L}" transform="rotate(-90 60 60)" style="--L:${L}"/>
+  ${label?`<text x="60" y="58" text-anchor="middle" class="dn-v">${T.rate}<tspan font-size="13">%</tspan></text><text x="60" y="78" text-anchor="middle" class="dn-l">집행률</text>`:''}</svg>`; }
+const dnGrow=root=>root.querySelectorAll('.dn').forEach((s,i)=>{ s.querySelectorAll('.dn-d,.dn-p').forEach(c=>{ const L=parseFloat(c.getAttribute('stroke-dasharray'))||0; c.animate([{strokeDasharray:`0 999`},{strokeDasharray:c.getAttribute('stroke-dasharray')}],{...spring(120,18),delay:100+i*70,fill:'backwards'}); }); });
+let HOME_SEL=(()=>{ try{ const v=sessionStorage.getItem('ican-hsel'); return v==null?'all':v==='all'?'all':+v; }catch(e){ return 'all'; } })();
+/* 홈 카드: 맨 앞 '센터 전체', 그다음 사업단마다 한 장 */
+function pjTiles(){ const L=projects().map((p,i)=>({p,i})).filter(x=>x.p.go!=='link');
+ const C=(LAB.all||[]).reduce((m,r)=>(m[r.i]=r,m),{}), lock=!canSee();
+ const all={t:'센터 전체',s:lock?'모든 사업단 예산 한눈에':`${L.filter(x=>x.p.go==='here').length}개 사업단 합계`,c:'#5B6CD6',go:'전체 예산 보기',ill:`<img class="qimg" src="${CHR[8]}" alt="" width="99" height="132">`,act:()=>homeSel('all',true)};
+ return [all,...L.map(({p,i})=>{ const r=C[i]; const soon=p.go!=='here';
+  return {t:esc(pjShort(p.name)),s:soon?'준비 중':lock?'로그인하면 예산이 보여요':r&&r.C?`편성 ${krw(r.C.T.amount)} · 집행 ${r.C.T.rate}%`:r&&r.need?'통합 로그인하면 보여요':'예산 보기',c:p.c,go:soon?'준비 중':'예산 보기',
+   ill:r&&r.C&&!lock?`<span class="qdn">${donut(r.C.T,p.c,104)}</span>`:`<img class="qimg" src="${CHR[[1,7,6,4,5,3][i%6]]}" alt="" width="99" height="132">`,act:soon?()=>toast(`${pjShort(p.name)}은(는) 준비 중이에요`):()=>homeSel(i,true)}; })]; }
+function homeSel(v,fromCard){ HOME_SEL=v; if(!fromCard&&qGo){ const k=v==='all'?0:QT.findIndex((t,x)=>x>0&&t.t===esc(pjShort((projects()[v]||{}).name||''))); if(k>=0) qGo(k); } try{ sessionStorage.setItem('ican-hsel',String(v)); }catch(e){} labHomeFill(true); const k=$('#labK'); if(k){ const r=k.getBoundingClientRect(); if(r.top>innerHeight*.75||r.top<0) k.scrollIntoView({behavior:'smooth',block:'start'}); } }
+function labHomeHTML(){ return `<section class="card lab-k" id="labK" aria-busy="true" aria-live="polite"><div class="hd" id="labKh"><span class="ic" style="--c:#5B6CD6"><svg class="i"><use href="#i-won"/></svg></span><h2>센터 전체 예산</h2></div><div id="labKb">${labSkel(4)}</div></section>`; }
+const labLock=(msg)=>`<div class="lab-lock"><img src="${CHR[3]}" alt="" width="92" height="117"><div><b>로그인하면 사업단 예산이 보여요</b><p>${msg}</p></div><button type="button" class="btn p" data-lab-in>로그인</button></div>`;
+async function labHomeFill(swap){ const box=$('#labKb'), hd=$('#labKh'); if(!box) return;
+ if(!canSee()){ $('#labK').removeAttribute('aria-busy'); hd.innerHTML=`<span class="ic" style="--c:#5B6CD6"><svg class="i"><use href="#i-won"/></svg></span><h2>사업단 예산</h2>`; box.innerHTML=labLock('편성액·쓴 돈·쓸 예정·남은 돈은 센터 연구원만 볼 수 있어요. 통합 로그인하면 모든 사업단이 한 번에 보여요.');
+  const ul=$('#labRecent'); if(ul){ ul.innerHTML='<li class="empty">로그인하면 최근 집행이 보여요</li>'; const a=$('#lrAdd'); if(a) a.onclick=()=>landing(true); } document.querySelectorAll('[data-lab-in]').forEach(b=>b.onclick=()=>landing(true)); return; }
+ if(!swap){ const d0=await labReady(); if(!$('#labKb')) return; if(LAB.fresh){ LAB.fresh=false; render(); return; } }
+ const had=!!LAB.all; const all=await labAll(); if(!$('#labKb')) return;
+ if(!had&&location.hash.replace('#','')in{'':1,home:1}){ /* 처음 숫자를 받으면 카드에 사업단 숫자를 채워 다시 그림 */ const st=$('#qstage'); if(st){ QT=pjTiles(); st.querySelectorAll('.qc').forEach((c,k)=>{ const t=QT[k]; if(!t) return; c.querySelector('.ill').innerHTML=t.ill; c.querySelector('p').textContent=t.s.replace(/&amp;/g,'&'); c.setAttribute('aria-label',`${t.t}: ${t.s}`); }); dnGrow(st); } }
+ $('#labK').removeAttribute('aria-busy');
+ const sel=HOME_SEL==='all'?null:all.find(r=>r.i===HOME_SEL);
+ $$a('#qstage .qc').forEach((c,k)=>c.classList.toggle('picked',HOME_SEL==='all'?k===0:QT[k]&&QT[k].t===esc(pjShort((projects()[HOME_SEL]||{}).name||''))));
+ if(!sel){ /* 센터 전체 */
+  const ok=all.filter(r=>r.C), T=ok.reduce((t,r)=>({amount:t.amount+r.C.T.amount,done:t.done+r.C.T.done,plan:t.plan+r.C.T.plan}),{amount:0,done:0,plan:0}); T.left=T.amount-T.done-T.plan; T.rate=pct(T.done,T.amount);
+  hd.innerHTML=`<span class="ic" style="--c:#5B6CD6"><svg class="i"><use href="#i-won"/></svg></span><h2>센터 전체 예산</h2><span class="pill">${ok.length}/${all.length} 사업단</span><a class="more" href="#overview" data-go="overview">센터 전체 자세히</a>`;
+  box.innerHTML=kpiHTML(T)+`<div class="hdn">${all.map(r=>`<button type="button" class="hdn-c ${r.C?'':'off'}" data-hs="${r.i}" style="--c:${r.p.c}">${r.C?donut(r.C.T,r.p.c,118):`<span class="hdn-x"><img src="${CHR[2]}" alt="" width="60" height="87"></span>`}<b>${esc(pjShort(r.p.name))}</b><small>${r.C?`<span class="num">${krw(r.C.T.done)}</span> / <span class="num">${krw(r.C.T.amount)}</span>`:r.need?'통합 로그인하면 보여요':'불러오지 못했어요'}</small>${r.C&&r.C.T.plan?`<em>쓸 예정 <span class="num">${krw(r.C.T.plan)}</span></em>`:''}</button>`).join('')}</div>
+   <div class="lk-foot"><span class="lgd"><i class="d"></i>쓴 돈</span><span class="lgd"><i class="p"></i>쓸 예정</span><span class="lgd"><i></i>남은 돈</span></div>`;
+  box.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.hs; const k=QT.findIndex((t,x)=>x>0&&t.t===esc(pjShort(projects()[i].name))); homeSel(i); });
+ } else if(!sel.C){ hd.innerHTML=`<span class="ic" style="--c:${sel.p.c}"><svg class="i"><use href="#i-won"/></svg></span><h2>${pjName(sel.p.name)}</h2><button type="button" class="more" data-hs-all>센터 전체로</button>`;
+  box.innerHTML=`<div class="lab-lock"><img src="${CHR[2]}" alt="" width="92" height="133"><div><b>${sel.need?'이 사업단은 통합 로그인하면 보여요':'시트를 불러오지 못했어요'}</b><p>${sel.need?'로그인 창의 「통합 로그인」에서 같은 이름·비밀번호로 들어오면 모든 사업단 예산이 함께 보여요.':'잠시 뒤 다시 열어 주세요.'}</p></div>${sel.need?'<button type="button" class="btn p" data-lab-in>통합 로그인</button>':''}</div>`;
+  box.querySelectorAll('[data-lab-in]').forEach(b=>b.onclick=()=>landing(true));
+ } else { /* 사업단 하나 */
+  const C=sel.C, c=sel.p.c, top=[...C.rows].sort((a,b)=>b.amount-a.amount).slice(0,7), mx=Math.max(1,...top.map(r=>Math.max(r.amount,r.done+r.plan)));
+  hd.innerHTML=`<span class="ic" style="--c:${c}"><svg class="i"><use href="#i-won"/></svg></span><h2 class="hk-n">${pjName(sel.p.name)}</h2><button type="button" class="more" data-hs-all>센터 전체로</button><button type="button" class="btn sm" data-hs-go>예산 현황 자세히</button>`;
+  box.innerHTML=`<div class="hk-one" style="--pj:${c}"><div class="hk-dn">${donut(C.T,c,170)}<small>예정 포함 <b class="num">${pct(C.T.done+C.T.plan,C.T.amount)}%</b></small></div><div>${kpiHTML(C.T,'k2')}</div></div>
+   <h3 class="hk-h">비목별</h3><ul class="hk-b">${top.map(r=>`<li><span class="hk-bn"><i style="--c:${catColor(sel.d,r.cat)}"></i>${esc(r.cat)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</span><span class="hk-bt"><i class="a" style="width:${r.amount/mx*100}%"></i><i class="d" style="width:${r.done/mx*100}%;--c:${c}"></i><i class="p" style="left:${r.done/mx*100}%;width:${r.plan/mx*100}%;--c:${c}"></i></span><span class="hk-bv num ${r.left<0?'bad':''}">${r.amount?r.rate+'%':'—'}<small>${krw(r.done)} / ${krw(r.amount)}</small></span></li>`).join('')||'<li class="empty">비목이 없어요</li>'}</ul>`;
+  box.querySelectorAll('.hk-bt i').forEach((b,k)=>b.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{...spring(150,20),delay:80+k*25,fill:'backwards'}));
+  const g=hd.querySelector('[data-hs-go]'); g.onclick=async()=>{ if(sel.i!==pjCur().i){ const ok=await switchPj(sel.i); if(!ok) return; } go('budget'); };
+ }
+ const ba=hd.querySelector('[data-hs-all]'); if(ba) ba.onclick=()=>homeSel('all');
+ box.querySelectorAll('.kpi,.hdn-c').forEach((x,k)=>springIn(x,k)); dnGrow(box);
+ box.querySelectorAll('.lbar .d,.lbar .p').forEach((b,k)=>b.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{...spring(140,18),delay:120+k*100,fill:'backwards'}));
+ if(swap) $('#labK').animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{...spring(260,24)});
+ const rl=$('#labRecent'); if(rl&&!swap) labRecentFill(); }
+
 function labRecentHTML(){ return `<section class="card" id="labR"><div class="hd"><span class="ic"><svg class="i"><use href="#i-list"/></svg></span><h2>최근 집행·예정</h2><button type="button" class="btn p sm lr-add" id="lrAdd"><svg class="i"><use href="#i-pen"/></svg>적기</button></div><ul class="lr" id="labRecent">${labSkel(3)}</ul><a class="more lr-more" href="#spend" data-go="spend">집행 내역 전체</a></section>`; }
 async function labRecentFill(){ const d=await labReady(); const ul=$('#labRecent'); if(!ul) return; const a=$('#lrAdd'); if(a) a.onclick=()=>expDialog(null,()=>render());
  if(!d){ ul.innerHTML='<li class="empty">불러오지 못했어요</li>'; return; }
