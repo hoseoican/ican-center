@@ -1926,6 +1926,14 @@ body.lp-on{overflow:hidden}
 .aib .aib-spark{transform-box:fill-box;transform-origin:center;animation:aibSpark 1.8s ease-in-out infinite}
 @keyframes aibBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
 @keyframes aibWave{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(0)}}
+
+.lp-art .wx-hero{translate:0 0;animation:wxBob 5s ease-in-out infinite,lpSway 11s ease-in-out infinite}
+.lp-art .wx-hero2{animation:wxBob 6.5s ease-in-out infinite reverse,lpSway 8s ease-in-out infinite reverse}
+@keyframes lpSway{50%{translate:-22px 0}}
+.lg-pw{position:relative;display:block;width:100%}.lg-pw input{width:100%!important;box-sizing:border-box;padding-right:46px!important}
+.lg-eye{position:absolute;right:6px;top:50%;translate:0 -50%;width:36px;height:36px;border:0;border-radius:10px;background:none;display:grid;place-items:center;color:#8A93AA;cursor:pointer}
+.lg-eye svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lg-eye[aria-pressed="true"]{color:#2F5FD0}.lg-eye:hover{background:#F1F4FA}
+.lc .lg-f input[name=password]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A93AA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")!important}
 @keyframes aibSpark{50%{transform:scale(1.25);opacity:.8}}
 @media (prefers-reduced-motion:reduce){.aib *{animation:none!important}}
 @media (max-width:900px){.lp-logo2{height:34px;margin-bottom:14px}.lp-pj li{padding:10px 12px}.lp-pj li b{font-size:14px}.lp-buddy .aib{width:110px}}
@@ -3291,8 +3299,8 @@ async function sendAll(){
    btn.textContent=`올리는 중… ${i+1}/${jobs.length}`;
    const {id,a,file}=jobs[i]; const d=docById(id);
    if(CONFIG.API_URL){
-    const ses=SUB.phase==='post'?(SUB.info.sessions||[]):[]; const j=await apiPost({action:'submit',no,...SUB.info,sessions:undefined,phase:SUB.phase==='pre'?'강의 전':'강의 후',school:a?a.school:(SUB.info.school||''),...(a?{prog:a.prog,field:a.field}:{}),classDates:ses.map(s=>`${s.date} ${s.start}~${s.end}`+((SUB.info.assign||[]).length>1?` ${s.school}(${s.prog})`:'')).join(' / '),classCount:ses.length,docId:id,docName:d.name,fileName:file.name,mimeType:file.type||'application/octet-stream',file:await toB64(file)});
-    if(!j.ok) throw new Error(j.error==='NOT_REGISTERED' ? '등록된 강사 정보와 맞지 않아요. 이름과 연락처를 다시 확인하거나 담당자에게 문의해 주세요.' : (j.error||'업로드 실패'));
+    const ses=SUB.phase==='post'?(SUB.info.sessions||[]):[]; const j=await apiPost({action:'submit',no,token:(AUTH.u||{}).token||'',...SUB.info,sessions:undefined,phase:SUB.phase==='pre'?'강의 전':'강의 후',school:a?a.school:(SUB.info.school||''),...(a?{prog:a.prog,field:a.field}:{}),classDates:ses.map(s=>`${s.date} ${s.start}~${s.end}`+((SUB.info.assign||[]).length>1?` ${s.school}(${s.prog})`:'')).join(' / '),classCount:ses.length,docId:id,docName:d.name,fileName:file.name,mimeType:file.type||'application/octet-stream',file:await toB64(file)});
+    if(!j.ok) throw new Error(j.error==='NEED_LOGIN' ? '로그인이 끝났어요. 다시 로그인한 뒤 제출해 주세요.' : j.error==='NOT_REGISTERED' ? '등록된 강사 정보와 맞지 않아요. 이름과 연락처를 다시 확인하거나 담당자에게 문의해 주세요.' : (j.error||'업로드 실패'));
    } else await new Promise(r=>setTimeout(r,450));
    bar.querySelector('i').style.width=((i+1)/jobs.length*100)+'%';
   }
@@ -3862,12 +3870,17 @@ function apDone(el,name,names){
 
 
 /* ───────────────── 강사 로그인 · 마이페이지 ───────────────── */
-function loginForm(px){ return `<form class="lg-f" id="${px}F" novalidate><div class="fld"><label for="${px}N">이름</label><input id="${px}N" name="name" autocomplete="name" placeholder="홍길동…"></div><div class="fld"><label for="${px}P">연락처</label><input id="${px}P" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678…"></div><p class="lg-err" id="${px}E" role="alert"></p><button type="submit" class="btn p" id="${px}B">로그인</button><p class="note lg-h"><b>강사 신청 → 면접을 거쳐 강사로 확정된</b> 선생님만 로그인할 수 있어요. 아직이라면 <a href="#apply" data-go="apply">강사 신청</a>부터 해 주세요.</p></form>`; }
-function loginBind(px,done){ const f=$('#'+px+'F'); f.onsubmit=async e=>{ e.preventDefault(); const n=$('#'+px+'N').value.trim(), ph=$('#'+px+'P').value.trim(), er=$('#'+px+'E'), b=$('#'+px+'B');
+function loginForm(px){ return `<form class="lg-f" id="${px}F" novalidate><div class="fld"><label for="${px}N">이름</label><input id="${px}N" name="name" autocomplete="name" placeholder="홍길동…"></div><div class="fld"><label for="${px}P">연락처</label><input id="${px}P" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678…"></div><div class="fld"><label for="${px}W">비밀번호</label><div class="lg-pw"><input id="${px}W" name="password" type="password" autocomplete="current-password" placeholder="비밀번호…"><button type="button" class="lg-eye" data-eye="${px}W" aria-label="비밀번호 보기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><p class="lg-err" id="${px}E" role="alert"></p><button type="submit" class="btn p" id="${px}B">로그인</button><p class="note lg-h"><b>강사 신청 → 면접을 거쳐 강사로 확정된</b> 선생님만 로그인할 수 있어요. 아직이라면 <a href="#apply" data-go="apply">강사 신청</a>부터 해 주세요.</p></form>`; }
+function loginBind(px,done){ const f=$('#'+px+'F'); const eye=f.querySelector('[data-eye]'); if(eye) eye.onclick=()=>{ const i=$('#'+eye.dataset.eye), on=i.type==='password'; i.type=on?'text':'password'; eye.setAttribute('aria-pressed',String(on)); eye.setAttribute('aria-label',on?'비밀번호 숨기기':'비밀번호 보기'); i.focus(); }; f.onsubmit=async e=>{ e.preventDefault(); const n=$('#'+px+'N').value.trim(), ph=$('#'+px+'P').value.trim(), er=$('#'+px+'E'), b=$('#'+px+'B');
   if(!n||ph.replace(/\D/g,'').length<10){ er.textContent='이름과 연락처(숫자 10~11자리)를 입력해 주세요.'; f.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260}); return; }
   er.textContent=''; b.disabled=true; b.textContent='확인 중…';
-  try{ if(CONFIG.API_URL){ const j=await apiGet({action:'verify',name:n,phone:ph}); if(!j.ok||!j.registered){ er.textContent='확정된 강사 명단에 없어요. 이름과 연락처를 확인하거나, 아직 신청 전이면 강사 신청부터 해 주세요.'; b.disabled=false; b.textContent='로그인'; return; } }
-   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL}); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n} 선생님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); }
+  const pw=($('#'+px+'W')||{}).value||''; let token='';
+  const fail=m=>{ er.textContent=m; b.disabled=false; b.textContent='로그인'; f.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260}); };
+  try{ if(CONFIG.API_URL){ let j=await apiPost({action:'login',name:n,phone:ph,pw});
+     if(j&&j.error==='알 수 없는 요청'){ j=await apiGet({action:'verify',name:n,phone:ph}); if(j.ok&&j.registered) j={ok:true}; else j={ok:false,error:'NOT_REGISTERED'}; }
+     if(!j.ok){ return fail(j.error==='BAD_PW'?`비밀번호가 맞지 않아요.${j.left!=null?` (${j.left}번 더 틀리면 10분 동안 잠겨요)`:''}`:j.error==='LOCKED'?'여러 번 틀려서 잠겼어요. 10분 뒤에 다시 해 주세요.':'확정된 강사 명단에 없어요. 이름과 연락처를 확인하거나, 아직 신청 전이면 강사 신청부터 해 주세요.'); }
+     token=j.token||''; }
+   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL,token}); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n} 선생님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); }
   catch(err){ er.textContent='확인하지 못했어요. 잠시 후 다시 시도해 주세요.'; b.disabled=false; b.textContent='로그인'; } }; }
 function loginGate(el,R){ el.innerHTML=`<div class="lg-gate"><section class="card lg-card"><div class="lg-ic">${buddy('','86')}<span class="lg-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h1 class="pt" style="font-size:28px;margin:6px 0 4px">로그인이 필요해요</h1><p class="lead" style="margin:0 0 18px"><b>${esc(R.label)}</b> 화면은 면접을 거쳐 강사로 확정된 선생님만 볼 수 있어요.</p>${loginForm('lgG')}</section>
   <aside class="lg-pub"><h2>로그인 없이 볼 수 있어요</h2><a href="#programs" data-go="programs" class="lg-pl" style="--c:#2C7BD0"><span class="nic"><svg class="i"><use href="#i-grid"/></svg></span><span><b>프로그램 소개</b><small>1학기 ${progs().length}개 프로그램</small></span></a><a href="#apply" data-go="apply" class="lg-pl" style="--c:#E9792A"><span class="nic"><svg class="i"><use href="#i-hand"/></svg></span><span><b>강사 신청</b><small>분야를 고르고 바로 신청</small></span></a></aside></div>`;
@@ -4097,15 +4110,15 @@ function wxScene(kind){
  const drops=(nn,cls)=>Array.from({length:nn},()=>`<i class="${cls}" style="left:${rnd(-5,102).toFixed(1)}%;--d:${rnd(.75,1.35).toFixed(2)}s;--l:${rnd(0,2.4).toFixed(2)}s;--s:${rnd(.7,1.25).toFixed(2)}"></i>`).join('');
  const flakes=nn=>Array.from({length:nn},()=>`<i class="wx-flake" style="left:${rnd(-3,100).toFixed(1)}%;--d:${rnd(6,13).toFixed(1)}s;--l:${(-rnd(0,12)).toFixed(1)}s;--s:${rnd(.5,1.3).toFixed(2)}"><b></b></i>`).join('');
  const stars=nn=>Array.from({length:nn},()=>`<i class="wx-star" style="left:${rnd(2,96).toFixed(1)}%;top:${rnd(3,62).toFixed(1)}%;--l:${rnd(0,3).toFixed(2)}s;--s:${rnd(.5,1.2).toFixed(2)}"></i>`).join('');
- const bg=(n2,cls='')=>Array.from({length:n2},(_,i)=>`<div class="wx-bgc ${cls}" style="top:${8+i*17+rnd(0,6)}%;--d:${rnd(38,62).toFixed(0)}s;--l:${(-rnd(0,50)).toFixed(0)}s;--s:${rnd(.45,.8).toFixed(2)}">${wxCloud('',  'rgba(255,255,255,.9)','rgba(255,255,255,.35)',false)}</div>`).join('');
+ const bg=(n2,fill='rgba(255,255,255,.9)',shade='rgba(255,255,255,.35)',op='')=>Array.from({length:n2},(_,i)=>`<div class="wx-bgc" style="top:${4+i*(70/n2)+rnd(0,6)}%;--d:${rnd(20,38).toFixed(0)}s;--l:${(-rnd(0,36)).toFixed(0)}s;--s:${rnd(.4,.85).toFixed(2)};${op?`opacity:${op}`:''}">${wxCloud('',fill,shade,false)}</div>`).join('');
  const H={
-  sun:`${bg(2)}<div class="wx-hero wx-sun">${wxSun()}</div><div class="wx-hero2 wx-mini">${wxCloud('happy')}</div>`,
-  moon:`<div class="wx-fx">${stars(46)}<i class="wx-shoot"></i></div><div class="wx-hero wx-moon">${wxMoon()}</div>`,
-  cloud:`${bg(3)}<div class="wx-hero wx-cl">${wxCloud('happy')}</div><div class="wx-hero2 wx-mini">${wxCloud('sleepy','#F2F6FA')}</div>`,
-  rain:`<div class="wx-fx">${drops(70,'wx-drop')}</div><div class="wx-hero wx-cl">${wxCloud('worried','#E9EFF6','#C5D2DF')}</div><div class="wx-pud">${Array.from({length:7},(_,i)=>`<i style="left:${8+i*13+rnd(-3,3)}%;--l:${rnd(0,1.6).toFixed(2)}s"></i>`).join('')}</div>`,
-  snow:`<div class="wx-fx">${flakes(60)}</div><div class="wx-hero wx-cl">${wxCloud('happy','#fff','#D5E2EE')}</div><svg class="wx-pile" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q90 30 180 62T380 58T590 50T800 64V120H0z" fill="#fff" opacity=".9"/><path d="M0 92Q120 64 250 88T520 82T800 90V120H0z" fill="#EEF4FA"/></svg>`,
-  storm:`<div class="wx-flash"></div><div class="wx-fx">${drops(80,'wx-drop')}</div><div class="wx-hero wx-cl wx-stc">${wxCloud('grump','#A8B4C4','#7E8CA0')}${wxBolt}</div>`,
-  fog:`<div class="wx-fogs">${Array.from({length:5},(_,i)=>`<i style="top:${18+i*15}%;--d:${rnd(14,24).toFixed(0)}s;--l:${(-rnd(0,10)).toFixed(0)}s"></i>`).join('')}</div><div class="wx-hero wx-cl">${wxCloud('sleepy','#F4F6F8','#D6DCE2')}</div>`
+  sun:`${bg(4)}<div class="wx-hero wx-sun">${wxSun()}</div><div class="wx-hero2 wx-mini">${wxCloud('happy')}</div>`,
+  moon:`<div class="wx-fx">${stars(46)}<i class="wx-shoot"></i></div>${bg(3,'rgba(150,170,210,.35)','rgba(150,170,210,.12)')}<div class="wx-hero wx-moon">${wxMoon()}</div>`,
+  cloud:`${bg(6)}<div class="wx-hero wx-cl">${wxCloud('happy')}</div><div class="wx-hero2 wx-mini">${wxCloud('sleepy','#F2F6FA')}</div>`,
+  rain:`${bg(4,'rgba(205,218,232,.85)','rgba(160,178,198,.5)')}<div class="wx-fx">${drops(70,'wx-drop')}</div><div class="wx-hero wx-cl">${wxCloud('worried','#E9EFF6','#C5D2DF')}</div><div class="wx-pud">${Array.from({length:7},(_,i)=>`<i style="left:${8+i*13+rnd(-3,3)}%;--l:${rnd(0,1.6).toFixed(2)}s"></i>`).join('')}</div>`,
+  snow:`${bg(3)}<div class="wx-fx">${flakes(60)}</div><div class="wx-hero wx-cl">${wxCloud('happy','#fff','#D5E2EE')}</div><svg class="wx-pile" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q90 30 180 62T380 58T590 50T800 64V120H0z" fill="#fff" opacity=".9"/><path d="M0 92Q120 64 250 88T520 82T800 90V120H0z" fill="#EEF4FA"/></svg>`,
+  storm:`<div class="wx-flash"></div>${bg(4,'rgba(140,152,172,.9)','rgba(90,100,120,.5)')}<div class="wx-fx">${drops(80,'wx-drop')}</div><div class="wx-hero wx-cl wx-stc">${wxCloud('grump','#A8B4C4','#7E8CA0')}${wxBolt}</div>`,
+  fog:`${bg(3,'rgba(255,255,255,.7)','rgba(255,255,255,.2)','.55')}<div class="wx-fogs">${Array.from({length:5},(_,i)=>`<i style="top:${18+i*15}%;--d:${rnd(14,24).toFixed(0)}s;--l:${(-rnd(0,10)).toFixed(0)}s"></i>`).join('')}</div><div class="wx-hero wx-cl">${wxCloud('sleepy','#F4F6F8','#D6DCE2')}</div>`
  };
  return H[kind]||H.sun;
 }
@@ -4155,7 +4168,7 @@ function landing(force){
  w.innerHTML=`<div class="lp-art" id="lpArt" data-wx="sun"><div class="lp-sky sky-sun"></div><div class="lp-sky sky-moon"></div><div class="lp-sky sky-cloud"></div><div class="lp-sky sky-rain"></div><div class="lp-sky sky-snow"></div><div class="lp-sky sky-storm"></div><div class="lp-sky sky-fog"></div><div class="lg-wx" id="lpWx" aria-hidden="true"></div><button type="button" class="wx-chip" id="lpWxChip" title="누르면 다른 날씨 장면을 미리 볼 수 있어요"><i aria-hidden="true"></i><span>아산</span><b>맑음</b><em></em><small></small></button><span class="lp-blob b1"></span><span class="lp-blob b2"></span><span class="lp-blob b3"></span>
    <div class="lp-brand"><img src="${AISW_LOGO_W}" alt="호서대학교 AI·SW교육센터" class="lp-logo2" width="307" height="96"><h1 class="lp-h">교육사업 통합<br><em>지원 시스템</em></h1>
     <div class="lp-pj"><p class="lp-pjh">운영 중인 사업 <b class="num">${projects().length}</b></p><ul>${projects().map(p=>`<li style="--c:${p.c}"><i aria-hidden="true"></i><span><b>${pjName(p.name)}</b>${p.desc?`<small>${esc(p.desc)}</small>`:''}</span></li>`).join('')}</ul></div></div>
-   <div class="lp-buddy">${aibot('180')}</div><div class="lp-cards"><span style="--c:#2C7BD0;--r:-8deg;--d:0s"></span><span style="--c:#E9792A;--r:6deg;--d:.6s"></span><span style="--c:#3AAE6A;--r:-3deg;--d:1.2s"></span></div></div>
+</div>
   <div class="lp-side"><section class="lp-card lc"><div class="lc-top"><span class="lc-mark" aria-hidden="true">${aibotFace()}</span><div><h2 id="lpT">로그인</h2><p class="lp-lead">들어갈 사업을 고르고 로그인해 주세요.</p></div></div>
     <div class="lc-tabs" role="tablist" aria-label="로그인 방식"><button type="button" role="tab" id="lcT1" aria-selected="true" aria-controls="lcOne">사업별 로그인</button><button type="button" role="tab" id="lcT2" aria-selected="false" aria-controls="lcAll">통합 로그인</button></div>
     <div class="lc-pane" id="lcOne" role="tabpanel" aria-labelledby="lcT1"><p class="lc-lb" id="lcPjL">사업 선택</p><div class="lc-pj" role="radiogroup" aria-labelledby="lcPjL">${projects().map((p,i)=>`<button type="button" role="radio" aria-checked="false" data-pj="${i}" style="--c:${p.c}"><i aria-hidden="true"></i><span>${pjName(p.name)}</span>${pjState(p)==='soon'?'<em>준비 중</em>':pjState(p)==='link'?'<em class="ln">바로가기</em>':''}<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>`).join('')}</div>
@@ -4189,7 +4202,6 @@ function landing(force){
  $('.lp-art',w).animate([{opacity:0},{opacity:1}],{duration:500}); $('#lpWxChip',w).onclick=wxCycle; WX.kind=null; wxInit();
  $$a('.lp-brand>*',w).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{...spring(200,20),delay:120+i*70,fill:'backwards'}));
  $('.lp-card',w).animate([{opacity:0,transform:'translateX(30px) scale(.97)'},{opacity:1,transform:'none'}],{...spring(210,22),delay:200,fill:'backwards'});
- $('.lp-buddy',w).animate([{opacity:0,transform:'translateY(40px) rotate(-10deg)'},{opacity:1,transform:'none'}],{...spring(180,12),delay:500,fill:'backwards'});
  setTimeout(()=>{ const n=$('#lpLN'); n&&n.focus({preventScroll:true}); },400);
 }
 
