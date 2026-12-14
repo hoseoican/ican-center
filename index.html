@@ -5367,7 +5367,7 @@ async function linkDialog(i){ if(!canSee()){ landing(true); return; } const p=pr
  let info={key:'L-DEMO000000',at:(d&&d.linked&&d.linked.at)||'',by:(d&&d.linked&&d.linked.by)||'',src:(d&&d.linked&&d.linked.src)||''};
  if(CONFIG.API_URL){ try{ const j=await apiPost({action:'linkKey',token:(AUTH.u||{}).token||'',pj:p.name}); if(!j||!j.ok){ toast(j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 연결할 수 있어요':'연결 코드를 받지 못했어요'); return; } info=j.data; }catch(e){ toast('시트 서버에 연결하지 못했어요'); return; } }
  const {md,close}=labDlg(`${pjShort(p.name)} 연결`,`<div class="lkd">
-  <p class="lkd-st">${info.at?`<b>${esc(info.src||'사업단 사이트')}</b>에서 ${esc(info.at)}에 받았어요${info.by?` · ${esc(info.by)}`:''}`:'아직 받은 값이 없어요'}</p>
+  <p class="lkd-st">${info.at?`<b>${esc(info.src||'사업단 사이트')}</b>에서 ${esc(info.at)}에 받았어요${info.by?` · ${esc(info.by)}`:''}${info.n?`<br>비목 ${info.n.b}개 · 집행 ${info.n.e}줄 · 일정 ${info.n.s}건`:''}`:'아직 받은 값이 없어요'}</p>
   <div class="lkd-k"><span>연결 코드</span><code id="lkK">${esc(info.key)}</code><button type="button" class="btn sm" id="lkC">복사</button></div>
   <ol class="lkd-o"><li>사업단 사이트(운영센터)의 <b>예산</b> 화면에서 <b>「현황 센터로 보내기」</b>를 눌러요</li><li>이 연결 코드를 붙여 넣어요</li><li>그다음부터는 그쪽에서 저장할 때마다 예산·운영 숫자가 여기로 넘어와요</li></ol>
   <p class="lkd-n">연결된 동안 이 사업의 예산·운영 숫자는 여기서 고치지 않고 사업단 사이트에서 고쳐요.</p>
