@@ -2207,6 +2207,13 @@ body.lp-on{overflow:hidden}
 .hk-bt{position:relative;height:18px;border-radius:6px}.hk-bt i{position:absolute;top:0;bottom:0;left:0;border-radius:6px;transform-origin:left}.hk-bt .a{background:var(--line)}.hk-bt .d{background:var(--c)}.hk-bt .p{background:color-mix(in srgb,var(--c) 35%,transparent);background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgba(255,255,255,.45) 4px 6px);border-radius:0 6px 6px 0}
 .hk-bv{text-align:right;font-weight:900;font-size:15px}.hk-bv small{display:block;font-size:11.5px;font-weight:600;color:var(--mute)}.hk-bv.bad{color:var(--pri)}
 @media (max-width:760px){.hk-one{grid-template-columns:1fr}.hk-b li{grid-template-columns:1fr auto}.hk-bt{grid-column:1/-1;grid-row:2}}
+.dn-f{stroke:rgba(255,255,255,.34);animation:dnFlow var(--fl) linear infinite}
+@keyframes dnFlow{to{stroke-dashoffset:-22}}
+.dn-o{transform-box:view-box;transform-origin:60px 60px;animation:dnSpin var(--sp) linear infinite}
+@keyframes dnSpin{to{transform:rotate(360deg)}}
+.qc.on .dn-o circle{stroke:#fff}.qc.on .dn-o circle+circle{fill:#fff}.qc.on .dn-f{stroke:var(--c);stroke-opacity:.45}
+.qstage.q3d{perspective:1300px;perspective-origin:50% 40%}.qstage.q3d .qc{transform-style:preserve-3d;backface-visibility:hidden;will-change:transform}
+.qstage.q3d .qc:not(.on){box-shadow:0 14px 30px rgba(60,20,25,.10)}
 #pgdApply{display:none!important}.lg-gate{grid-template-columns:minmax(0,600px)!important;justify-content:center}#bTbl>.hd .btn{margin-left:auto}
 @media (max-width:900px){.kpi-row{grid-template-columns:1fr 1fr}.bt-h{display:none}.bt-r{grid-template-columns:1fr 1fr;row-gap:4px}.bt-n{grid-column:1/-1}.bt-r>.num{text-align:left}.bt-r>.num::before{display:block;font-size:11.5px;color:var(--mute);font-weight:600}.bt-r>.num:nth-child(2)::before{content:"편성액"}.bt-r>.num:nth-child(3)::before{content:"쓴 돈"}.bt-r>.num:nth-child(4)::before{content:"쓸 예정"}.bt-r>.num:nth-child(5)::before{content:"남은 돈"}.bt-g{grid-column:1/-1}}
 @media (max-width:560px){.lf2,.lf3{grid-template-columns:1fr}.sp-r{grid-template-columns:48px 1fr;}.sp-a{grid-column:2}.lab-add{margin-left:0}}
@@ -2774,7 +2781,7 @@ const TILES = [
 let QT=TILES, qGo=null;
 ROUTES.filter(r=>r.id&&!['home','mypage','status'].includes(r.id)&&!TILES.some(t=>t.r===r.id)).forEach(r=>TILES.push({r:r.id,t:r.label,s:'바로 가기',c:r.c,i:r.icon}));
 VIEWS.home = el => {
- QT=pjTiles();
+ QT=pjTiles(); { const k=HOME_SEL==='all'?0:QT.findIndex(t=>t.pj===HOME_SEL); quickIdx=k>=0?k:0; }
  const openNotice = (param && String(param).startsWith('notice:')) ? +String(param).split(':')[1] : -1;
  const dues = D.schedule.filter(s=>s.type==='마감' && dday(s.date)>=0).sort((a,b)=>String(a.date).localeCompare(b.date));
  const nd = dues[0];
@@ -3096,7 +3103,7 @@ let quickIdx=0, qTimer=null;
 function initQuick(){
  const stage=$('#qstage'); if(!stage) return;
  const cards=[...stage.children], dots=[...$('#qdots').children], n=cards.length;
- let cur=quickIdx;
+ let cur=quickIdx; const Q3D=QT!==TILES; stage.classList.toggle('q3d',Q3D);
  let dir=0, sp=200;
  const layout=(drag=0)=>{
   if(!stage.isConnected) return; /* 다른 화면으로 넘어간 뒤에는 멈춤 */
@@ -3107,7 +3114,7 @@ function initQuick(){
    let k=i-cur; if(k>n/2) k-=n; if(k<-n/2) k+=n;
    const kf=k+drag/sp; const af=Math.abs(kf); const a=Math.abs(k); c.style.setProperty('--w',w+'px');
    const s=af<.001?1:Math.max(.72,1-Math.min(af,1)*.12-Math.max(af-1,0)*.12);
-   c.style.transform=`translateX(${kf*sp}px) translateY(${(af*10+Math.min(af,1)*30).toFixed(1)}px) scale(${s})`;
+   c.style.transform=Q3D?`translateX(${kf*sp*.92}px) translateY(${(Math.min(af,1)*18).toFixed(1)}px) translateZ(${(-Math.min(af,2.2)*110).toFixed(1)}px) rotateY(${(-Math.max(-2.2,Math.min(2.2,kf))*30).toFixed(1)}deg) scale(${Math.max(.8,s+.04).toFixed(3)})`:`translateX(${kf*sp}px) translateY(${(af*10+Math.min(af,1)*30).toFixed(1)}px) scale(${s})`;
    c.style.opacity=af>side+.5?0:(af<.001?1:Math.max(0,Math.min(1,.92-af*.1-(af>side?(af-side)*1.6:0)))); c.style.zIndex=20-Math.round(af); c.style.pointerEvents=a>side?'none':'auto';
    /* 물결처럼: 넘어가는 방향 앞쪽 카드부터 차례로 출발 */
    c.style.transitionDelay = dir ? `${Math.max(0,(dir>0?k+side:side-k))*45}ms` : '0ms';
@@ -3116,18 +3123,19 @@ function initQuick(){
   dots.forEach((d,i)=>{d.classList.toggle('on',i===cur); d.setAttribute('aria-current',i===cur?'true':'false');});
   $('#qdots').style.setProperty('--qc',QT[cur].c);
  };
- qGo=i=>goQ(i);
- const goQ=(i,auto)=>{ dir=Math.sign(i-cur)||1; cur=(i+n)%n; quickIdx=cur; stage.classList.toggle('auto',!!auto); layout(); dir=0; armQ(); const c=cards[cur]; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); };
+ qGo=i=>goQ(i,false,true); let qActT=null;
+ const goQ=(i,auto,silent)=>{ dir=Math.sign(i-cur)||1; cur=(i+n)%n; quickIdx=cur; if(!silent&&QT[cur]&&QT[cur].act){ clearTimeout(qActT); const t=QT[cur]; qActT=setTimeout(()=>t.act(),auto?0:160); } stage.classList.toggle('auto',!!auto); layout(); dir=0; armQ(); const c=cards[cur]; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); };
  /* 10초마다 다음 카드로 (마우스를 올리거나 누르고 있으면 잠시 멈춤) */
- let hold=false, qPaused=false;
+ let hold=false, qPaused=Q3D;
  const armQ=()=>{ clearTimeout(qTimer); if(!hold && !qPaused && !document.hidden) qTimer=setTimeout(()=>goQ(cur+1,true),10000); };
  const qp=$('#qPlay'); qp.onclick=()=>{ qPaused=!qPaused; qp.setAttribute('aria-label', qPaused?'자동 넘김 시작':'자동 넘김 멈추기'); qp.innerHTML = qPaused?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>'; armQ(); };
+ if(qPaused){ qp.setAttribute('aria-label','자동 넘김 시작'); qp.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'; }
  stage.parentElement.addEventListener('pointerenter',()=>{hold=true; clearTimeout(qTimer);});
  stage.parentElement.addEventListener('pointerleave',()=>{hold=false; armQ();});
  stage.parentElement.addEventListener('focusin',()=>{hold=true; clearTimeout(qTimer);});
  stage.parentElement.addEventListener('focusout',e=>{ if(!stage.parentElement.contains(e.relatedTarget)){hold=false; armQ();} });
  document.addEventListener('visibilitychange',()=>{ if(document.hidden) clearTimeout(qTimer); else armQ(); });
- cards.forEach((c,i)=>c.onclick=e=>{ if(moved) return; if(i===cur){ QT[i].act?QT[i].act():go(QT[i].r); } else { goQ(i); if(QT[i].act) QT[i].act(); } });
+ cards.forEach((c,i)=>c.onclick=e=>{ if(moved) return; if(i===cur){ QT[i].act?QT[i].act():go(QT[i].r); } else goQ(i); });
  dots.forEach((d,i)=>d.onclick=()=>goQ(i));
  $('#qPrev').onclick=()=>goQ(cur-1); $('#qNext').onclick=()=>goQ(cur+1);
  stage.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();goQ(cur+1);} else if(e.key==='ArrowLeft'){e.preventDefault();goQ(cur-1);} else if(e.key==='Enter'&&e.target===stage){ QT[cur].act?QT[cur].act():go(QT[cur].r); } });
@@ -4498,21 +4506,26 @@ async function labAll(force){ const u=AUTH.u||{}; const key=JSON.stringify([HUB.
  res.forEach(r=>{ if(r.d){ r.C=labCalc(r.d); } });
  LAB.all=res; LAB.allKey=key; return res; }
 /* 도넛: 쓴 돈(진하게) + 쓸 예정(옅게) */
-function donut(T,c,sz=120,label=true){ const r=44, L=2*Math.PI*r, a=T.amount||0, d=a?Math.min(1,T.done/a):0, pl=a?Math.min(1-d,T.plan/a):0;
+let DN_ID=0;
+function donut(T,c,sz=120,label=true){ const r=44, L=2*Math.PI*r, a=T.amount||0, d=a?Math.min(1,T.done/a):0, pl=a?Math.min(1-d,T.plan/a):0, id='dnm'+(++DN_ID);
+ /* 집행률이 높을수록 빠르게 흐름 (멈추지 않고 계속) */ const sp=(13-Math.min(1,d+pl)*9).toFixed(1), fl=(3.2-Math.min(1,d)*2.2).toFixed(2);
  return `<svg class="dn" viewBox="0 0 120 120" width="${sz}" height="${sz}" role="img" aria-label="집행률 ${T.rate}%"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="15"/>
   <circle class="dn-p" cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-opacity=".32" stroke-width="15" stroke-dasharray="${(d+pl)*L} ${L}" transform="rotate(-90 60 60)" stroke-linecap="butt"/>
   <circle class="dn-d" cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-width="15" stroke-dasharray="${d*L} ${L}" transform="rotate(-90 60 60)" style="--L:${L}"/>
+  <mask id="${id}"><circle class="dn-m" cx="60" cy="60" r="${r}" fill="none" stroke="#fff" stroke-width="15" stroke-dasharray="${d*L} ${L}" transform="rotate(-90 60 60)"/></mask>
+  <g mask="url(#${id})"><circle class="dn-f" cx="60" cy="60" r="${r}" fill="none" stroke-width="15" stroke-dasharray="4 18" transform="rotate(-90 60 60)" style="--fl:${fl}s"/></g>
+  <g class="dn-o" style="--sp:${sp}s;--c:${c}"><circle cx="60" cy="60" r="57" fill="none" stroke="${c}" stroke-opacity=".38" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 7.2"/><circle cx="60" cy="3" r="2.6" fill="${c}"/></g>
   ${label?`<text x="60" y="58" text-anchor="middle" class="dn-v">${T.rate}<tspan font-size="13">%</tspan></text><text x="60" y="78" text-anchor="middle" class="dn-l">집행률</text>`:''}</svg>`; }
-const dnGrow=root=>root.querySelectorAll('.dn').forEach((s,i)=>{ s.querySelectorAll('.dn-d,.dn-p').forEach(c=>{ const L=parseFloat(c.getAttribute('stroke-dasharray'))||0; c.animate([{strokeDasharray:`0 999`},{strokeDasharray:c.getAttribute('stroke-dasharray')}],{...spring(120,18),delay:100+i*70,fill:'backwards'}); }); });
+const dnGrow=root=>root.querySelectorAll('.dn').forEach((s,i)=>{ s.querySelectorAll('.dn-d,.dn-p,.dn-m').forEach(c=>{ const L=parseFloat(c.getAttribute('stroke-dasharray'))||0; c.animate([{strokeDasharray:`0 999`},{strokeDasharray:c.getAttribute('stroke-dasharray')}],{...spring(120,18),delay:100+i*70,fill:'backwards'}); }); });
 let HOME_SEL=(()=>{ try{ const v=sessionStorage.getItem('ican-hsel'); return v==null?'all':v==='all'?'all':+v; }catch(e){ return 'all'; } })();
 /* 홈 카드: 맨 앞 '센터 전체', 그다음 사업단마다 한 장 */
 function pjTiles(){ const L=projects().map((p,i)=>({p,i})).filter(x=>x.p.go!=='link');
  const C=(LAB.all||[]).reduce((m,r)=>(m[r.i]=r,m),{}), lock=!canSee();
  const all={t:'센터 전체',s:lock?'모든 사업단 예산 한눈에':`${L.filter(x=>x.p.go==='here').length}개 사업단 합계`,c:'#5B6CD6',go:'전체 예산 보기',ill:`<img class="qimg" src="${CHR[8]}" alt="" width="99" height="132">`,act:()=>homeSel('all',true)};
  return [all,...L.map(({p,i})=>{ const r=C[i]; const soon=p.go!=='here';
-  return {t:esc(pjShort(p.name)),s:soon?'준비 중':lock?'로그인하면 예산이 보여요':r&&r.C?`편성 ${krw(r.C.T.amount)} · 집행 ${r.C.T.rate}%`:r&&r.need?'통합 로그인하면 보여요':'예산 보기',c:p.c,go:soon?'준비 중':'예산 보기',
+  return {pj:i,t:esc(pjShort(p.name)),s:soon?'준비 중':lock?'로그인하면 예산이 보여요':r&&r.C?`편성 ${krw(r.C.T.amount)} · 집행 ${r.C.T.rate}%`:r&&r.need?'통합 로그인하면 보여요':'예산 보기',c:p.c,go:soon?'준비 중':'예산 보기',
    ill:r&&r.C&&!lock?`<span class="qdn">${donut(r.C.T,p.c,104)}</span>`:`<img class="qimg" src="${CHR[[1,7,6,4,5,3][i%6]]}" alt="" width="99" height="132">`,act:soon?()=>toast(`${pjShort(p.name)}은(는) 준비 중이에요`):()=>homeSel(i,true)}; })]; }
-function homeSel(v,fromCard){ HOME_SEL=v; if(!fromCard&&qGo){ const k=v==='all'?0:QT.findIndex((t,x)=>x>0&&t.t===esc(pjShort((projects()[v]||{}).name||''))); if(k>=0) qGo(k); } try{ sessionStorage.setItem('ican-hsel',String(v)); }catch(e){} labHomeFill(true); const k=$('#labK'); if(k){ const r=k.getBoundingClientRect(); if(r.top>innerHeight*.75||r.top<0) k.scrollIntoView({behavior:'smooth',block:'start'}); } }
+function homeSel(v,fromCard){ HOME_SEL=v; if(!fromCard&&qGo){ const k=v==='all'?0:QT.findIndex(t=>t.pj===v); if(k>=0) qGo(k); } try{ sessionStorage.setItem('ican-hsel',String(v)); }catch(e){} labHomeFill(true); const k=$('#labK'); if(k){ const r=k.getBoundingClientRect(); if(r.top>innerHeight*.75||r.top<0) k.scrollIntoView({behavior:'smooth',block:'start'}); } }
 function labHomeHTML(){ return `<section class="card lab-k" id="labK" aria-busy="true" aria-live="polite"><div class="hd" id="labKh"><span class="ic" style="--c:#5B6CD6"><svg class="i"><use href="#i-won"/></svg></span><h2>센터 전체 예산</h2></div><div id="labKb">${labSkel(4)}</div></section>`; }
 const labLock=(msg)=>`<div class="lab-lock"><img src="${CHR[3]}" alt="" width="92" height="117"><div><b>로그인하면 사업단 예산이 보여요</b><p>${msg}</p></div><button type="button" class="btn p" data-lab-in>로그인</button></div>`;
 async function labHomeFill(swap){ const box=$('#labKb'), hd=$('#labKh'); if(!box) return;
