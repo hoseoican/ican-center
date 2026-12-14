@@ -4004,7 +4004,8 @@ function loginBind(px,done,multi){ const f=$('#'+px+'F'); const eye=f.querySelec
   const fail=m=>{ er.textContent=m; b.disabled=false; b.textContent='로그인'; f.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260}); };
   let pj=+(store.get('ican-pj')??pjCur().i), toks={}, reg=null;
   try{ if(multi){ const T=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here');
-     const R=await Promise.all(T.map(async x=>{ if(!x.p.api) return {i:x.i,ok:true,phone:SUB.info.phone||'010-1234-5678'}; try{ const j=await apiPost({action:'login',name:n,phone:'',pw},x.p.api); return {i:x.i,...(j&&j.error!=='알 수 없는 요청'?j:{ok:false,error:'OLD'})}; }catch(e){ return {i:x.i,ok:false,error:'NET'}; } }));
+     const MEMO={}; const login1=api=>MEMO[api] ||= (async()=>{ try{ const j=await apiPost({action:'login',name:n,phone:'',pw},api); return j&&j.error!=='알 수 없는 요청'?j:{ok:false,error:'OLD'}; }catch(e){ return {ok:false,error:'NET'}; } })(); /* 같은 시트에 있는 사업은 한 번만 확인 */
+     const R=await Promise.all(T.map(async x=>{ if(!x.p.api) return {i:x.i,ok:true,phone:SUB.info.phone||'010-1234-5678'}; return {...(await login1(x.p.api)),i:x.i}; }));
      const okR=R.filter(r=>r.ok); reg=Object.fromEntries(R.map(r=>[r.i,r.ok?'ok':r.error||'X']));
      if(!okR.length) return fail(lgMsg(R.find(r=>r.error&&r.error!=='NOT_REGISTERED')||R[0]||{}));
      okR.forEach(r=>toks[r.i]={token:r.token||'',phone:r.phone||''}); const f0=okR.find(r=>r.i===pj)||okR[0]; pj=f0.i; token=f0.token||''; ph=f0.phone||''; }
@@ -4012,7 +4013,7 @@ function loginBind(px,done,multi){ const f=$('#'+px+'F'); const eye=f.querySelec
      if(!j||j.error==='알 수 없는 요청') return fail('서버가 아직 예전 버전이라 로그인할 수 없어요. 담당자에게 알려 주세요.');
      if(!j.ok){ return fail(lgMsg(j)); }
      token=j.token||''; ph=j.phone||''; } else ph=SUB.info.phone||'010-1234-5678';
-   if(!multi) toks[pj]={token,phone:ph};
+   if(!multi){ toks[pj]={token,phone:ph}; projects().forEach((q,k)=>{ if(q.go==='here'&&(q.api||'')===(CONFIG.API_URL||'')) toks[k]={token,phone:ph}; }); } /* 같은 시트의 다른 사업도 같은 로그인으로 */
    AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL&&!HUB.api,token,pj,toks,reg}); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n}님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); }
   catch(err){ er.textContent='확인하지 못했어요. 잠시 후 다시 시도해 주세요.'; b.disabled=false; b.textContent='로그인'; } }; }
 function loginGate(el,R){ el.innerHTML=`<div class="lg-gate"><section class="card lg-card"><div class="lg-ic"><img class="chr-g" src="${CHR[1]}" alt="" width="110" height="147"><span class="lg-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h1 class="pt" style="font-size:28px;margin:6px 0 4px">로그인이 필요해요</h1><p class="lead" style="margin:0 0 18px"><b>${esc(R.label)}</b> 화면은 센터 연구원만 볼 수 있어요. 연구원 명단의 이름과 비밀번호로 로그인해 주세요.</p>${loginForm('lgG')}</section>
@@ -4286,7 +4287,7 @@ function projects(){ const raw=String(HUB.raw!=null?HUB.raw:((D.settings||{}).pr
   return {name,desc:desc||'',c:/^#[0-9a-f]{3,8}$/i.test(c||'')?c:PJ_COLORS[i%PJ_COLORS.length],go:g,api,hub}; }); }
 function pjCur(){ const L=projects(); let i=+(store.get('ican-pj')??-1); if(!(i>=0&&i<L.length&&L[i].go==='here')) i=Math.max(0,L.findIndex(p=>p.go==='here')); return {i,p:L[i]||{}}; }
 function pjShort(n){ return String(n||'').replace(/\s*\([^)]*\)$/,''); }
-function pjApply(){ const {p}=pjCur(), S=D.settings||{}; const nm=(p.hub&&S.siteName)||p.name||S.siteName||'';
+function pjApply(){ const {p}=pjCur(), S=D.settings||{}; const nm=p.name||S.siteName||'';
  if(nm) $('#siteName').innerHTML=esc(nm).replace(/\s*(\([^)]*\))\s*$/,' <em>$1</em>');
  document.documentElement.style.setProperty('--pj',p.c||'#C8303D'); }
 /* 같은 사이트에서 사업 바꾸기: 그 사업 시트 내용을 불러오고, 그 사업 로그인 정보로 바꿈 */
@@ -4382,7 +4383,7 @@ async function labReady(force){ const k=labKey(); if(!force&&LAB.key===k&&LAB.da
  LAB.busy=(async()=>{ let d;
   if(!CONFIG.API_URL) d=labDemo(pjCur().i);
   else { const u=AUTH.u; if(!u||!u.token) return null;
-   try{ const j=await apiPost({action:'data',token:u.token}); if(!j||!j.ok){ if(j&&j.error==='NEED_LOGIN'){ labExpired(); return null; } throw new Error(j&&j.error||'ERR'); } d=j.data||{}; }
+   try{ const j=await apiPost({action:'data',token:u.token,pj:pjCur().p.name||''}); if(!j||!j.ok){ if(j&&j.error==='NEED_LOGIN'){ labExpired(); return null; } throw new Error(j&&j.error||'ERR'); } d=j.data||{}; }
    catch(e){ toast('사업단 시트를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'); return null; }
    (CONFIG.API_URL===HUB.api?['notices','schedule','programs']:['programs']).forEach(x=>{ if(Array.isArray(d[x])) D[x]=d[x]; }); if(CONFIG.API_URL===HUB.api){ HUB.pub={notices:D.notices,schedule:D.schedule}; LAB.fresh=true; } try{ tkI=0; $('#ticker').hidden=!D.notices.length; startTicker(); }catch(e){} }
   d.budget=d.budget||[]; d.exp=(d.exp||[]).map(e=>({...e,amount:Number(e.amount)||0,status:e.status==='plan'||e.status==='예정'||e.status==='쓸 예정'?'plan':'done'})); d.ops=d.ops||[];
@@ -4398,7 +4399,7 @@ async function labSave(action,item){ const d=LAB.data; if(!d) return null; LAB.a
   if(action==='opsSave'){ if(item.row){ const i=d.ops.findIndex(o=>o.row===item.row); d.ops[i]={...d.ops[i],...item,by:u.name,at:now}; return d.ops[i]; } const o={...item,row:Math.max(1,...d.ops.map(x=>x.row))+1,by:u.name,at:now}; d.ops.push(o); return o; }
   return null; }
  const u=AUTH.u; if(!u||!u.token){ labExpired(); return null; }
- try{ const j=await apiPost({action,token:u.token,item}); if(!j||!j.ok){ if(j&&j.error==='NEED_LOGIN'){ labExpired(); return null; } toast(j&&j.error==='LOCKED_ROW'?'다른 분이 방금 고친 줄이에요. 새로 불러온 뒤 다시 해 주세요.':'저장하지 못했어요. 잠시 뒤 다시 해 주세요.'); return null; }
+ try{ const j=await apiPost({action,token:u.token,pj:pjCur().p.name||'',item}); if(!j||!j.ok){ if(j&&j.error==='NEED_LOGIN'){ labExpired(); return null; } toast(j&&j.error==='LOCKED_ROW'?'다른 분이 방금 고친 줄이에요. 새로 불러온 뒤 다시 해 주세요.':'저장하지 못했어요. 잠시 뒤 다시 해 주세요.'); return null; }
   const r=j.data;
   if(action==='expSave'){ const i=d.exp.findIndex(e=>e.id===r.id); r.amount=Number(r.amount)||0; r.status=r.status==='plan'||r.status==='쓸 예정'?'plan':'done'; i>=0?d.exp[i]=r:d.exp.push(r); }
   else if(action==='expDel') d.exp=d.exp.filter(e=>e.id!==item.id);
@@ -4505,7 +4506,7 @@ async function labAll(force){ const u=AUTH.u||{}; const key=JSON.stringify([HUB.
  const res=await Promise.all(L.map(async x=>{ if(!HUB.api) return {...x,d:labDemo(x.i)};
   if(x.i===pjCur().i&&(x.p.api||'')===CONFIG.API_URL){ const d=await labReady(); if(d) return {...x,d}; }
   const t=(u.toks||{})[x.i]; if(!t||!t.token) return {...x,need:true};
-  try{ const j=await apiPost({action:'data',token:t.token},x.p.api); if(j&&j.ok){ const d=j.data||{}; d.budget=d.budget||[]; d.ops=d.ops||[]; d.exp=(d.exp||[]).map(e=>({...e,amount:Number(e.amount)||0,status:e.status==='plan'||e.status==='쓸 예정'?'plan':'done'})); return {...x,d}; } return {...x,need:j&&j.error==='NEED_LOGIN',err:true}; }catch(e){ return {...x,err:true}; } }));
+  try{ const j=await apiPost({action:'data',token:t.token,pj:x.p.name},x.p.api); if(j&&j.ok){ const d=j.data||{}; d.budget=d.budget||[]; d.ops=d.ops||[]; d.exp=(d.exp||[]).map(e=>({...e,amount:Number(e.amount)||0,status:e.status==='plan'||e.status==='쓸 예정'?'plan':'done'})); return {...x,d}; } return {...x,need:j&&j.error==='NEED_LOGIN',err:true}; }catch(e){ return {...x,err:true}; } }));
  res.forEach(r=>{ if(r.d){ r.C=labCalc(r.d); } });
  LAB.all=res; LAB.allKey=key; return res; }
 /* 도넛: 쓴 돈(진하게) + 쓸 예정(옅게) */
@@ -4654,7 +4655,7 @@ VIEWS.overview = async el => {
  const u=AUTH.u||{}; const res=await Promise.all(L.map(async x=>{ if(!x.p.api&&!HUB.api) return {...x,d:labDemo(x.i)};
   if(x.i===pjCur().i&&LAB.data&&x.p.api===CONFIG.API_URL) return {...x,d:LAB.data};
   const t=(u.toks||{})[x.i]; if(!t||!t.token) return {...x,need:true};
-  try{ const j=await apiPost({action:'data',token:t.token},x.p.api); if(j&&j.ok){ const d=j.data||{}; d.budget=d.budget||[]; d.exp=(d.exp||[]).map(e=>({...e,amount:Number(e.amount)||0,status:e.status==='plan'||e.status==='쓸 예정'?'plan':'done'})); return {...x,d}; } return {...x,need:j&&j.error==='NEED_LOGIN',err:true}; }catch(e){ return {...x,err:true}; } }));
+  try{ const j=await apiPost({action:'data',token:t.token,pj:x.p.name},x.p.api); if(j&&j.ok){ const d=j.data||{}; d.budget=d.budget||[]; d.exp=(d.exp||[]).map(e=>({...e,amount:Number(e.amount)||0,status:e.status==='plan'||e.status==='쓸 예정'?'plan':'done'})); return {...x,d}; } return {...x,need:j&&j.error==='NEED_LOGIN',err:true}; }catch(e){ return {...x,err:true}; } }));
  if(!el.isConnected||!$('#ovG')) return;
  const ok=res.filter(r=>r.d), T=ok.map(r=>labCalc(r.d).T).reduce((t,x)=>({amount:t.amount+x.amount,done:t.done+x.done,plan:t.plan+x.plan}),{amount:0,done:0,plan:0}); T.left=T.amount-T.done-T.plan; T.rate=pct(T.done,T.amount);
  $('#ovK').innerHTML=`<div class="hd"><h2>센터 합계</h2><span class="pill">${ok.length}/${L.length} 사업단</span></div>`+kpiHTML(T);
