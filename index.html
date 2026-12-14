@@ -3157,7 +3157,7 @@ VIEWS.home = el => {
    사업: 비우면 센터 공통, 사업 이름을 넣으면 그 사업단 일정 (사업단별 사이트 달력과 같은 탭을 함께 씀) */
 let BC_VIEW=null, BC_SEL=null, BC_PJ='';
 /* 연결된 사업단 사이트(운영센터 등)가 보낸 행사·팀 일정. 로그인했을 때만 서버가 줌, 여기서는 보기만 */
-function extSched(){ if(!canSee()) return []; const d=(LAB.data&&LAB.data.extSched)?LAB.data:((LAB.all||[]).find(r=>r.d&&r.d.extSched)||{}).d; return ((d&&d.extSched)||[]).filter(x=>x&&x.date).map(x=>({...x,type:'일정',ext:true,end:x.end&&x.end>x.date?x.end:''})); }
+function extSched(){ if(!canSee()) return []; const d=(LAB.data&&LAB.data.extSched)?LAB.data:((LAB.all||[]).find(r=>r.d&&r.d.extSched)||{}).d; return ((d&&d.extSched)||[]).filter(x=>x&&x.date).map(x=>({...x,type:x.kind==='지출일'?'지출일':'일정',rep:x.rep==='매월'?'매월':'',ext:true,end:x.end&&x.end>x.date?x.end:''})); }
 function extDialog(s){ const {md,close}=labDlg(s.title,`<div class="lkd"><p class="lkd-st"><b>${esc(s.src||'사업단 사이트')}</b>에서 받은 ${esc(s.kind||'일정')}${(c=>c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28===0)(String(s.kind||'일정').slice(-1).charCodeAt(0))?'예요':'이에요'}</p>
   <dl class="exd"><dt>날짜</dt><dd>${fmtDate(s.date)}${s.end?' ~ '+fmtDate(s.end):''}${s.time?' · '+esc(s.time):''}</dd>${s.place?`<dt>장소</dt><dd>${esc(s.place)}</dd>`:''}<dt>사업</dt><dd>${esc(pjShort(s.pj||''))}</dd></dl>
   <p class="lkd-n">이 일정은 ${esc(s.src||'사업단 사이트')}에서 고치면 여기에도 바뀌어요.</p>
@@ -4751,7 +4751,7 @@ const pct=(a,b)=>b>0?Math.round(a/b*1000)/10:0;
 const ymOf=d=>String(d||'').slice(0,7);
 const ymLabel=k=>{ const [y,m]=String(k).split('-'); return `${+m}월`; };
 /* 예시 데이터: 사업마다 다르게 (미리보기 전용) */
-function labDemo(i){ if(LAB_DEMO[i]) return LAB_DEMO[i]; const d=labDemo0(i); if(/소외지역형/.test((projects()[i]||{}).name||'')){ d.linked={at:ymd(today)+' 10:20',by:'강민규',src:'운영센터',site:LINK_DEMO.site}; d.ops=LINK_DEMO.ops.map((o,k)=>({row:'L'+k,...o})); const pn=projects()[i].name; d.extSched=[{id:'ev1',kind:'행사',title:'강사 역량 강화 연수',date:ymd(addDays(today,4)),end:ymd(addDays(today,5)),time:'14:00',place:'호서대 아산캠퍼스'},{id:'st1',kind:'팀 일정',title:'최수지 연차',date:ymd(addDays(today,2)),end:''},{id:'st2',kind:'팀 일정',title:'한이슬 출장',date:ymd(addDays(today,8)),end:ymd(addDays(today,9))}].map(x=>({...x,pj:pn,src:'운영센터',site:LINK_DEMO.site})); } return d; }
+function labDemo(i){ if(LAB_DEMO[i]) return LAB_DEMO[i]; const d=labDemo0(i); if(/소외지역형/.test((projects()[i]||{}).name||'')){ d.linked={at:ymd(today)+' 10:20',by:'강민규',src:'운영센터',site:LINK_DEMO.site}; d.ops=LINK_DEMO.ops.map((o,k)=>({row:'L'+k,...o})); const pn=projects()[i].name; d.extSched=[{id:'ev1',kind:'행사',title:'강사 역량 강화 연수',date:ymd(addDays(today,4)),end:ymd(addDays(today,5)),time:'14:00',place:'호서대 아산캠퍼스'},{id:'pd10',kind:'지출일',title:'지출일',date:'2020-01-10',end:'',rep:'매월'},{id:'pd25',kind:'지출일',title:'지출일',date:'2020-01-25',end:'',rep:'매월'},{id:'st1',kind:'팀 일정',title:'최수지 연차',date:ymd(addDays(today,2)),end:''},{id:'st2',kind:'팀 일정',title:'한이슬 출장',date:ymd(addDays(today,8)),end:ymd(addDays(today,9))}].map(x=>({...x,pj:pn,src:'운영센터',site:LINK_DEMO.site})); } return d; }
 function labDemo0(i){
  const P=projects()[i]||{name:'사업'}; const seed=[0,1,2][i%3];
  const BUD=[
