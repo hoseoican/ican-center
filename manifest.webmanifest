@@ -1,6 +1,6 @@
 {
- "name": "I CAN 해요 강사 지원센터",
- "short_name": "강사센터",
+ "name": "I CAN 해요 사업 현황 센터",
+ "short_name": "사업현황",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
