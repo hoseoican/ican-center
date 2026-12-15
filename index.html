@@ -2178,7 +2178,7 @@ body.lp-on{overflow:hidden}
 .rq-row:hover{background:light-dark(#F8F1F2,#2a1f22)}.rq-i.rq-dn .rq-tt{color:var(--mute)}.rq-i.open .rq-tt{white-space:normal;overflow-wrap:anywhere}
 .rq-st{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 0;border-radius:8px;text-align:center;min-width:64px}.rq-st.s1{background:light-dark(#FFF2D6,#3d3017);color:light-dark(#8A5A00,#F2C46B)}.rq-st.s2{background:light-dark(#E4EEFB,#1d2a3d);color:light-dark(#1F5FA8,#9CC3F2)}.rq-st.s3{background:light-dark(#EEF0F2,#2a2c30);color:var(--mute)}
 .rq-mid{display:grid;gap:3px;min-width:0}.rq-tt{font-size:15px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rq-k{font-size:12px;font-weight:800;color:var(--mute);background:light-dark(#F1ECEC,#2e2527);padding:2px 8px;border-radius:6px;margin-right:8px;vertical-align:1px}
-.rq-m{font-size:12.5px;color:var(--mute);font-weight:700}.rq-at{white-space:nowrap}
+.rq-m{font-size:12.5px;color:var(--mute);font-weight:700}.rq-to{font-weight:800;color:var(--ink,inherit)}.rq-to.me{color:var(--pri)}.rq-at{white-space:nowrap}
 .rq-body{padding:0 14px 16px 100px}.rq-txt{margin:0 0 12px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .rq-rp{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.rq-rp li{border-left:3px solid light-dark(#E7B8BB,#6b3a3e);padding:2px 0 2px 12px}.rq-rp p{margin:2px 0 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .rq-rf{display:flex;gap:8px}.rq-rf input{flex:1;min-width:0;min-height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
@@ -2660,7 +2660,7 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
   <div id="view" tabindex="-1"><p class="empty">불러오는 중…</p></div>
   <footer class="foot">
       <div class="fi2"><strong id="footOrg">호서대학교 AI·SW교육센터</strong>
-    <nav class="fl" aria-label="아래쪽 바로가기"><a href="#budget" data-go="budget">예산 현황</a><a href="#ops" data-go="ops">운영 현황</a><a href="#overview" data-go="overview">센터 전체</a><a href="#programs" data-go="programs">프로그램</a></nav></div>
+    <nav class="fl" aria-label="아래쪽 바로가기"><a href="#budget" data-go="budget">예산 현황</a><a href="#ops" data-go="ops">운영 현황</a><a href="#overview" data-go="overview">센터 전체</a><a href="#programs" data-go="programs">프로그램</a><a href="#reqs" data-go="reqs">직원 요청</a></nav></div>
    <span class="fb" aria-hidden="true"><svg viewBox="0 0 160 170"><use href="#buddy"/></svg></span>
    <small>예산·집행 숫자는 로그인한 연구원에게만 보여요.</small>
   </footer>
@@ -2888,9 +2888,9 @@ const ROUTES = [
  {id:'report',label:'월별 결과보고',icon:'i-file',c:'#5B6CD6',auth:true,grp:'acc'},
  {id:'ops',label:'운영 현황',icon:'i-check',c:'#1F8F95',auth:true},
  {id:'overview',label:'센터 전체',icon:'i-folder',c:'#5B6CD6',auth:true},
- {id:'reqs',label:'직원 요청',icon:'i-pen',c:'#C8303D',auth:true},
  {id:'past',label:'지난 사업',icon:'i-file',c:'#8A93A6',auth:true},
- {id:'programs',label:'프로그램',icon:'i-grid',c:'#3AAE6A',auth:true}
+ {id:'programs',label:'프로그램',icon:'i-grid',c:'#3AAE6A',auth:true},
+ {id:'reqs',label:'직원 요청',icon:'i-pen',c:'#C8303D',auth:true}
 ];
 const NAVG={bud:{label:'예산 현황',icon:'i-won',c:'#E9792A'},acc:{label:'회계',icon:'i-calc',c:'#8A5CC7'},sub:{label:'서류 제출',icon:'i-up',c:'#5B6CD6'},guide:{label:'안내·자료',icon:'i-folder',c:'#26A0A6'}};
 const AUTH={get u(){ try{ return JSON.parse(sessionStorage.getItem('ican-inst')||'null'); }catch(e){ return null; } }, set(u){ try{ u?sessionStorage.setItem('ican-inst',JSON.stringify(u)):sessionStorage.removeItem('ican-inst'); }catch(e){} }};
@@ -5484,52 +5484,54 @@ VIEWS.overview = async el => {
 /* ═════════ 직원 요청 게시판 · 로그인한 연구원끼리 요청을 남기고 답글 · 상태(접수 → 처리 중 → 완료)로 처리 ═════════
    서버: reqList · reqSave · reqReply · reqStatus · reqDel (현황 센터 시트 「직원 요청」 탭). 미리보기는 이 화면 안에서만 */
 const REQ_KIND=['시스템 개선','업무 협조','기타'], REQ_ST=['접수','처리 중','완료'], REQ_STC={'접수':'s1','처리 중':'s2','완료':'s3'};
-const REQ={list:null,f:'전체',k:'',open:'',at:0};
-const reqDemo=()=>[{id:'Q1',at:'2026-12-15 14:20',by:'강민규',pj:'',kind:'시스템 개선',title:'강사비 지급 명세에 원천세 합계 줄 추가',body:'월별로 원천세 합계가 한 줄 더 있으면 신고할 때 편할 것 같아요.',st:'접수',replies:[]},
- {id:'Q2',at:'2026-12-14 16:05',by:'최수지',pj:'',kind:'업무 협조',title:'1월 겨울방학 교구 택배 발송 인원 지원 요청',body:'1월 6일~8일 교구 상자 포장 · 발송이 있어요. 하루 2명씩 지원 가능할까요?',st:'처리 중',replies:[{by:'이슬',at:'2026-12-15 11:02',t:'6일은 제가 가능해요.'}]},
- {id:'Q3',at:'2026-12-12 15:10',by:'김연구',pj:'',kind:'기타',title:'센터 전체 화면을 그래프로',body:'',st:'완료',replies:[{by:'회계 담당',at:'2026-12-15 16:30',t:'바꿨어요.'}]}];
+const REQ={list:null,people:[],f:'전체',k:'',who:'',open:'',at:0};
+const REQ_PPL=['최수지','강민규','이슬','김연구'];
+const reqDemo=()=>[{id:'Q1',at:'2026-12-15 14:20',by:'강민규',to:'최수지',pj:'',kind:'시스템 개선',title:'강사비 지급 명세에 원천세 합계 줄 추가',body:'월별로 원천세 합계가 한 줄 더 있으면 신고할 때 편할 것 같아요.',st:'접수',replies:[]},
+ {id:'Q2',at:'2026-12-14 16:05',by:'최수지',to:'',pj:'',kind:'업무 협조',title:'1월 겨울방학 교구 택배 발송 인원 지원 요청',body:'1월 6일~8일 교구 상자 포장 · 발송이 있어요. 하루 2명씩 지원 가능할까요?',st:'처리 중',replies:[{by:'이슬',at:'2026-12-15 11:02',t:'6일은 제가 가능해요.'}]},
+ {id:'Q3',at:'2026-12-12 15:10',by:'김연구',to:'최수지',pj:'',kind:'기타',title:'센터 전체 화면을 그래프로',body:'',st:'완료',replies:[{by:'회계 담당',at:'2026-12-15 16:30',t:'바꿨어요.'}]}];
 const reqMe=()=>String((AUTH.u||{}).name||(ADMIN.on?'관리자':''));
 const reqWhen=v=>{ const m=String(v||'').match(/^\d{4}-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/); return m?`${+m[1]}.${+m[2]}${m[3]?' '+m[3]:''}`:''; };
 async function reqApi(action,item){
  if(!HUB.api){ let L=REQ.list||reqDemo(); const now=new Date(), at=`${ymd(now)} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`, me=reqMe()||'나';
-  if(action==='reqSave'&&!item.id) L=[{id:'Q'+Date.now(),at,by:me,pj:item.pj||'',kind:item.kind,title:item.title,body:item.body,st:'접수',replies:[]},...L];
-  else L=L.flatMap(x=>x.id!==item.id?[x]:action==='reqDel'?[]:action==='reqSave'?[{...x,kind:item.kind,pj:item.pj||'',title:item.title,body:item.body}]:action==='reqReply'?[{...x,replies:[...x.replies,{by:me,at,t:item.text}]}]:action==='reqStatus'?[{...x,st:item.st}]:[x]);
-  REQ.list=L; return L; }
+  if(action==='reqSave'&&!item.id) L=[{id:'Q'+Date.now(),at,by:me,to:item.to||'',pj:item.pj||'',kind:item.kind,title:item.title,body:item.body,st:'접수',replies:[]},...L];
+  else L=L.flatMap(x=>x.id!==item.id?[x]:action==='reqDel'?[]:action==='reqSave'?[{...x,kind:item.kind,to:item.to||'',pj:item.pj||'',title:item.title,body:item.body}]:action==='reqReply'?[{...x,replies:[...x.replies,{by:me,at,t:item.text}]}]:action==='reqStatus'?[{...x,st:item.st}]:[x]);
+  REQ.list=L; REQ.people=REQ_PPL; return L; }
  const u=AUTH.u||{}; try{ const j=await apiPost({action,token:u.token||'',pj:pjCur().p.name||'',item:item||{}},HUB.api);
-  if(j&&j.ok){ REQ.list=j.data||[]; REQ.at=Date.now(); return REQ.list; }
+  if(j&&j.ok){ REQ.list=j.data||[]; if(Array.isArray(j.people)) REQ.people=j.people; REQ.at=Date.now(); return REQ.list; }
   toast(j&&j.error==='NEED_LOGIN'?'로그인이 끝났어요. 다시 로그인해 주세요':j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 직원 요청을 쓸 수 있어요':'처리하지 못했어요: '+((j&&j.error)||'')); }
  catch(e){ toast('시트 서버에 연결하지 못했어요'); } return null; }
-async function reqLoad(force){ if(REQ.list&&!force&&Date.now()-REQ.at<60000) return REQ.list; if(!HUB.api){ REQ.list=REQ.list||reqDemo(); return REQ.list; } return await reqApi('reqList',{})||REQ.list||[]; }
+async function reqLoad(force){ if(REQ.list&&!force&&Date.now()-REQ.at<60000) return REQ.list; if(!HUB.api){ REQ.list=REQ.list||reqDemo(); REQ.people=REQ_PPL; return REQ.list; } return await reqApi('reqList',{})||REQ.list||[]; }
 const reqPj=v=>{ const p=projects().find(x=>x.name===v); return p?((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name)):'센터 공통'; };
 async function reqHomeFill(){ const ul=$('#rqHl'); if(!ul) return; const L=await reqLoad(); if(!$('#rqHl')) return; const open=(L||[]).filter(x=>x.st!=='완료');
  $('#rqHome').removeAttribute('aria-busy'); $('#rqHn').textContent=`진행 중 ${open.length}건`;
- $('#rqHl').innerHTML=open.slice(0,3).map(x=>`<li><a href="#reqs" data-rq="${esc(x.id)}"><span class="rq-st ${REQ_STC[x.st]}">${esc(x.st)}</span><span class="rq-tt">${esc(x.title)}</span><span class="rq-m num">${esc(x.by)} · ${esc(reqWhen(x.at).split(' ')[0])}</span></a></li>`).join('')||'<li class="empty">진행 중인 요청이 없어요</li>';
+ $('#rqHl').innerHTML=open.slice(0,3).map(x=>`<li><a href="#reqs" data-rq="${esc(x.id)}"><span class="rq-st ${REQ_STC[x.st]}">${esc(x.st)}</span><span class="rq-tt">${esc(x.title)}</span><span class="rq-m num">${esc(x.by)} → ${esc(x.to||'센터 전체')} · ${esc(reqWhen(x.at).split(' ')[0])}</span></a></li>`).join('')||'<li class="empty">진행 중인 요청이 없어요</li>';
  $('#rqHl').querySelectorAll('[data-rq]').forEach(a=>a.onclick=e=>{ e.preventDefault(); REQ.open=a.dataset.rq; go('reqs'); }); }
 function reqTwice(b,label,fn){ b.onclick=async()=>{ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.classList.add('cf'); const t=b.textContent; b.textContent=label; setTimeout(()=>{ if(b.isConnected&&b.dataset.sure==='1'){ b.dataset.sure=''; b.classList.remove('cf'); b.textContent=t; } },4000); return; } b.disabled=true; await fn(); }; }
 function reqDialog(x){ const isNew=!x; x=x||{kind:'기타',pj:''}; const P=projects().filter(p=>p.go==='here');
  const {md,close}=labDlg(isNew?'요청 쓰기':'요청 수정',`<form class="lf" id="rqF" novalidate>
-  <div class="lf2"><label>분류<select id="rqK">${REQ_KIND.map(k=>`<option ${x.kind===k?'selected':''}>${k}</option>`).join('')}</select></label><label>사업<select id="rqP"><option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${x.pj===p.name?'selected':''}>${esc(reqPj(p.name))}</option>`).join('')}</select></label></div>
+  <div class="lf2"><label>분류<select id="rqK">${REQ_KIND.map(k=>`<option ${x.kind===k?'selected':''}>${k}</option>`).join('')}</select></label><label>받는 사람<select id="rqW"><option value="">센터 전체</option>${[...new Set([...(REQ.people||[]),...(x.to?[x.to]:[])])].filter(n=>n!==reqMe()||n===x.to).map(n=>`<option ${x.to===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+  <label>사업<select id="rqP"><option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${x.pj===p.name?'selected':''}>${esc(reqPj(p.name))}</option>`).join('')}</select></label>
   <label>제목<input id="rqT" value="${esc(x.title||'')}" placeholder="예: 지출 내역 엑셀에 처리일 칸 추가…" autocomplete="off" maxlength="100" required></label>
   <label>내용<textarea id="rqB" rows="6" maxlength="3000" placeholder="무엇을, 언제까지, 왜 필요한지 적어 주세요…">${esc(x.body||'')}</textarea></label>
   <p class="lf-e" id="rqE" role="alert"></p><div class="lf-a"><button type="submit" class="btn p" id="rqS">${isNew?'등록':'저장'}</button></div></form>`);
  $('#rqF',md).onsubmit=async ev=>{ ev.preventDefault(); const title=$('#rqT',md).value.trim(); if(!title){ $('#rqE',md).textContent='제목을 적어 주세요'; $('#rqT',md).focus(); return; }
   const b=$('#rqS',md); b.disabled=true; b.textContent='저장 중…';
-  const r=await reqApi('reqSave',{id:x.id||'',kind:$('#rqK',md).value,pj:$('#rqP',md).value,title,body:$('#rqB',md).value.trim()});
+  const r=await reqApi('reqSave',{id:x.id||'',kind:$('#rqK',md).value,to:$('#rqW',md).value,pj:$('#rqP',md).value,title,body:$('#rqB',md).value.trim()});
   if(r){ close(); toast(isNew?'요청을 등록했어요':'요청을 고쳤어요'); if(isNew) REQ.open=(r.find(y=>y.title===title&&y.by===(reqMe()||y.by))||{}).id||''; reqDraw(); } else { b.disabled=false; b.textContent=isNew?'등록':'저장'; } }; }
 function reqItem(x){ const me=reqMe(), op=REQ.open===x.id;
  return `<li class="rq-i ${op?'open':''} ${x.st==='완료'?'rq-dn':''}" data-id="${esc(x.id)}">
-  <button type="button" class="rq-row" aria-expanded="${op}"><span class="rq-st ${REQ_STC[x.st]}">${esc(x.st)}</span><span class="rq-mid"><span class="rq-tt"><span class="rq-k">${esc(x.kind)}</span>${esc(x.title)}</span><span class="rq-m">${esc(x.by)} · ${esc(reqPj(x.pj))} · 답글 <span class="num">${x.replies.length}</span></span></span><span class="rq-m num rq-at">${esc(reqWhen(x.at))}</span></button>
+  <button type="button" class="rq-row" aria-expanded="${op}"><span class="rq-st ${REQ_STC[x.st]}">${esc(x.st)}</span><span class="rq-mid"><span class="rq-tt"><span class="rq-k">${esc(x.kind)}</span>${esc(x.title)}</span><span class="rq-m">${esc(x.by)} <span aria-label="에게">→</span> <b class="rq-to ${x.to&&x.to===me?'me':''}">${esc(x.to||'센터 전체')}</b> · ${esc(reqPj(x.pj))} · 답글 <span class="num">${x.replies.length}</span></span></span><span class="rq-m num rq-at">${esc(reqWhen(x.at))}</span></button>
   ${op?`<div class="rq-body">${x.body?`<p class="rq-txt">${esc(x.body)}</p>`:''}
    ${x.replies.length?`<ul class="rq-rp">${x.replies.map(r=>`<li><span class="rq-m">${esc(r.by)} · <span class="num">${esc(reqWhen(r.at))}</span></span><p>${esc(r.t)}</p></li>`).join('')}</ul>`:''}
    <form class="rq-rf"><input name="t" placeholder="답글 쓰기…" maxlength="1000" autocomplete="off" aria-label="답글"><button type="submit" class="btn sm">등록</button></form>
    <div class="rq-act"><span class="rq-sg" role="group" aria-label="상태 바꾸기">${REQ_ST.map(t=>`<button type="button" class="btn sm ${t===x.st?'on':''}" data-st="${t}" aria-pressed="${t===x.st}">${t}</button>`).join('')}</span>
     ${x.by===me?'<span class="sp"></span><button type="button" class="btn sm" data-ed>수정</button><button type="button" class="btn sm" data-del>삭제</button>':''}</div></div>`:''}</li>`; }
 function reqDraw(){ const el=$('#rqV'); if(!el) return; const L=REQ.list||[];
- const n=t=>L.filter(x=>t==='전체'||x.st===t).length, V=L.filter(x=>(REQ.f==='전체'||x.st===REQ.f)&&(!REQ.k||x.kind===REQ.k));
+ const n=t=>L.filter(x=>t==='전체'||x.st===t).length, me=reqMe(), V=L.filter(x=>(REQ.f==='전체'||x.st===REQ.f)&&(!REQ.k||x.kind===REQ.k)&&(!REQ.who||(REQ.who==='to'?x.to===me:x.by===me)));
  $('#rqCnt').textContent=`진행 중 ${L.filter(x=>x.st!=='완료').length}건`;
- $('#rqFl').innerHTML=['전체',...REQ_ST].map(t=>`<button type="button" class="rq-ch ${REQ.f===t?'on':''}" data-f="${t}" aria-pressed="${REQ.f===t}">${t} <span class="num">${n(t)}</span></button>`).join('')+'<span class="rq-dv" aria-hidden="true"></span>'+REQ_KIND.map(k=>`<button type="button" class="rq-ch ${REQ.k===k?'on':''}" data-k="${k}" aria-pressed="${REQ.k===k}">${k}</button>`).join('');
+ $('#rqFl').innerHTML=['전체',...REQ_ST].map(t=>`<button type="button" class="rq-ch ${REQ.f===t?'on':''}" data-f="${t}" aria-pressed="${REQ.f===t}">${t} <span class="num">${n(t)}</span></button>`).join('')+'<span class="rq-dv" aria-hidden="true"></span>'+REQ_KIND.map(k=>`<button type="button" class="rq-ch ${REQ.k===k?'on':''}" data-k="${k}" aria-pressed="${REQ.k===k}">${k}</button>`).join('')+'<span class="rq-dv" aria-hidden="true"></span>'+[['to','내가 받은 요청'],['by','내가 쓴 요청']].map(([k,t])=>`<button type="button" class="rq-ch ${REQ.who===k?'on':''}" data-w="${k}" aria-pressed="${REQ.who===k}">${t} <span class="num">${L.filter(x=>k==='to'?x.to===me&&x.st!=='완료':x.by===me).length}</span></button>`).join('');
  el.innerHTML=V.length?V.map(reqItem).join(''):`<li class="rq-empty">${L.length?'이 조건에 맞는 요청이 없어요':'아직 요청이 없어요. 「요청 쓰기」로 첫 요청을 남겨 주세요.'}</li>`;
- $$a('[data-f]',$('#rqFl')).forEach(b=>b.onclick=()=>{ REQ.f=b.dataset.f; reqDraw(); }); $$a('[data-k]',$('#rqFl')).forEach(b=>b.onclick=()=>{ REQ.k=REQ.k===b.dataset.k?'':b.dataset.k; reqDraw(); });
+ $$a('[data-f]',$('#rqFl')).forEach(b=>b.onclick=()=>{ REQ.f=b.dataset.f; reqDraw(); }); $$a('[data-k]',$('#rqFl')).forEach(b=>b.onclick=()=>{ REQ.k=REQ.k===b.dataset.k?'':b.dataset.k; reqDraw(); }); $$a('[data-w]',$('#rqFl')).forEach(b=>b.onclick=()=>{ REQ.who=REQ.who===b.dataset.w?'':b.dataset.w; reqDraw(); });
  el.querySelectorAll('.rq-i').forEach(li=>{ const x=L.find(y=>y.id===li.dataset.id); if(!x) return;
   $('.rq-row',li).onclick=()=>{ REQ.open=REQ.open===x.id?'':x.id; reqDraw(); };
   const f=$('.rq-rf',li); if(f) f.onsubmit=async e=>{ e.preventDefault(); const t=f.t.value.trim(); if(!t){ f.t.focus(); return; } const b=$('button',f); b.disabled=true; b.textContent='저장 중…'; if(await reqApi('reqReply',{id:x.id,text:t})){ toast('답글을 달았어요'); reqDraw(); } else { b.disabled=false; b.textContent='등록'; } };
