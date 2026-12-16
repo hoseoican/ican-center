@@ -47,6 +47,7 @@ em{font-style:normal;color:var(--em);font-weight:700}
 .nav a:hover{background:var(--card);color:var(--ink)}
 .nav a[aria-current=page]{background:var(--card);color:var(--em);box-shadow:var(--sh);font-weight:700}
 .main{padding:18px clamp(14px,2.4vw,32px) 48px;max-width:1320px;width:100%}
+@media (min-width:1400px){.main{max-width:min(1880px,100%)}.sf-in{max-width:1880px}#bCal .bc-bar{font-size:12.5px;height:22px;line-height:22px}}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;flex:1 1 380px}
 .brand .mlogo{display:none;height:30px;width:auto;flex:none}
@@ -2556,7 +2557,7 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 .bv .hk-one{grid-template-columns:auto 1fr;gap:28px}
 @media (max-width:860px){.bv .hk-one{grid-template-columns:1fr}.gd-r{grid-template-columns:1fr}}
 .bcal .hd{align-items:center}.bcal .hd .sp{flex:1}.bcal .hd .btn{margin-left:0}
-.bc-w{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.bc-w{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,22vw,400px);gap:24px;align-items:start}
 .bc-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bc-hd strong{font-size:20px;min-width:130px;text-align:center}
 .bc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .bc-g>small{text-align:center;font-size:13.5px;font-weight:700;color:var(--mute);padding:4px 0}
@@ -2996,10 +2997,13 @@ const NAVOPEN={bud:true,acc:true,sub:true,guide:false};
 const ADMIN={get on(){ if(CONFIG.API_URL) return false; const v=store.get('ican-admin'); return v===null||v===undefined?true:!!v; }, set(v){ if(!CONFIG.API_URL) store.set('ican-admin',!!v); }};
 const canSee=()=>!!AUTH.u||ADMIN.on;
 /* 통합 로그인으로 들어왔는지 (사업단 카드·센터 전체는 통합 로그인에서만) */
-function isAll(){ return canSee(); }
+/* 맡은 사업: 연구원 탭 「사업」 칸(로그인 때 서버가 알려 줌). 빈 목록 = 모든 사업 */
+const myPjs=()=>((AUTH.u||{}).pjs)||[];
+const myAll=()=>!myPjs().length;
+function isAll(){ return canSee()&&myPjs().length!==1; }
 function drawNav(){ const li=canSee(); const fo=document.querySelector('.fl [data-go="overview"]'); if(fo) fo.hidden=!isAll(); let gi=0, html='<span class="ind" id="navInd" aria-hidden="true"></span>', done={};
  const item=(r,sub)=>`<a href="#${r.id}" data-r="${r.id}"${r.pj!=null?` data-pj="${r.pj}"`:''} class="${sub?'sub':''}" style="--c:${r.c};--i:${gi++}"><span class="nic"><svg class="i"><use href="#${r.icon}"/></svg>${r.auth&&!li?'<span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>':''}</span><span class="nl">${r.label}</span>${r.auth&&!li?'<span class="sr"> (로그인 필요)</span>':''}</a>`;
- ROUTES.forEach(r=>{ if(r.grp==='acc') return; if(r.id==='budget'){ const kids=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here').map(x=>({id:'budget',pj:x.i,label:esc((x.p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(x.p.name)),icon:'i-won',c:x.p.c,auth:true})); const g=NAVG.bud; html+=`<div class="nav-grp ${NAVOPEN.bud?'open':''}" data-g="bud" style="--c:${g.c}"><button type="button" class="nav-gh" aria-expanded="${!!NAVOPEN.bud}" style="--i:${gi++}"><span class="nic"><svg class="i"><use href="#${g.icon}"/></svg></span><span class="nl">${g.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-sub"><div>${kids.map(k=>item(k,true)).join('')}</div></div></div>`; return; } if(r.id==='overview'&&!isAll()) return; if(r.id==='past'&&!projects().some(p=>p.go==='ended')) return; if(!r.grp){ html+=item(r); return; } if(done[r.grp]) return; done[r.grp]=1; const g=NAVG[r.grp], kids=ROUTES.filter(x=>x.grp===r.grp);
+ ROUTES.forEach(r=>{ if(r.grp==='acc') return; if(r.id==='overview'&&li&&!isAll()) return; if(r.id==='budget'){ const kids=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here').map(x=>({id:'budget',pj:x.i,label:esc((x.p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(x.p.name)),icon:'i-won',c:x.p.c,auth:true})); const g=NAVG.bud; html+=`<div class="nav-grp ${NAVOPEN.bud?'open':''}" data-g="bud" style="--c:${g.c}"><button type="button" class="nav-gh" aria-expanded="${!!NAVOPEN.bud}" style="--i:${gi++}"><span class="nic"><svg class="i"><use href="#${g.icon}"/></svg></span><span class="nl">${g.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-sub"><div>${kids.map(k=>item(k,true)).join('')}</div></div></div>`; return; } if(r.id==='overview'&&!isAll()) return; if(r.id==='past'&&!projects().some(p=>p.go==='ended')) return; if(!r.grp){ html+=item(r); return; } if(done[r.grp]) return; done[r.grp]=1; const g=NAVG[r.grp], kids=ROUTES.filter(x=>x.grp===r.grp);
   html+=`<div class="nav-grp ${NAVOPEN[r.grp]?'open':''}" data-g="${r.grp}" style="--c:${g.c}"><button type="button" class="nav-gh" aria-expanded="${!!NAVOPEN[r.grp]}" style="--i:${gi++}"><span class="nic"><svg class="i"><use href="#${g.icon}"/></svg></span><span class="nl">${g.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-sub"><div>${kids.map(k=>item(k,true)).join('')}</div></div></div>`; });
  $('#nav').innerHTML=html;
  document.querySelectorAll('#nav [data-pj]').forEach(a=>a.onclick=async e=>{ e.preventDefault(); const i=+a.dataset.pj; if(i!==pjCur().i) await switchPj(i); if(location.hash==='#budget') render(); else location.hash='budget'; });
@@ -3347,7 +3351,7 @@ function pjOfSched(s){ if(!s.pj) return null; return projects().find(p=>p.name==
 function bigCalHTML(){ const P=projects().filter(p=>p.go==='here'); return `<section class="card bcal" id="bCal"><div class="hd"><span class="calic" aria-hidden="true"><b>${today.getMonth()+1}월</b><i>${today.getDate()}</i></span><h2>일정</h2>
  <span class="sp"></span><button type="button" class="btn sm" id="bcPay">지출일 설정</button><button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-tw"><div class="bc-tabs" id="bcT" role="tablist" aria-label="사업단"><span class="bc-hl" aria-hidden="true"></span></div></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul><div class="bc-lg"><span><b class="bc-pd p">지출일</b></span><span><b class="bc-pd k">카드</b>법인카드 결제일</span><span>막대 색은 사업단 색</span></div></div></div></section>`; }
 function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||new Date(today.getFullYear(),today.getMonth(),1);
- const raw=()=>[...D.schedule.filter(s=>s.type!=='지출일'),...paySched(),...extSched().filter(s=>s.kind!=='지출일')].filter(s=>s&&s.date);
+ const raw=()=>[...D.schedule.filter(s=>s.type!=='지출일'),...paySched(),...extSched().filter(s=>s.kind!=='지출일')].filter(s=>s&&s.date&&!(s.pj&&(pjOfSched(s)||{}).go==='locked'));
  const inTab=(s,t)=>!t||((s.type==='지출일'||s.kind==='card')&&!s.pj)||(t==='-'?!s.pj:pjOfSched(s)&&pjOfSched(s).name===t);
  const all=()=>raw().filter(s=>inTab(s,BC_PJ));
  /* 사업단 탭: 흰 막대 안에서 고른 탭만 사업단 색 알약. 숫자 = 보고 있는 달의 일정 수(지출일 · 카드 결제일 제외) */
@@ -3375,7 +3379,7 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
    const segs=[]; SS.forEach((s,si)=>{ if(s.type==='지출일'&&!(s.end&&s.end>s.date)) return; schedOcc(s,ws,we).forEach(o=>{ const a=o.s<ws?ws:o.s, e=o.e>we?we:o.e; segs.push({s,si,c0:dayDiff(ws,a),c1:dayDiff(ws,e),cl:o.s<ws,cr:o.e>we}); }); });
    segs.sort((p,q)=>p.c0-q.c0||(q.c1-q.c0)-(p.c1-p.c0)); const lanes=[]; segs.forEach(g=>{ let l=0; while((lanes[l]||[]).some(x=>!(g.c1<x.c0||g.c0>x.c1))) l++; (lanes[l] ||= []).push(g); g.l=l; });
    const hid=Array(7).fill(0); segs.forEach(g=>{ if(g.l>=MAXL) for(let c=g.c0;c<=g.c1;c++) hid[c]++; });
-   const nL=Math.max(1,Math.min(MAXL,lanes.length)), more=hid.some(Boolean), H=BT+nL*LH+(more?20:0)+8;
+   const nL=Math.max(innerWidth>=1400?3:1,Math.min(MAXL,lanes.length)), more=hid.some(Boolean), H=BT+nL*LH+(more?20:0)+8;
    let cells=''; for(let d=0;d<7;d++){ const dt=addDays(g0,w*7+d), k=ymd(dt), inM=dt.getMonth()===m, pay=(by[k]||[]).filter(x=>x.s.type==='지출일'&&x.s.kind!=='card'), cardD=(by[k]||[]).filter(x=>x.s.kind==='card');
     cells+=`<button type="button" class="bc-c ${inM?'':'out'} ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${d===0?'sun':d===6?'sat':''}" data-day="${k}" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일${pay.length?' 지출일':''}${cardD.length?' 법인카드 결제일':''}"><span class="bc-dh"><b>${dt.getDate()}</b>${pay.length?'<i class="bc-pd p">지출일</i>':''}${cardD.length?'<i class="bc-pd k">카드</i>':''}</span></button>`; }
    const bars=segs.filter(g=>g.l<MAXL).map(g=>{ const t=g.s.title.replace(/[\[\]{}]/g,''); return `<button type="button" class="bc-bar ${g.cl?'cl':''} ${g.cr?'cr':''}" data-si="${g.si}" style="left:calc(${g.c0}/7*100% + 3px);width:calc(${g.c1-g.c0+1}/7*100% - 6px);top:${BT+g.l*LH}px;--c:${colOf(g.s)}" title="${esc(t)}">${g.s.type==='마감'?'<em>마감</em>':''}${esc(t)}</button>`; }).join('')
@@ -3396,7 +3400,7 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
   const ad=$('#bcAddD',box); if(ad) ad.onclick=()=>schedDialog({date:BC_SEL});
   const SS=all(); $$a('[data-ed]',box).forEach(b=>b.onclick=()=>{ const x=SS[+b.dataset.ed]; x.cfg?payDialog():x.ext?extDialog(x):schedDialog(x); }); };
  const drawAll=()=>{ drawT(); drawM(); drawL(); };
- $('#bcPay',box).onclick=payDialog;
+ const bp=$('#bcPay',box); if(canSee()&&!myAll()) bp.style.display='none'; else bp.onclick=payDialog;
  $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today),pj:BC_PJ&&BC_PJ!=='-'?BC_PJ:''});
  drawAll(); }
 async function schedSave(action,item){ if(!canSee()){ landing(true); return null; }
@@ -4314,7 +4318,7 @@ let TERM1=[5,9,13,22,27,37,40,7,11,35,24,36,21,39];
 /* 사업단별 프로그램 설정(설정 progCfg:사업 이름): 분야(이름·색·순서) · 학년 구분 · X+AI 표시 · 프로그램 목록.
    설정이 없으면 기본값: 규칙 7개 분야 · 1~2/3~4/5~6학년 · 소외지역형은 1학기 목록(TERM1), 예전 고른 목록(progSets)이 있으면 그것 */
 const progAll = () => (D.catalog&&D.catalog.length?D.catalog:PROGS);
-const progPjs = () => projects().filter(p=>p.go!=='ended');
+const progPjs = () => projects().filter(p=>p.go!=='ended'&&p.go!=='locked');
 const PG_GR0=['1~2학년','3~4학년','5~6학년'];
 /* 공통 목록 학년(예: 초3~4)을 사업단 학년 구분에 맞춤: 「중학교」처럼 학교급 이름이면 학교급으로, 「3~4학년」처럼 숫자면 학년 범위로 */
 const schoolOf=t=>/^\s*(초|초등)/.test(t)?'초':/^\s*(중|중학)/.test(t)?'중':/^\s*(고|고등)/.test(t)?'고':'';
@@ -4665,26 +4669,27 @@ function apDone(el,name,names){
 
 /* ───────────────── 강사 로그인 · 마이페이지 ───────────────── */
 function loginForm(px){ return `<form class="lg-f" id="${px}F" novalidate><div class="fld"><label for="${px}N">이름</label><input id="${px}N" name="name" autocomplete="name" placeholder="홍길동…"></div><div class="fld"><label for="${px}W">비밀번호</label><div class="lg-pw"><input id="${px}W" name="password" type="password" autocomplete="current-password" placeholder="비밀번호…"><button type="button" class="lg-eye" data-eye="${px}W" aria-label="비밀번호 보기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><p class="lg-err" id="${px}E" role="alert"></p><button type="submit" class="btn p" id="${px}B">로그인</button></form>`; }
-const lgMsg=j=>j.error==='BAD_PW'?`비밀번호가 맞지 않아요.${j.left!=null?` (${j.left}번 더 틀리면 10분 동안 잠겨요)`:''}`:j.error==='LOCKED'?'여러 번 틀려서 잠겼어요. 10분 뒤에 다시 해 주세요.':j.error==='DUP_NAME'?'같은 이름의 연구원이 있어요. 개인 비밀번호로 로그인해 주세요.':j.error==='OLD'?'서버가 아직 예전 버전이라 로그인할 수 없어요. 담당자에게 알려 주세요.':j.error==='NET'?'시트 서버에 연결하지 못했어요. 담당자에게 웹 앱 액세스 권한(모든 사용자)을 확인해 달라고 알려 주세요.':'연구원 명단에 없어요. 이름을 확인하거나 회계 담당자에게 등록을 부탁해 주세요.';
+const lgMsg=j=>j.error==='BAD_PJ'?'연구원 탭의 「사업」 칸에 적힌 사업을 찾지 못했어요. 담당자에게 알려 주세요.':j.error==='BAD_PW'?`비밀번호가 맞지 않아요.${j.left!=null?` (${j.left}번 더 틀리면 10분 동안 잠겨요)`:''}`:j.error==='LOCKED'?'여러 번 틀려서 잠겼어요. 10분 뒤에 다시 해 주세요.':j.error==='DUP_NAME'?'같은 이름의 연구원이 있어요. 개인 비밀번호로 로그인해 주세요.':j.error==='OLD'?'서버가 아직 예전 버전이라 로그인할 수 없어요. 담당자에게 알려 주세요.':j.error==='NET'?'시트 서버에 연결하지 못했어요. 담당자에게 웹 앱 액세스 권한(모든 사용자)을 확인해 달라고 알려 주세요.':'연구원 명단에 없어요. 이름을 확인하거나 회계 담당자에게 등록을 부탁해 주세요.';
 /* multi: 통합 로그인 — 같은 이름·비밀번호로 이 사이트의 모든 사업 시트에 한꺼번에 확인 */
 function loginBind(px,done,multi){ multi=true; const f=$('#'+px+'F'); const eye=f.querySelector('[data-eye]'); if(eye) eye.onclick=()=>{ const i=$('#'+eye.dataset.eye), on=i.type==='password'; i.type=on?'text':'password'; eye.setAttribute('aria-pressed',String(on)); eye.setAttribute('aria-label',on?'비밀번호 숨기기':'비밀번호 보기'); i.focus(); }; f.onsubmit=async e=>{ e.preventDefault(); const n=$('#'+px+'N').value.trim(), er=$('#'+px+'E'), b=$('#'+px+'B'); let ph='';
   if(!n){ er.textContent='이름을 입력해 주세요.'; f.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260}); return; }
   er.textContent=''; b.disabled=true; b.textContent='확인 중…';
   const pw=($('#'+px+'W')||{}).value||''; let token='';
   const fail=m=>{ er.textContent=m; b.disabled=false; b.textContent='로그인'; f.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260}); };
-  let pj=+(store.get('ican-pj')??pjCur().i), toks={}, reg=null;
+  let pj=+(store.get('ican-pj')??pjCur().i), toks={}, reg=null; let pjs=[], role='';
   try{ if(multi){ const T=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here');
      const MEMO={}; const login1=api=>MEMO[api] ||= (async()=>{ try{ const j=await apiPost({action:'login',name:n,phone:'',pw},api); return j&&j.error!=='알 수 없는 요청'?j:{ok:false,error:'OLD'}; }catch(e){ return {ok:false,error:'NET'}; } })(); /* 같은 시트에 있는 사업은 한 번만 확인 */
      const R=await Promise.all(T.map(async x=>{ if(!x.p.api) return {i:x.i,ok:true,phone:SUB.info.phone||'010-1234-5678'}; return {...(await login1(x.p.api)),i:x.i}; }));
      const okR=R.filter(r=>r.ok); reg=Object.fromEntries(R.map(r=>[r.i,r.ok?'ok':r.error||'X']));
      if(!okR.length) return fail(lgMsg(R.find(r=>r.error&&r.error!=='NOT_REGISTERED')||R[0]||{}));
-     okR.forEach(r=>toks[r.i]={token:r.token||'',phone:r.phone||''}); const f0=okR.find(r=>r.i===pj)||okR[0]; pj=f0.i; token=f0.token||''; ph=f0.phone||''; }
+     okR.forEach(r=>toks[r.i]={token:r.token||'',phone:r.phone||''}); const f0=okR.find(r=>r.i===pj)||okR[0]; pj=f0.i; token=f0.token||''; ph=f0.phone||''; pjs=Array.isArray(f0.pjs)?f0.pjs:[]; role=f0.role||''; }
    else if(CONFIG.API_URL){ let j=await apiPost({action:'login',name:n,phone:ph,pw});
      if(!j||j.error==='알 수 없는 요청') return fail('서버가 아직 예전 버전이라 로그인할 수 없어요. 담당자에게 알려 주세요.');
      if(!j.ok){ return fail(lgMsg(j)); }
-     token=j.token||''; ph=j.phone||''; } else ph=SUB.info.phone||'010-1234-5678';
+     token=j.token||''; ph=j.phone||''; pjs=Array.isArray(j.pjs)?j.pjs:[]; role=j.role||''; } else ph=SUB.info.phone||'010-1234-5678';
    if(!multi) toks[pj]={token,phone:ph}; /* 사업별 로그인은 그 사업만 */
-   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL&&!HUB.api,token,pj,toks,reg,mode:multi?'all':'one'}); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n}님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); }
+   if(pjs.length){ const L=projects(), k=L.findIndex(p=>pjs.includes(p.name)); if(k>=0&&!pjs.includes((L[pj]||{}).name)) pj=k; }
+   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL&&!HUB.api,token,pj,toks,reg,mode:multi?'all':'one',pjs,role}); store.set('ican-pj',pj); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n}님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); }
   catch(err){ er.textContent='시트 서버에 연결하지 못했어요. 담당자에게 웹 앱 액세스 권한(모든 사용자)을 확인해 달라고 알려 주세요.'; b.disabled=false; b.textContent='로그인'; } }; }
 function loginGate(el,R){ el.innerHTML=`<div class="lg-gate"><section class="card lg-card"><div class="lg-ic"><img class="chr-g" src="${CHR[1]}" alt="" width="110" height="147"><span class="lg-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h1 class="pt" style="font-size:28px;margin:6px 0 4px">로그인이 필요해요</h1><p class="lead" style="margin:0 0 18px"><b>${esc(R.label)}</b> 화면은 센터 연구원만 볼 수 있어요. 연구원 명단의 이름과 비밀번호로 로그인해 주세요.</p>${loginForm('lgG')}</section>
   </div>`;
@@ -4693,7 +4698,7 @@ function authBox(){ let box=$('#authBox'); if(!box){ const m=$('#mode'); box=doc
  const u=AUTH.u;
  let ab=$('#adminBadge'); if(CONFIG.API_URL){ ab&&ab.remove(); } else if(!ab){ ab=document.createElement('button'); ab.type='button'; ab.id='adminBadge'; ab.className='adm-b'; box.parentNode.insertBefore(ab,box); ab.onclick=()=>{ ADMIN.set(!ADMIN.on); drawNav(); authBox(); toast(ADMIN.on?'관리자 미리보기를 켰어요. 로그인 없이 모든 메뉴를 볼 수 있어요':'관리자 미리보기를 껐어요. 연구원 화면과 똑같이 보여요'); render(); }; }
  if(ab){ab.innerHTML=`<span class="adm-dot"></span>관리자 미리보기 ${ADMIN.on?'켜짐':'꺼짐'}`; ab.classList.toggle('on',ADMIN.on); ab.title=ADMIN.on?'누르면 강사가 보는 화면(로그인 필요)으로 바뀌어요':'누르면 로그인 없이 모든 메뉴를 봐요'; }
- box.innerHTML=u?`<button type="button" class="au-b" id="auBtn" aria-haspopup="menu" aria-expanded="false"><span class="au-av">${esc(u.name.slice(0,1))}</span><span class="au-t"><b>${esc(u.name)}</b>님</span><svg viewBox="0 0 24 24" class="chev"><path d="M6 9l6 6 6-6"/></svg></button><div class="au-m" id="auMenu" role="menu" hidden>${(()=>{ const L=projects(), ks=[]; return ks.length?`<p class="au-ml">사업 바꾸기</p>${ks.map(k=>`<button type="button" role="menuitem" class="au-sw" data-sw="${k}" style="--c:${L[k].c}"><i aria-hidden="true"></i><span>${pjName(L[k].name)}</span></button>`).join('')}<hr>`:''; })()}<button type="button" id="auOut" role="menuitem">로그아웃</button></div>`:`<button type="button" class="btn p au-in" id="auIn"><svg class="i"><use href="#i-user"/></svg>로그인</button>`;
+ box.innerHTML=u?`<button type="button" class="au-b" id="auBtn" aria-haspopup="menu" aria-expanded="false"><span class="au-av">${esc(u.name.slice(0,1))}</span><span class="au-t"><b>${esc(u.name)}</b>${u.role?' '+esc(u.role):''}님</span><svg viewBox="0 0 24 24" class="chev"><path d="M6 9l6 6 6-6"/></svg></button><div class="au-m" id="auMenu" role="menu" hidden>${(()=>{ const L=projects(), ks=[]; return ks.length?`<p class="au-ml">사업 바꾸기</p>${ks.map(k=>`<button type="button" role="menuitem" class="au-sw" data-sw="${k}" style="--c:${L[k].c}"><i aria-hidden="true"></i><span>${pjName(L[k].name)}</span></button>`).join('')}<hr>`:''; })()}<button type="button" id="auOut" role="menuitem">로그아웃</button></div>`:`<button type="button" class="btn p au-in" id="auIn"><svg class="i"><use href="#i-user"/></svg>로그인</button>`;
  if(u){ const b=$('#auBtn'), m=$('#auMenu'); b.onclick=e=>{ e.stopPropagation(); m.hidden=!m.hidden; b.setAttribute('aria-expanded',String(!m.hidden)); if(!m.hidden) m.animate([{opacity:0,transform:'translateY(-6px) scale(.97)'},{opacity:1,transform:'none'}],{...spring(320,24)}); }; document.addEventListener('click',()=>{ m.hidden=true; b.setAttribute('aria-expanded','false'); }); m.onclick=e=>e.stopPropagation(); m.querySelectorAll('a').forEach(x=>x.onclick=()=>{ m.hidden=true; });
   m.querySelectorAll('[data-sw]').forEach(x=>x.onclick=async()=>{ m.hidden=true; const k=+x.dataset.sw; $('#view').setAttribute('aria-busy','true'); await switchPj(k); $('#view').removeAttribute('aria-busy'); toast(`${pjShort(projects()[k].name)}(으)로 바꿨어요`); if(location.hash==='#home') render(); else location.hash='home'; });
   $('#auOut').onclick=()=>{ AUTH.set(null); try{ sessionStorage.removeItem('ican-guest'); }catch(e){} drawNav(); authBox(); toast('로그아웃했어요'); location.hash='home'; landing(true); }; }
@@ -4955,6 +4960,7 @@ function projects(){ const raw=String(HUB.raw!=null?HUB.raw:((D.settings||{}).pr
   else if(/^(여기|이 ?사이트|here)$/i.test(g)||(!g&&/소외지역형/.test(name))){ g='here'; api=HUB.api; hub=true; }
   else if(!HUB.api){ g='here'; api=''; } /* 미리보기: 준비 중 사업도 들어가 볼 수 있게(예시 데이터) */
   else g='';
+  const mine=myPjs(); if(mine.length&&(g==='here'||g==='ended')&&!mine.includes(name)) g='locked'; /* 맡지 않은 사업은 메뉴 · 탭 · 목록에서 숨김 */
   return {name,desc:desc||'',c:/^#[0-9a-f]{3,8}$/i.test(c||'')?c:PJ_COLORS[i%PJ_COLORS.length],go:g,api,hub}; }); }
 function pjCur(){ const L=projects(); let i=+(store.get('ican-pj')??-1); if(!(i>=0&&i<L.length&&(L[i].go==='here'||L[i].go==='ended'))) i=Math.max(0,L.findIndex(p=>p.go==='here')); return {i,p:L[i]||{}}; }
 function pjShort(n){ return String(n||'').replace(/\s*\([^)]*\)$/,''); }
@@ -5223,7 +5229,7 @@ function donut(T,c,sz=120,label=true){ const r=44, L=2*Math.PI*r, a=T.amount||0,
 const dnGrow=root=>root.querySelectorAll('.dn').forEach((s,i)=>{ s.querySelectorAll('.dn-d,.dn-p,.dn-m').forEach(c=>{ const L=parseFloat(c.getAttribute('stroke-dasharray'))||0; c.animate([{strokeDasharray:`0 999`},{strokeDasharray:c.getAttribute('stroke-dasharray')}],{...spring(120,18),delay:100+i*70,fill:'backwards'}); }); });
 let HOME_SEL=(()=>{ try{ const v=sessionStorage.getItem('ican-hsel'); return v==null?'all':v==='all'?'all':+v; }catch(e){ return 'all'; } })();
 /* 홈 카드: 맨 앞 '센터 전체', 그다음 사업단마다 한 장 */
-function pjTiles(){ const L=projects().map((p,i)=>({p,i})).filter(x=>x.p.go!=='link'&&x.p.go!=='ended');
+function pjTiles(){ const L=projects().map((p,i)=>({p,i})).filter(x=>x.p.go!=='link'&&x.p.go!=='ended'&&x.p.go!=='locked');
  const C=(LAB.all||[]).reduce((m,r)=>(m[r.i]=r,m),{}), lock=!canSee();
  const all={t:'센터 전체',s:lock?'모든 사업단 예산 한눈에':`${L.filter(x=>x.p.go==='here').length}개 사업단 합계`,c:'#5B6CD6',go:'전체 예산 보기',ill:`<img class="qimg" src="${CHR[8]}" alt="" width="99" height="132">`,act:()=>homeSel('all',true)};
  return [all,...L.map(({p,i})=>{ const r=C[i]; const soon=p.go!=='here';
@@ -5700,7 +5706,7 @@ async function noticeApi(action,item){
  try{ const j=await apiPost({action,token:(AUTH.u||{}).token||'',pj:pjCur().p.name,item},HUB.api); if(j&&j.ok) return j.data||[];
   return {err:j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 공지를 쓸 수 있어요':j&&j.error==='NEED_LOGIN'?'로그인이 끝났어요. 다시 로그인해 주세요':((j&&j.error)||'저장하지 못했어요')}; }
  catch(e){ return {err:'시트 서버에 연결하지 못했어요'}; } }
-function noticeDialog(i){ const n=i!=null?D.notices[i]:null, isNew=!n, P=projects().filter(p=>p.go!=='ended'), x=n||{date:ymd(today),title:'',body:'',important:'',pj:''};
+function noticeDialog(i){ const n=i!=null?D.notices[i]:null, isNew=!n, P=projects().filter(p=>p.go!=='ended'&&p.go!=='locked'), x=n||{date:ymd(today),title:'',body:'',important:'',pj:''};
  const {md,close}=labDlg(isNew?'공지 쓰기':'공지 수정',`<form class="lf" id="ntF" novalidate>
   <div class="lf2"><label>대상<select id="ntP"><option value="">센터 전체</option>${P.map(p=>`<option value="${esc(p.name)}" ${x.pj===p.name?'selected':''}>${esc(ntPjName(p.name))}</option>`).join('')}</select></label><label>날짜<input type="date" id="ntD" value="${esc(x.date||ymd(today))}" required></label></div>
   <label>제목<input id="ntT" value="${esc(x.title)}" maxlength="120" placeholder="예: 12월 지출 마감 안내…" autocomplete="off" required></label>
