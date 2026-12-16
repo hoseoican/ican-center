@@ -2593,6 +2593,8 @@ body.rv-on{overflow:hidden}
 .sd-lb{display:flex;align-items:baseline;gap:8px}.sd-lb small{font-size:12.5px;font-weight:600;color:var(--mute)}
 .lf .sc-rp input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:0;flex:none;accent-color:var(--pri)}.sd-big .sc-rp{font-size:15.5px;color:#2A2226;cursor:pointer;width:max-content}
 .sd-big .sc-who{min-height:52px}.sd-big .lf-a .btn{height:50px;padding:0 28px;font-size:16px;font-weight:800;border-radius:14px}
+.iv-g{display:grid;gap:18px}.iv-c{display:grid;gap:18px;align-content:start;min-width:0}.iv-due{width:200px;max-width:100%}
+@media (min-width:1000px){.iv-g{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 40px}.iv-to{padding-left:40px;margin-left:-40px;border-left:1px solid #F0E8EB}.iv-to .sm-row{grid-template-columns:1fr;gap:10px}.iv-to .sm-row.top .sm-l{padding-top:0}.iv-to .pk-l{max-height:min(420px,46vh)}}
 .sm-xq{display:contents}.lf .sm-xc,.sm-xc{display:inline-flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:4px 4px 4px 10px;border-radius:99px;background:color-mix(in srgb,var(--pri) 7%,#fff);border:1.5px solid color-mix(in srgb,var(--pri) 30%,#EAE3E5);font-size:14.5px;font-weight:700;color:#2A2226;cursor:pointer}
 .sm-xc input{width:18px;height:18px;accent-color:var(--pri);margin:0}.sm-xc button{border:0;background:transparent;width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1;color:#7A6B72;cursor:pointer}.sm-xc button:hover{background:#F1E9EC}
 .sm-xa{display:inline-flex;align-items:center;gap:6px}.sm-xa[hidden]{display:none}.sm-xa input{width:130px;height:36px}.sm-xa .btn{height:36px;font-weight:800}
@@ -2611,7 +2613,7 @@ body.rv-on{overflow:hidden}
 .gc-how{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;gap:10px}.gc-how li{counter-increment:g;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-items:start}.gc-how li::before{content:counter(g);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--pri) 10%,#fff);color:var(--pri);font-weight:900;font-size:14px}
 .gc-how b{font-size:15px;font-weight:800}.gc-how span{font-size:14px;color:#5E5359;line-height:1.55}.gc-note{margin:0;padding:12px 14px;border-radius:12px;background:#FFF8E6;color:#6E4E0A;font-size:13.5px;line-height:1.55}
 .gc-cl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.gc-cl li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid #EFE8EB;border-radius:12px;font-size:14.5px}.gc-cl i{width:12px;height:12px;border-radius:4px;background:var(--c)}.gc-cl b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gc-cl small{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
-.lg-md.iv-big{width:min(1240px,calc(100vw - 24px));max-width:none;padding:34px clamp(18px,3vw,44px) 30px}.lg-md.iv-big h2{font-size:26px}
+.lg-md.ld.wide.iv-big{width:min(1480px,calc(100vw - 16px));max-width:none;padding:34px clamp(18px,3vw,44px) 30px}.lg-md.iv-big h2{font-size:26px}
 .iv-big .sm-f{gap:18px}.iv-big .sm-row{grid-template-columns:92px minmax(0,1fr)}@media (max-width:760px){.iv-big .sm-row{grid-template-columns:1fr;gap:6px}.iv-big .sm-row.top .sm-l{padding-top:0}}.iv-big .sm-l{font-size:15.5px}.iv-big input,.iv-big select,.iv-big textarea{font-size:15.5px}.iv-big .sm-f select{max-width:320px}
 .rpk{display:flex;flex-direction:column;gap:10px;min-width:0}.rpk>*{flex:none}.pk-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.pk-q{flex:1 1 260px;min-width:0}.pk-n{margin-left:auto;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.pk-n b{color:var(--pri);font-size:15px}
 .pk-f{display:flex;flex-wrap:wrap;gap:6px}.pk-f button{height:32px;padding:0 13px;border-radius:99px;border:1.5px solid #EAE3E5;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#5E5359;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}.pk-f button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}.pk-f button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
@@ -3624,15 +3626,16 @@ function gcalDialog(){ if(!canSee()){ landing(true); return; }
 function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
  const P=projects().filter(p=>p.go==='here'), t0=ymd(today);
  const pjOpts=v=>`<option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${p.name===v?'selected':''}>${esc(pjTag(p))}</option>`).join('')}`;
- const {md,close}=labDlg('일정 보내기',`<div class="lf sm-f sm-pn" id="smInv">
+ const {md,close}=labDlg('일정 보내기',`<div class="lf sm-f sm-pn" id="smInv"><div class="iv-g"><div class="iv-c">
   <label class="sm-row"><span class="sm-l">사업</span><select id="ivP">${pjOpts(tab&&tab!=='-'?tab:'')}</select></label>
   <label class="sm-row"><span class="sm-l">행사명</span><input id="ivT" maxlength="100" placeholder="예: 2026 성과공유회…" autocomplete="off"></label>
   <div class="sm-row"><span class="sm-l">날짜</span><div class="sm-dt"><input id="ivD" type="date" value="${ymdAdd(t0,14)}" aria-label="시작 날짜"><span>~</span><input id="ivE" type="date" aria-label="끝 날짜 (하루면 비워 두기)"><small class="sm-hn">하루 행사면 끝 날짜는 비워 두기</small></div></div>
   <div class="sm-row"><span class="sm-l">시간</span><div class="sm-dt"><input id="ivS" type="time" value="14:00" aria-label="시작 시각"><span>~</span><input id="ivU" type="time" value="17:00" aria-label="끝 시각"></div></div>
   <label class="sm-row"><span class="sm-l">장소</span><input id="ivL" maxlength="120" placeholder="예: 호서대 아산캠퍼스 강석규교육관…" autocomplete="off"></label>
-  <div class="sm-row top"><span class="sm-l">받는 사람</span><div id="ivTo">${PICK_HTML}</div></div>
-  <div class="sm-row"><span class="sm-l">물어볼 것</span><div class="sm-ask"><label><input type="checkbox" id="ivA" checked>참석 여부</label><label><input type="checkbox" id="ivM" checked>식사 여부</label><span class="sm-xq" id="ivX"></span><span class="sm-xa"><input id="ivXi" maxlength="20" placeholder="예: 숙박…" aria-label="물어볼 것 추가" autocomplete="off"><button type="button" class="btn sm" id="ivXb">+ 추가</button></span><span class="sm-l2">회신 마감</span><input id="ivDue" type="date" value="${ymdAdd(t0,10)}" aria-label="회신 마감"></div></div>
-  <label class="sm-row top"><span class="sm-l">덧붙일 말</span><textarea id="ivN" rows="3" maxlength="1500" placeholder="예: 한 해 성과를 함께 나누는 자리입니다…"></textarea></label>
+  <div class="sm-row"><span class="sm-l">물어볼 것</span><div class="sm-ask"><label><input type="checkbox" id="ivA" checked>참석 여부</label><label><input type="checkbox" id="ivM" checked>식사 여부</label><span class="sm-xq" id="ivX"></span><span class="sm-xa"><input id="ivXi" maxlength="20" placeholder="예: 숙박…" aria-label="물어볼 것 추가" autocomplete="off"><button type="button" class="btn sm" id="ivXb">+ 추가</button></span></div></div>
+  <label class="sm-row"><span class="sm-l">회신 마감</span><input id="ivDue" type="date" value="${ymdAdd(t0,10)}" class="iv-due"></label>
+  <label class="sm-row top"><span class="sm-l">덧붙일 말</span><textarea id="ivN" rows="3" maxlength="1500" placeholder="예: 한 해 성과를 함께 나누는 자리입니다…"></textarea></label></div>
+  <div class="iv-c iv-to"><div class="sm-row top"><span class="sm-l">받는 사람</span><div id="ivTo">${PICK_HTML}</div></div></div></div>
   <p class="lf-e" role="alert"></p><div class="lf-a"><button type="button" class="btn" id="ivPv">받는 화면 미리 보기</button><button type="button" class="btn p sm-go" id="ivB">보내기</button></div></div>
 `,{wide:true,cls:'iv-big'});
  /* 두 번 누르기: 첫 번째는 받는 사람 수를 보여 주고, 한 번 더 눌러야 보냄 */
