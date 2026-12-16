@@ -2588,6 +2588,11 @@ body.rv-on{overflow:hidden}
 .rv-ld{text-align:center;color:#7A6B72;padding:30px 0;margin:0}
 @media (max-width:520px){.rv-card{padding:24px 20px;border-radius:20px}.rsv h1{font-size:25px}.rv-q,.rv-in{grid-template-columns:70px minmax(0,1fr)}}
 .dcv-rv{margin-top:12px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--c) 30%,#E5DDE0)}.dcv-rl{margin:0;color:var(--mute);font-size:13.5px}
+.lg-md.ld.sd-big{width:min(820px,calc(100vw - 24px));padding:34px clamp(18px,3vw,44px) 30px}.sd-big h2{font-size:26px}
+.sd-big .lf{gap:18px}.sd-big .lf label{font-size:15px;gap:8px}.sd-big .lf2{gap:16px;align-items:start}.sd-big input,.sd-big select,.sd-big textarea{font-size:16px}.sd-big input:not([type=checkbox]),.sd-big select{min-height:50px}
+.sd-lb{display:flex;align-items:baseline;gap:8px}.sd-lb small{font-size:12.5px;font-weight:600;color:var(--mute)}
+.lf .sc-rp input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:0;flex:none;accent-color:var(--pri)}.sd-big .sc-rp{font-size:15.5px;color:#2A2226;cursor:pointer;width:max-content}
+.sd-big .sc-who{min-height:52px}.sd-big .lf-a .btn{height:50px;padding:0 28px;font-size:16px;font-weight:800;border-radius:14px}
 .sm-xq{display:contents}.lf .sm-xc,.sm-xc{display:inline-flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:4px 4px 4px 10px;border-radius:99px;background:color-mix(in srgb,var(--pri) 7%,#fff);border:1.5px solid color-mix(in srgb,var(--pri) 30%,#EAE3E5);font-size:14.5px;font-weight:700;color:#2A2226;cursor:pointer}
 .sm-xc input{width:18px;height:18px;accent-color:var(--pri);margin:0}.sm-xc button{border:0;background:transparent;width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1;color:#7A6B72;cursor:pointer}.sm-xc button:hover{background:#F1E9EC}
 .sm-xa{display:inline-flex;align-items:center;gap:6px}.sm-xa[hidden]{display:none}.sm-xa input{width:130px;height:36px}.sm-xa .btn{height:36px;font-weight:800}
@@ -3715,12 +3720,12 @@ function schedDialog(s){ if(!canSee()){ landing(true); return; } const isNew=!s|
  const {md,close}=labDlg(isNew?'일정 추가':'일정 수정',`<form class="lf" id="scF" novalidate>
   <label>제목<input id="scN" value="${esc(s.title||'')}" placeholder="예: 월간 정산 회의…" autocomplete="off" maxlength="100" required></label>
   <div class="lf2"><label>구분<select id="scT">${[...SC_T,...(s.type==='지출일'?['지출일']:[])].map(t=>`<option ${(s.type||'일정')===t?'selected':''}>${t}</option>`).join('')}</select></label><label>사업<select id="scP"><option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${cur&&cur.name===p.name?'selected':''}>${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</option>`).join('')}</select></label></div>
-  <div class="lf2"><label>날짜<input id="scD" type="date" value="${esc(s.date||ymd(today))}" required></label><label>끝 날짜<input id="scE2" type="date" value="${esc(s.end||'')}" aria-describedby="scEh"><small class="lf-h" id="scEh">며칠 이어지면 넣기</small></label></div>
-  <label class="sc-rp"><input type="checkbox" id="scR" ${s.rep==='매월'?'checked':''}> 매월 같은 날 반복</label>
+  <div class="lf2"><label>날짜<input id="scD" type="date" value="${esc(s.date||ymd(today))}" required></label><label><span class="sd-lb">끝 날짜<small id="scEh">며칠 이어질 때만</small></span><input id="scE2" type="date" value="${esc(s.end||'')}" aria-describedby="scEh"></label></div>
+  <label class="sc-rp"><input type="checkbox" id="scR" ${s.rep==='매월'?'checked':''}><span>매월 같은 날 반복</span></label>
   <label>장소<input id="scPl" value="${esc(s.place||'')}" placeholder="예: 본관 3층 회의실…" maxlength="120" autocomplete="off"></label>
   <label>참석자<div class="sc-who" id="scW"><input id="scWi" list="scWl" placeholder="이름을 적고 Enter…" autocomplete="off" aria-label="참석자 이름"><datalist id="scWl">${(REQ.people||[]).map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div></label>
   <label>내용<textarea id="scM" rows="3" maxlength="2000" placeholder="준비물, 할 일 같은 자세한 내용…">${esc(s.memo||'')}</textarea></label>
-  <p class="lf-e" id="scE" role="alert"></p><div class="lf-a">${isNew?'':'<button type="button" class="btn" id="scX">삭제</button>'}<button type="submit" class="btn p" id="scB">${isNew?'추가':'저장'}</button></div></form>`);
+  <p class="lf-e" id="scE" role="alert"></p><div class="lf-a">${isNew?'':'<button type="button" class="btn" id="scX">삭제</button>'}<button type="submit" class="btn p" id="scB">${isNew?'추가':'저장'}</button></div></form>`,{cls:'sd-big'});
  setTimeout(()=>$('#scN',md).focus(),60);
  /* 참석자: 이름 알약. Enter · 쉼표로 넣고 ×로 빼기. 연구원 목록은 직원 요청과 같은 목록 */
  let who=String(s.who||'').split(/\s*[,·]\s*/).filter(Boolean); const W=$('#scW',md), WI=$('#scWi',md);
