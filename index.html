@@ -1371,7 +1371,7 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);white-space:normal}.stack td:empty{display:none}.stack td.num{text-align:start}
 }
 /* 컴퓨터의 '애니메이션 효과 끄기'는 배너를 뺀 나머지에만 적용 (배너는 멈춤 버튼으로 끌 수 있음) */
-@media (prefers-reduced-motion:reduce){body :not(.hero):not(.hero *):not(.ticker):not(.ticker *):not(.quick):not(.quick *):not(.rail):not(.rail *):not(.railtog):not(.railtog *):not(.fguide):not(.fguide *):not(.cd):not(.cd *):not(.rolepick):not(.rolepick *):not(.as):not(.as *):not(.pgv):not(.pgv *):not(.pgd):not(.pgd *):not(.apv):not(.apv *):not(.nav-grp):not(.nav-grp *):not(.lg-mw):not(.lg-mw *):not(.mp-tabs):not(.mp-tabs *):not(.adm-b):not(.adm-b *):not(.lp):not(.lp *):not(.clv):not(.clv *):not(.cdv):not(.cdv *):not(.lab-k):not(.lab-k *):not(.lq):not(.lq *):not(.og):not(.og *):not(.ovg):not(.ovg *):not(.bel):not(.bel *):not(#splash):not(#splash *):not(#ldBar){transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){body :not(.bc-tabs):not(.bc-tabs *):not(.hero):not(.hero *):not(.ticker):not(.ticker *):not(.quick):not(.quick *):not(.rail):not(.rail *):not(.railtog):not(.railtog *):not(.fguide):not(.fguide *):not(.cd):not(.cd *):not(.rolepick):not(.rolepick *):not(.as):not(.as *):not(.pgv):not(.pgv *):not(.pgd):not(.pgd *):not(.apv):not(.apv *):not(.nav-grp):not(.nav-grp *):not(.lg-mw):not(.lg-mw *):not(.mp-tabs):not(.mp-tabs *):not(.adm-b):not(.adm-b *):not(.lp):not(.lp *):not(.clv):not(.clv *):not(.cdv):not(.cdv *):not(.lab-k):not(.lab-k *):not(.lq):not(.lq *):not(.og):not(.og *):not(.ovg):not(.ovg *):not(.bel):not(.bel *):not(#splash):not(#splash *):not(#ldBar){transition:none!important;animation:none!important}}
 /* ───────── 프로그램 소개 · 강사 신청 ───────── */
 .pgv-tb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 16px}
 .pgv-tb .chips button{display:inline-flex;align-items:center;gap:7px}
@@ -2579,8 +2579,10 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 .bc-f select{height:36px;padding:0 30px 0 12px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700}
 .bc-tw{overflow-x:auto;scrollbar-width:none;margin:2px 0 14px;padding:2px}.bc-tw::-webkit-scrollbar{display:none}
 .bc-tabs{position:relative;display:flex;gap:2px;width:max-content;padding:6px;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(60,40,50,.08),0 0 0 1px #F0E9EB}
-.bc-hl{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;transition:transform .35s cubic-bezier(.23,1,.32,1),width .35s cubic-bezier(.23,1,.32,1),background-color .25s ease}
-.bc-tb2{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:14.5px;font-weight:800;color:#6B6168;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .25s ease}
+.bc-tabs{--spring:cubic-bezier(.34,1.56,.64,1)}
+@supports (transition-timing-function:linear(0,1)){.bc-tabs{--spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077 20.4%,1.121,1.149 24.3%,1.159,1.163 27.6%,1.154,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}}
+.bc-hl{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;transition:transform .6s var(--spring),width .6s var(--spring),background-color .25s ease}
+.bc-tb2{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:14.5px;font-weight:800;color:#6B6168;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .25s ease,transform .5s var(--spring)}.bc-tb2:active{transform:scale(.94);transition-duration:.1s}
 .bc-tb2 small{font-size:12px;font-weight:700;margin-left:6px;opacity:.6}.bc-tb2[aria-selected=true]{color:var(--fg)}.bc-tb2:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 #bCal .bc-c{align-items:stretch;justify-content:flex-start;padding:6px 6px 0}
 .bc-dh{display:flex;align-items:center;gap:4px;height:26px;min-width:0}
@@ -3354,8 +3356,9 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
   if(!tabs.some(x=>x[0]===BC_PJ)) BC_PJ='';
   T.innerHTML='<span class="bc-hl" aria-hidden="true"></span>'+tabs.map(([k,l,bg,fg])=>`<button type="button" role="tab" class="bc-tb2" data-t="${esc(k)}" style="--bg:${bg};--fg:${fg}" aria-selected="${k===BC_PJ}">${esc(l)}<small class="num">${R.filter(s=>inTab(s,k)).length}</small></button>`).join('');
   const hl=$('.bc-hl',T), mv=b=>{ hl.style.width=b.offsetWidth+'px'; hl.style.transform=`translateX(${b.offsetLeft}px)`; hl.style.background=b.style.getPropertyValue('--bg'); };
+  const pop=b=>b.animate([{transform:'scale(1)'},{transform:'scale(1.08)',offset:.35},{transform:'scale(.98)',offset:.7},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
   const cur=T.querySelector('[aria-selected=true]'); if(cur) requestAnimationFrame(()=>{ hl.style.transition='none'; mv(cur); requestAnimationFrame(()=>hl.style.transition=''); });
-  T.querySelectorAll('.bc-tb2').forEach(b=>b.onclick=()=>{ if(BC_PJ===b.dataset.t) return; BC_PJ=b.dataset.t; T.querySelectorAll('.bc-tb2').forEach(x=>x.setAttribute('aria-selected',String(x===b))); mv(b); drawM(); drawL(); }); };
+  T.querySelectorAll('.bc-tb2').forEach(b=>b.onclick=()=>{ if(BC_PJ===b.dataset.t) return; BC_PJ=b.dataset.t; T.querySelectorAll('.bc-tb2').forEach(x=>x.setAttribute('aria-selected',String(x===b))); mv(b); pop(b); drawM(); drawL(); }); };
  const lbl=s=>{ const p=pjOfSched(s); return p?`<span class="bc-pj" style="--c:${p.c}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</span>`:''; };
  let S=[], by={};
  const build=(from,to)=>{ S=all(); by={}; S.forEach((s,si)=>schedOcc(s,from,to).forEach(o=>{ const n=dayDiff(o.s,o.e); for(let k=0;k<=n;k++){ const d=ymdAdd(o.s,k); if(d<from||d>to) continue; (by[d] ||= []).push({s,si,pos:n?(k===0?'bs':k===n?'be':'bm'):'',occ:o}); } }));
