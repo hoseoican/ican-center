@@ -2602,7 +2602,7 @@ body.rv-on{overflow:hidden}
 .gc-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#C9BFC4}.gc-st.on .gc-dot{background:#2E8A3E;box-shadow:0 0 0 4px #E3F2E5}.gc-dot.off{background:#C8303D;box-shadow:0 0 0 4px #FBE3E6}
 .gc-how{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;gap:10px}.gc-how li{counter-increment:g;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-items:start}.gc-how li::before{content:counter(g);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--pri) 10%,#fff);color:var(--pri);font-weight:900;font-size:14px}
 .gc-how b{font-size:15px;font-weight:800}.gc-how span{font-size:14px;color:#5E5359;line-height:1.55}.gc-note{margin:0;padding:12px 14px;border-radius:12px;background:#FFF8E6;color:#6E4E0A;font-size:13.5px;line-height:1.55}
-#gcOpen[aria-disabled=true]{opacity:.5;pointer-events:none}
+.gc-cl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.gc-cl li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid #EFE8EB;border-radius:12px;font-size:14.5px}.gc-cl i{width:12px;height:12px;border-radius:4px;background:var(--c)}.gc-cl b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gc-cl small{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
 .bcal .hd{align-items:center}
 .bc-acts{display:flex;gap:10px;align-items:center}.bc-acts .btn{height:46px;padding:0 20px;font-size:15.5px;font-weight:800;border-radius:14px;gap:8px;transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .2s ease,background-color .2s ease}.bc-acts .btn .i{width:18px;height:18px}.bc-acts .btn:active{transform:scale(.97)}.bc-acts .btn:focus-visible{outline:2px solid var(--pri);outline-offset:2px}.bcal .hd .sp{flex:1}.bcal .hd .btn{margin-left:0}
 .bc-w{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,22vw,400px);gap:24px;align-items:start}
@@ -3542,27 +3542,33 @@ function pplPicker(root,onChange){ const sel=new Set(), extra=[], PP=$('.sm-pp',
  mailPplLoad().then(draw).catch(e=>{ PP.innerHTML=`<span class="sm-ld">${e.message==='OLD'?'시트 코드를 새 버전으로 배포해야 명단을 불러올 수 있어요':'명단을 불러오지 못했어요'}</span>`; });
  return {flush:add, names:()=>[...sel], extra:()=>[...extra], n:()=>sel.size+extra.length}; }
 const PICK_HTML=`<div class="sm-to"><div class="sm-pp"><span class="sm-ld">명단을 불러오는 중…</span></div><div class="sm-ex"><input class="sm-ei" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="명단에 없는 주소를 적고 Enter… (예: name@hoseo.edu)" aria-label="메일 주소 더하기"></div></div>`;
-/* ── 구글 캘린더 연결: 사업 현황 센터 일정을 「AI·SW교육센터 일정」 구글 캘린더로 보냄(한쪽 방향). 연결 · 구독 주소 · 모두 다시 보내기 ── */
+/* ── 구글 캘린더: 일정을 「센터 공통」 + 사업단별 구글 캘린더로 보냄(한쪽 방향). 공유는 시트 「연구원」 탭(이메일 · 사업)대로 「공유 맞추기」 ── */
 function gcalDialog(){ if(!canSee()){ landing(true); return; }
- const {md,close}=labDlg('구글 캘린더',`<div class="gc">
+ const adm=myAll();
+ const {md}=labDlg('구글 캘린더',`<div class="gc">
   <div class="gc-st" id="gcS" aria-live="polite"><span class="gc-dot"></span><div><b>연결 상태를 확인하는 중…</b></div></div>
-  <ol class="gc-how"><li><b>저절로 반영</b><span>여기서 일정을 추가 · 수정 · 삭제하거나 행사 안내를 보내면 구글 캘린더에도 똑같이 들어가요. 행사 회신 현황은 일정 설명에 적혀요.</span></li>
-   <li><b>내 휴대폰에서 보기</b><span>아래 「구글 캘린더에서 열기」를 눌러 캘린더를 추가해요. 휴대폰 구글 캘린더 앱에도 같이 떠요.</span></li>
-   <li><b>직원에게 보이게</b><span>구글 캘린더 → 「${esc('AI·SW교육센터 일정')}」 설정 → 「특정 사용자와 공유」에 직원 메일을 넣어 주세요.</span></li></ol>
+  <ul class="gc-cl" id="gcL"></ul>
+  <ol class="gc-how"><li><b>일정마다 받는 캘린더</b><span>일정의 「사업」이 센터 공통이면 공통 캘린더로, 사업단이면 그 사업단 캘린더로 들어가요. 운영센터에서 받은 일정은 그 사업단 캘린더로 가요.</span></li>
+   <li><b>누가 볼지는 시트에서</b><span>「연구원」 탭에 이메일을 적고 「사업」 칸을 비우거나 「전체」면 모든 캘린더, 「소외지역형」처럼 적으면 센터 공통과 그 사업단 캘린더만 공유해요.</span></li>
+   <li><b>공유 맞추기</b><span>시트를 고친 뒤 아래 「공유 맞추기」를 누르면 새로 넣은 사람은 공유 메일을 받고, 빠진 사람은 공유가 꺼져요.</span></li></ol>
   <p class="gc-note">지출일 · 법인카드 결제일은 보내지 않아요. 구글 캘린더에서 고친 내용은 여기로 돌아오지 않으니, 고칠 때는 여기서 고쳐 주세요.</p>
   <p class="lf-e" id="gcE" role="alert"></p>
-  <div class="lf-a"><button type="button" class="btn" id="gcAll" ${myAll()?'':'hidden'}>모든 일정 다시 보내기</button><a class="btn p" id="gcOpen" target="_blank" rel="noopener" href="https://calendar.google.com/" aria-disabled="true">구글 캘린더에서 열기</a></div></div>`);
- const S=$('#gcS',md), E=$('#gcE',md), O=$('#gcOpen',md), A=$('#gcAll',md);
- const show=(d,msg)=>{ S.classList.add('on'); S.innerHTML=`<span class="gc-dot"></span><div><b>연결됨 · ${esc(d.name)}</b><small>${esc(msg)}</small></div>`; O.href=d.url; O.removeAttribute('aria-disabled'); };
- const call=async all=>{ if(!CONFIG.API_URL){ await new Promise(r=>setTimeout(r,500)); return {ok:true,data:{name:'AI·SW교육센터 일정',url:'https://calendar.google.com/',sent:all?D.schedule.filter(s=>s.type!=='지출일').length:0,demo:true}}; }
-  return apiPost({action:'calInfo',token:(AUTH.u||{}).token||'',pj:pjCur().p.name,item:{all}},HUB.api||CONFIG.API_URL); };
- const err=j=>j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포하고, 배포할 때 캘린더 권한을 허용해 주세요':(j&&j.error)||'연결하지 못했어요';
- (async()=>{ try{ const j=await call(false); if(j&&j.ok) show(j.data,j.data.demo?'예시 데이터라 실제 캘린더는 만들지 않았어요':j.data.sent?`처음 연결해서 일정 ${j.data.sent}건을 보냈어요`:'일정을 바꾸면 바로 반영돼요'); else { S.innerHTML=`<span class="gc-dot off"></span><div><b>연결하지 못했어요</b><small>${esc(err(j))}</small></div>`; } }
-  catch(e){ S.innerHTML='<span class="gc-dot off"></span><div><b>시트 서버에 연결하지 못했어요</b><small>잠시 뒤 다시 열어 주세요</small></div>'; } })();
- A.onclick=async()=>{ if(A.dataset.sure!=='1'){ A.dataset.sure='1'; A.textContent='한 번 더 누르면 모두 다시 보내요'; A.classList.add('sure'); return; }
-  A.disabled=true; A.textContent='보내는 중…'; E.textContent='';
-  try{ const j=await call(true); if(j&&j.ok){ show(j.data,`일정 ${j.data.sent}건을 다시 보냈어요`); toast(`구글 캘린더로 일정 ${j.data.sent}건을 다시 보냈어요`); } else E.textContent=err(j); }catch(e){ E.textContent='시트 서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요'; }
-  A.disabled=false; A.dataset.sure=''; A.classList.remove('sure'); A.textContent='모든 일정 다시 보내기'; }; }
+  ${adm?'<div class="lf-a"><button type="button" class="btn" id="gcAll">모든 일정 다시 보내기</button><button type="button" class="btn p" id="gcSh">공유 맞추기</button></div>':''}</div>`,{wide:true});
+ const S=$('#gcS',md), L=$('#gcL',md), E=$('#gcE',md);
+ const draw=(d,msg)=>{ S.classList.add('on'); S.innerHTML=`<span class="gc-dot"></span><div><b>연결됨 · 캘린더 ${d.list.length}개</b><small>${esc(msg)}</small></div>`;
+  L.innerHTML=d.list.map((c,i)=>`<li><i style="--c:${i?(projects().find(p=>pjTag(p)===c.name)||{}).c||'#4A78C8':'#8A93A6'}"></i><b>${esc(c.name)}</b><small>${c.shared?`${c.shared}명에게 공유 중`:'공유 전'}</small>${c.url?`<a class="btn sm" href="${esc(c.url)}" target="_blank" rel="noopener">열기</a>`:''}</li>`).join(''); };
+ const call=async item=>{ if(!CONFIG.API_URL){ await new Promise(r=>setTimeout(r,500)); const list=[{name:'센터 공통',url:'https://calendar.google.com/',shared:item.share?4:0},...projects().filter(p=>p.go==='here').map(p=>({name:pjTag(p),url:'https://calendar.google.com/',shared:item.share?2:0}))];
+   return {ok:true,data:{list,sent:item.all?D.schedule.filter(s=>s.type!=='지출일').length:0,share:item.share?{ok:true,add:6,del:0,fail:[]}:null,demo:true}}; }
+  return apiPost({action:'calInfo',token:(AUTH.u||{}).token||'',pj:pjCur().p.name,item},HUB.api||CONFIG.API_URL); };
+ const err=j=>j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포하고, 배포할 때 캘린더 권한을 허용해 주세요':j&&j.error==='NO_API'?'appsscript.json 을 새 파일로 바꿔 Google Calendar API 를 켠 뒤 다시 배포해 주세요':(j&&j.error)||'연결하지 못했어요';
+ const fail=m=>{ S.classList.remove('on'); S.innerHTML=`<span class="gc-dot off"></span><div><b>연결하지 못했어요</b><small>${esc(m)}</small></div>`; };
+ (async()=>{ try{ const j=await call({}); if(j&&j.ok) draw(j.data,j.data.demo?'예시 데이터라 실제 캘린더는 만들지 않았어요':j.data.sent?`처음 연결해서 일정 ${j.data.sent}건을 보냈어요`:'일정을 바꾸면 바로 반영돼요'); else fail(err(j)); }catch(e){ fail('시트 서버에 연결하지 못했어요. 잠시 뒤 다시 열어 주세요'); } })();
+ const act=(B,lab,sure,item,ok)=>{ if(!B) return; B.onclick=async()=>{ if(B.dataset.sure!=='1'){ B.dataset.sure='1'; B.textContent=sure; B.classList.add('sure'); return; }
+  B.disabled=true; B.textContent=item.share?'맞추는 중…':'보내는 중…'; E.textContent='';
+  try{ const j=await call(item); if(j&&j.ok){ const m=ok(j.data); draw(j.data,m); toast(m); } else E.textContent=err(j); }catch(e){ E.textContent='시트 서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요'; }
+  B.disabled=false; B.dataset.sure=''; B.classList.remove('sure'); B.textContent=lab; }; };
+ act($('#gcAll',md),'모든 일정 다시 보내기','한 번 더 누르면 모두 다시 보내요',{all:true},d=>`구글 캘린더로 일정 ${d.sent}건을 다시 보냈어요`);
+ act($('#gcSh',md),'공유 맞추기','한 번 더 누르면 시트대로 공유해요',{share:true},d=>{ const s=d.share||{}; return `공유 ${s.add||0}건 추가 · ${s.del||0}건 해제${(s.fail||[]).length?` · 실패 ${s.fail.length}명(${s.fail.slice(0,3).join(', ')}${s.fail.length>3?' 외':''})`:''}`; }); }
 function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
  const P=projects().filter(p=>p.go==='here'), t0=ymd(today);
  const pjOpts=v=>`<option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${p.name===v?'selected':''}>${esc(pjTag(p))}</option>`).join('')}`;
