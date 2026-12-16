@@ -2227,6 +2227,10 @@ a.pc:focus-visible{outline:3px solid #3B6FE0;outline-offset:3px}
 .oc-f{display:flex;align-items:center;gap:10px;margin-top:12px}.oc-f small{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
 .oc-st{display:inline-flex;gap:6px}.oc-st button{width:40px;height:40px;border-radius:12px;border:0;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:20px;font-weight:700;color:var(--ink);cursor:pointer}.oc-st button:active{transform:scale(.94)}
 /* 센터 전체 */
+.nt-new{margin-left:auto}.nt-pj{background:#EEF1F6;color:#44506A}.nt-ed{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:10px 0 0;font-size:12.5px;color:var(--mute)}
+.nt-imp{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-weight:700}.nt-imp input{width:18px!important;height:18px;min-height:0!important;padding:0!important;accent-color:#C8303D}
+.nt-pv{padding:12px 14px;border-radius:12px;background:#FBF7F7;border:1px dashed var(--line);font-size:14px;line-height:1.6;white-space:pre-wrap}.nt-pv>b{display:block;margin-bottom:6px}
+.lf-a .nt-del.cf{background:var(--pri);color:#fff}
 .rq{padding-top:14px}.rq-fl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .rq-ch{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
 .rq-ch:active{transform:scale(.97)}.rq-ch.on{background:light-dark(#F6E7E8,#3a2226);color:light-dark(#6E1215,#F3C9CC);border-color:light-dark(#E7B8BB,#6b3a3e)}.rq-ch:focus-visible,.rq-row:focus-visible{outline:2px solid #89171A;outline-offset:2px}.rq-dv{width:1px;height:20px;background:var(--line);margin:0 4px}
@@ -3233,12 +3237,12 @@ VIEWS.home = el => {
  ${bigCalHTML()}
  <div class="grid hm2">
   <section class="card nc" id="notices">
-   <div class="hd"><span class="bell mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#gbell"/></svg></span><h2>공지사항</h2><span class="pill">${D.notices.length}건</span></div>
+   <div class="hd"><span class="bell mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#gbell"/></svg></span><h2>공지사항</h2><span class="pill">${D.notices.length}건</span>${canSee()?'<button type="button" class="btn sm nt-new" id="ntNew">공지 쓰기</button>':''}</div>
    <ul class="nlist" id="nlist">${[...D.notices].map((n,i)=>({n,i})).sort((a,b)=>(b.n.important==='Y')-(a.n.important==='Y')||String(b.n.date).localeCompare(a.n.date)).map(({n,i},j)=>{const d=new Date(n.date); const fresh=dday(n.date)>=-3; return `<li class="${n.important==='Y'?'imp':''} ${i===openNotice?'open':''} ${j>=NOTICE_SHOW&&i!==openNotice?'extra':''}">
     <button class="nrow" data-n="${i}" aria-expanded="${i===openNotice}"><span class="ndate"><b>${isNaN(d)?'':(d.getMonth()+1)+'월'}</b><i>${isNaN(d)?'':d.getDate()}</i></span>
-     <span class="nt">${n.important==='Y'?'<span class="pill red"><i class="pulse"></i>중요</span>':''}${fresh?'<span class="pill yel">NEW</span>':''}<span class="ntt">${markText(n.title)}</span></span>
+     <span class="nt">${n.important==='Y'?'<span class="pill red"><i class="pulse"></i>중요</span>':''}${fresh?'<span class="pill yel">NEW</span>':''}${n.pj?`<span class="pill nt-pj">${esc(ntPjName(n.pj))}</span>`:''}<span class="ntt">${markText(n.title)}</span></span>
      <svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-    ${n.body?`<div class="nbody2"><div>${markText(n.body)}</div></div>`:''}</li>`}).join('') || '<li class="empty">공지가 없습니다</li>'}</ul>
+    ${n.body||canSee()?`<div class="nbody2"><div>${n.body?markText(n.body):''}${canSee()?`<p class="nt-ed">${n.by?`<span>${esc(n.by)}</span>`:''}<button type="button" class="btn sm" data-ned="${i}">수정</button></p>`:''}</div></div>`:''}</li>`}).join('') || '<li class="empty">공지가 없습니다</li>'}</ul>
    ${D.notices.length>NOTICE_SHOW?`<button class="nmore" id="nmore" aria-expanded="false"><span>공지 ${D.notices.length-NOTICE_SHOW}건 더보기</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`:''}
   </section>
   ${canSee()?`<section class="card rq-home" id="rqHome" aria-busy="true"><div class="hd"><h2>직원 요청</h2><span class="pill" id="rqHn">…</span><a class="more" href="#reqs" data-go="reqs">전체 보기</a></div><ul class="rq-hl" id="rqHl"><li class="empty">불러오는 중…</li></ul></section>`:''}
@@ -3246,6 +3250,7 @@ VIEWS.home = el => {
  reqHomeFill();
  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ const li=b.closest('li'); if(!li.querySelector('.nbody2')) return; const o=li.classList.toggle('open'); b.setAttribute('aria-expanded',o); });
  initBigCal();
+ const nn=$('#ntNew'); if(nn) nn.onclick=()=>noticeDialog(null); document.querySelectorAll('[data-ned]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); noticeDialog(+b.dataset.ned); });
  const nm=$('#nmore'); if(nm) nm.onclick=()=>{ const o=$('#nlist').classList.toggle('all'); nm.setAttribute('aria-expanded',o); nm.querySelector('span').textContent = o ? '접기' : `공지 ${D.notices.length-NOTICE_SHOW}건 더보기`; };
  if(openNotice>=0) setTimeout(()=>$('#notices').scrollIntoView({behavior:'smooth',block:'center'}),50);
  initHero();
@@ -5585,6 +5590,31 @@ VIEWS.overview = async el => {
 };
 
 
+/* ═════════ 공지 쓰기 · 수정 · 삭제 (로그인한 연구원). 시트 「공지」 탭: 날짜 · 제목 · 내용 · 중요(Y) · 사업 · 작성자 ═════════ */
+const ntPjName=n=>{ const p=projects().find(x=>x.name===n); return p?((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name)):n; };
+async function noticeApi(action,item){
+ if(!HUB.api){ const L=[...D.notices]; if(action==='noticeDel') L.splice(item.i,1); else if(item.i!=null) L[item.i]={...L[item.i],...item}; else L.unshift({...item,by:(AUTH.u||{}).name||''}); return L; }
+ try{ const j=await apiPost({action,token:(AUTH.u||{}).token||'',pj:pjCur().p.name,item},HUB.api); if(j&&j.ok) return j.data||[];
+  return {err:j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 공지를 쓸 수 있어요':j&&j.error==='NEED_LOGIN'?'로그인이 끝났어요. 다시 로그인해 주세요':((j&&j.error)||'저장하지 못했어요')}; }
+ catch(e){ return {err:'시트 서버에 연결하지 못했어요'}; } }
+function noticeDialog(i){ const n=i!=null?D.notices[i]:null, isNew=!n, P=projects().filter(p=>p.go!=='ended'), x=n||{date:ymd(today),title:'',body:'',important:'',pj:''};
+ const {md,close}=labDlg(isNew?'공지 쓰기':'공지 수정',`<form class="lf" id="ntF" novalidate>
+  <div class="lf2"><label>대상<select id="ntP"><option value="">센터 전체</option>${P.map(p=>`<option value="${esc(p.name)}" ${x.pj===p.name?'selected':''}>${esc(ntPjName(p.name))}</option>`).join('')}</select></label><label>날짜<input type="date" id="ntD" value="${esc(x.date||ymd(today))}" required></label></div>
+  <label>제목<input id="ntT" value="${esc(x.title)}" maxlength="120" placeholder="예: 12월 지출 마감 안내…" autocomplete="off" required></label>
+  <label>내용<textarea id="ntB" rows="7" maxlength="5000" placeholder="[대괄호]는 굵은 밑줄, {중괄호}는 파란 강조로 보여요…">${esc(x.body)}</textarea></label>
+  <label class="nt-imp"><input type="checkbox" id="ntI" ${x.important==='Y'?'checked':''}><span>중요 공지로 맨 위에 고정</span></label>
+  <div class="nt-pv" id="ntV" hidden></div>
+  <p class="lf-e" id="ntE" role="alert"></p>
+  <div class="lf-a">${isNew?'':'<button type="button" class="btn sm nt-del" id="ntX">삭제</button><span class="sp"></span>'}<button type="button" class="btn" id="ntPv">미리 보기</button><button type="submit" class="btn p" id="ntS">${isNew?'등록':'저장'}</button></div></form>`);
+ const val=()=>({date:$('#ntD',md).value,title:$('#ntT',md).value.trim(),body:$('#ntB',md).value.trim(),important:$('#ntI',md).checked?'Y':'',pj:$('#ntP',md).value});
+ const done=L=>{ if(L&&L.err){ $('#ntE',md).textContent=L.err; return false; } D={...D,notices:L}; if(HUB.pub) HUB.pub.notices=L; close(); render(); return true; };
+ $('#ntPv',md).onclick=()=>{ const v=val(), b=$('#ntV',md); b.hidden=!b.hidden||false; b.innerHTML=`<b>${markText(v.title||'(제목 없음)')}</b><div>${markText(v.body)}</div>`; $('#ntPv',md).textContent=b.hidden?'미리 보기':'미리 보기 닫기'; };
+ $('#ntF',md).onsubmit=async e=>{ e.preventDefault(); const v=val(); if(!v.title){ $('#ntE',md).textContent='제목을 적어 주세요'; $('#ntT',md).focus(); return; } if(!v.date){ $('#ntE',md).textContent='날짜를 골라 주세요'; return; }
+  const b=$('#ntS',md); b.disabled=true; b.textContent='저장 중…'; const L=await noticeApi('noticeSave',{...v,row:n&&n.row||0,old:n?n.title:'',i:isNew?null:i});
+  if(done(L)) toast(isNew?'공지를 등록했어요':'공지를 고쳤어요'); else { b.disabled=false; b.textContent=isNew?'등록':'저장'; } };
+ const xb=$('#ntX',md); if(xb) xb.onclick=async()=>{ if(xb.dataset.sure!=='1'){ xb.dataset.sure='1'; xb.classList.add('cf'); xb.textContent='한 번 더 누르면 지워요'; setTimeout(()=>{ if(xb.isConnected&&xb.dataset.sure==='1'){ xb.dataset.sure=''; xb.classList.remove('cf'); xb.textContent='삭제'; } },4000); return; }
+  xb.disabled=true; xb.textContent='지우는 중…'; const L=await noticeApi('noticeDel',{row:n.row||0,old:n.title,i}); if(done(L)) toast('공지를 지웠어요'); else { xb.disabled=false; xb.dataset.sure=''; xb.classList.remove('cf'); xb.textContent='삭제'; } };
+}
 /* ═════════ 직원 요청 게시판 · 로그인한 연구원끼리 요청을 남기고 답글 · 상태(접수 → 처리 중 → 완료)로 처리 ═════════
    서버: reqList · reqSave · reqReply · reqStatus · reqDel (현황 센터 시트 「직원 요청」 탭). 미리보기는 이 화면 안에서만 */
 const REQ_KIND=['시스템 개선','업무 협조','기타'], REQ_ST=['접수','처리 중','완료'], REQ_STC={'접수':'s1','처리 중':'s2','완료':'s3'};
