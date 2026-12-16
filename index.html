@@ -1979,7 +1979,7 @@ body.lp-on{overflow:hidden}
 .lp .lp-art.nowx .lp-h{color:#24324F;text-shadow:none;font-size:clamp(30px,3.4vw,50px)}.lp .lp-art.nowx .lp-h em{color:#3B6FE0}
 .lp .lp-art.nowx .lp-logo2{filter:none}
 .pc-lead{margin:10px 0 26px;font-size:16.5px;font-weight:700;color:#5B6A8A}
-.lp:has(.nowx){grid-template-columns:minmax(0,1.55fr) minmax(400px,.85fr)}
+.lp:has(.nowx){grid-template-columns:minmax(0,1.4fr) minmax(520px,1fr)}
 .pc-g{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:18px}
 .pc{--bg:color-mix(in srgb,var(--c) 16%,#fff);--t:color-mix(in srgb,var(--c) 62%,#1D2B53);position:relative;display:flex;flex-direction:column;padding:11px 11px 14px;border-radius:26px;background:#FBF6EC;color:var(--t);text-decoration:none;overflow:hidden;box-shadow:0 12px 26px rgba(40,50,90,.13),inset 0 -3px 0 rgba(0,0,0,.05);transition:transform .2s ease}
 .pc-art{position:relative;display:block;height:clamp(170px,26vh,250px);border-radius:19px;overflow:hidden;background:var(--bg)}
@@ -2015,6 +2015,10 @@ a.pc:focus-visible{outline:3px solid #3B6FE0;outline-offset:3px}
 .lp .lc2 .lg-f .lc-in input{padding-left:56px!important;border-radius:999px;min-height:50px;background-image:none!important;background-color:#F1F4FA}.lp .lc2 .lg-f .lc-in input:focus{background-color:#fff}
 @media (max-width:900px){.lp .lp-side{margin-top:0;padding-top:8px}.lc2{margin-top:96px}}
 .lc{position:relative}
+.lp .lc2{width:min(540px,100%);padding:66px 44px 34px}.lp .lc2 h2{font-size:34px}.lp .lc2 .lp-lead{font-size:16.5px}.lp .lc2 .lc-info{font-size:15.5px;padding:16px 18px}
+.lp .lc2 .lg-f label,.lp .lc2 .lg-f .lb{font-size:16px}.lp .lc2 .lg-f .lc-in input{min-height:60px;font-size:17px}.lp .lc2 .lc-ic{transform:scale(1.12)}
+.lp .lc2 .lg-f .btn.p.lc-go{height:62px;font-size:18px}.lp .lc2 .lp-adm{min-height:52px;font-size:16px}.lp .lc2 .lp-guest{font-size:15.5px}
+@media (max-width:900px){.lp .lc2{padding:60px 24px 28px}.lp .lc2 h2{font-size:28px}}
 .lc-bot{position:absolute;left:-118px;bottom:26px;width:150px;z-index:2;pointer-events:none}
 .lc-bot .aib{display:block;width:100%;height:auto;animation:lpB 4s ease-in-out infinite;filter:drop-shadow(0 14px 22px rgba(29,43,83,.18))}
 .lc-mark{background:#EEF3FE;box-shadow:none;overflow:hidden}.lc-mark svg{margin-top:6px}
@@ -2559,10 +2563,6 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 .sm-f{display:grid;gap:16px}.sm-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}.sm-row.top{align-items:start}.sm-row.top .sm-l{padding-top:10px}
 .sm-l{font-size:14px;font-weight:800;color:#4A4046}
 .sm-f select{max-width:260px}
-.sm-to{display:grid;gap:10px;min-width:0}.sm-pp{display:flex;flex-wrap:wrap;gap:8px}.sm-ld{color:var(--mute);font-size:13.5px;padding:8px 0}
-.lf .sm-pc,.sm-pc{display:inline-flex;flex-direction:row;margin:0;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:99px;border:1.5px solid #EAE3E5;background:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}.sm-pc:active{transform:scale(.97)}
-.sm-pc input{position:absolute;opacity:0;width:1px;height:1px}.sm-pc i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#EEE8EA;color:#5E5359;font-style:normal;font-size:12px;transition:background-color .2s ease,color .2s ease}.sm-pc small{color:var(--mute);font-size:12px;font-weight:600}.sm-pc em{font-style:normal;font-size:11.5px;color:#B3261E;font-weight:700}
-.sm-pc:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,#fff)}.sm-pc:has(input:checked) i{background:var(--pri);color:#fff}.sm-pc:has(input:focus-visible){outline:2px solid var(--pri);outline-offset:2px}.sm-pc.no{opacity:.55;cursor:not-allowed}
 .sm-ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border:1.5px solid #EAE3E5;border-radius:14px;background:#fff}.sm-ex:focus-within{border-color:var(--pri)}.sm-ex input{flex:1;min-width:220px;border:0!important;outline:0;box-shadow:none!important;height:34px;padding:0 6px!important;background:transparent}
 .sm-ec{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:99px;background:#F4F1F2;font-size:13px;font-weight:700}.sm-ec button{border:0;background:transparent;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;color:#6B5B62}.sm-ec button:hover{background:#E6DFE2}
 @media (max-width:640px){.sm-row{grid-template-columns:1fr}}
@@ -2603,6 +2603,16 @@ body.rv-on{overflow:hidden}
 .gc-how{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;gap:10px}.gc-how li{counter-increment:g;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-items:start}.gc-how li::before{content:counter(g);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--pri) 10%,#fff);color:var(--pri);font-weight:900;font-size:14px}
 .gc-how b{font-size:15px;font-weight:800}.gc-how span{font-size:14px;color:#5E5359;line-height:1.55}.gc-note{margin:0;padding:12px 14px;border-radius:12px;background:#FFF8E6;color:#6E4E0A;font-size:13.5px;line-height:1.55}
 .gc-cl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.gc-cl li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid #EFE8EB;border-radius:12px;font-size:14.5px}.gc-cl i{width:12px;height:12px;border-radius:4px;background:var(--c)}.gc-cl b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gc-cl small{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.lg-md.iv-big{width:min(1100px,calc(100vw - 40px));max-width:none;padding:34px 40px 30px}.lg-md.iv-big h2{font-size:26px}
+.iv-big .sm-f{gap:18px}.iv-big .sm-row{grid-template-columns:100px minmax(0,1fr)}.iv-big .sm-l{font-size:15.5px}.iv-big input,.iv-big select,.iv-big textarea{font-size:15.5px}.iv-big .sm-f select{max-width:320px}
+.pk{display:grid;gap:10px;min-width:0}.pk-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.pk-q{flex:1 1 260px;min-width:0}.pk-n{margin-left:auto;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.pk-n b{color:var(--pri);font-size:15px}
+.pk-f{display:flex;flex-wrap:wrap;gap:6px}.pk-f button{height:32px;padding:0 13px;border-radius:99px;border:1.5px solid #EAE3E5;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#5E5359;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}.pk-f button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}.pk-f button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.pk-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;max-height:268px;overflow:auto;overscroll-behavior:contain;padding:8px;border:1.5px solid #EFE8EB;border-radius:16px;background:#FCFAFB}
+.lf .pk-r,.pk-r{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;margin:0;padding:8px 10px;border-radius:12px;border:1.5px solid transparent;background:#fff;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}.pk-r:active{transform:scale(.98)}
+.pk-r input{position:absolute;opacity:0;width:1px;height:1px}.pk-r i{grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#EEE8EA;color:#5E5359;font-style:normal;font-size:13px;font-weight:800;transition:background-color .2s ease,color .2s ease}
+.pk-t{display:flex;align-items:baseline;gap:6px;min-width:0}.pk-t b{font-size:15px;font-weight:800;white-space:nowrap}.pk-t small{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-m{grid-column:2;font-style:normal;font-size:12px;color:#8A7F84;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-m.no{color:#B3261E;font-weight:700}
+.pk-r:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 6%,#fff)}.pk-r:has(input:checked) i{background:var(--pri);color:#fff}.pk-r:has(input:focus-visible){outline:2px solid var(--pri);outline-offset:2px}.pk-r.no{opacity:.55;cursor:not-allowed}
+.pk-e{grid-column:1/-1;margin:0;padding:18px 0;text-align:center;color:var(--mute);font-size:14px}
 .bcal .hd{align-items:center}
 .bc-acts{display:flex;gap:10px;align-items:center}.bc-acts .btn{height:46px;padding:0 20px;font-size:15.5px;font-weight:800;border-radius:14px;gap:8px;transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .2s ease,background-color .2s ease}.bc-acts .btn .i{width:18px;height:18px}.bc-acts .btn:active{transform:scale(.97)}.bc-acts .btn:focus-visible{outline:2px solid var(--pri);outline-offset:2px}.bcal .hd .sp{flex:1}.bcal .hd .btn{margin-left:0}
 .bc-w{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,22vw,400px);gap:24px;align-items:start}
@@ -3529,19 +3539,35 @@ const MAIL_OK=e=>/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(e||'');
 const pjTag=p=>p?((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name)):'센터 공통';
 const krDay=k=>{ const d=new Date(k+'T00:00:00'); return `${d.getMonth()+1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})`; };
 const invWhen=v=>krDay(v.date)+(v.end&&v.end!==v.date?' ~ '+krDay(v.end):'')+(v.time?' '+v.time:'');
-async function mailPplLoad(){ if(MAIL_PPL) return MAIL_PPL; if(!CONFIG.API_URL) return MAIL_PPL=REQ_PPL.map((n,i)=>({name:n,pos:i?'연구원':'교수',email:i===3?'':`demo${i+1}@hoseo.edu`}));
+async function mailPplLoad(){ if(MAIL_PPL) return MAIL_PPL; if(!CONFIG.API_URL) { const PJ=['소외지역형','방학집중형','디지털새싹','앵커늘봄','']; return MAIL_PPL=[...REQ_PPL,'박지훈','정다은','윤서준','한가람','오세영','임하늘','서민재','배수아','남궁현','조은비','황보석진'].map((n,i)=>({name:n,pos:i%5===1?'교수':'연구원',email:i===3?'':`demo${i+1}@hoseo.edu`,pj:PJ[i%5]})); }
  const j=await apiPost({action:'mailPeople',token:(AUTH.u||{}).token||'',pj:pjCur().p.name},HUB.api||CONFIG.API_URL); if(j&&j.ok) return MAIL_PPL=j.data||[]; throw new Error(j&&j.error==='알 수 없는 요청'?'OLD':'FAIL'); }
-/* 받는 사람 고르기: 명단 알약(체크) + 직접 적은 주소 알약 */
-function pplPicker(root,onChange){ const sel=new Set(), extra=[], PP=$('.sm-pp',root), EX=$('.sm-ex',root), EI=$('.sm-ei',root), ER=$('.lf-e',root.closest('.sm-pn'));
- const draw=()=>{ if(MAIL_PPL) PP.innerHTML=MAIL_PPL.length?MAIL_PPL.map(p=>{ const ok=MAIL_OK(p.email); return `<label class="sm-pc ${ok?'':'no'}" title="${ok?esc(p.email):'시트 「연구원」 탭 이메일 칸이 비어 있어요'}"><input type="checkbox" value="${esc(p.name)}" ${ok?'':'disabled'} ${sel.has(p.name)?'checked':''}><i>${esc(p.name.slice(0,1))}</i>${esc(p.name)}${p.pos?`<small>${esc(p.pos)}</small>`:''}${ok?'':'<em>메일 없음</em>'}</label>`; }).join(''):'<span class="sm-ld">연구원 명단이 비어 있어요</span>';
-  PP.querySelectorAll('input').forEach(c=>c.onchange=()=>{ c.checked?sel.add(c.value):sel.delete(c.value); onChange(); });
-  EX.querySelectorAll('.sm-ec').forEach(x=>x.remove()); extra.forEach((e,i)=>EI.insertAdjacentHTML('beforebegin',`<span class="sm-ec">${esc(e)}<button type="button" data-i="${i}" aria-label="${esc(e)} 빼기">×</button></span>`));
-  EX.querySelectorAll('.sm-ec button').forEach(b=>b.onclick=()=>{ extra.splice(+b.dataset.i,1); draw(); onChange(); }); };
- const add=()=>{ const v=EI.value.trim().replace(/[,;]$/,'').toLowerCase(); if(!v) return true; if(!MAIL_OK(v)){ ER.textContent='메일 주소 모양을 확인해 주세요 (예: name@hoseo.edu)'; EI.focus(); return false; } ER.textContent=''; if(!extra.includes(v)) extra.push(v); EI.value=''; draw(); onChange(); return true; };
- EI.onkeydown=e=>{ if(e.key==='Enter'||e.key===','||e.key===';'){ e.preventDefault(); add(); } }; EI.onblur=()=>{ if(EI.value.trim()) add(); };
- mailPplLoad().then(draw).catch(e=>{ PP.innerHTML=`<span class="sm-ld">${e.message==='OLD'?'시트 코드를 새 버전으로 배포해야 명단을 불러올 수 있어요':'명단을 불러오지 못했어요'}</span>`; });
+/* 받는 사람 고르기(여러 명): 이름 찾기 · 사업 걸러 보기 · 보이는 사람 전체 선택 · 선택 수. 명단에 없는 주소는 알약으로 더함 */
+function pplPicker(root,onChange){ const sel=new Set(), extra=[]; let q='', fpj='';
+ const L=$('.pk-l',root), N=$('.pk-n',root), F=$('.pk-f',root), Q=$('.pk-q',root), A=$('.pk-all',root), EX=$('.sm-ex',root), EI=$('.sm-ei',root), ER=$('.lf-e',root.closest('.sm-pn'));
+ const pjOf=p=>String(p.pj||'').split(/\s*[,·\/]\s*/).filter(Boolean);
+ const vis=()=>(MAIL_PPL||[]).filter(p=>(!q||(p.name+' '+(p.pos||'')+' '+(p.email||'')).toLowerCase().includes(q))&&(!fpj||(fpj==='-'?!pjOf(p).length:pjOf(p).some(x=>x.includes(fpj)))));
+ const count=()=>{ const n=sel.size+extra.length; N.innerHTML=`<b>${n}명</b> 선택${MAIL_PPL?` · 명단 ${MAIL_PPL.filter(p=>MAIL_OK(p.email)).length}명`:''}`; const v=vis().filter(p=>MAIL_OK(p.email)); A.textContent=v.length&&v.every(p=>sel.has(p.name))?'보이는 사람 선택 해제':'보이는 사람 전체 선택'; A.disabled=!v.length; onChange(); };
+ const drawList=()=>{ if(!MAIL_PPL) return; const V=vis();
+  L.innerHTML=V.length?V.map(p=>{ const ok=MAIL_OK(p.email); return `<label class="pk-r ${ok?'':'no'}"><input type="checkbox" value="${esc(p.name)}" ${ok?'':'disabled'} ${sel.has(p.name)?'checked':''}><i aria-hidden="true">${esc(p.name.slice(0,1))}</i><span class="pk-t"><b>${esc(p.name)}</b><small>${esc([p.pos,pjOf(p).join(', ')].filter(Boolean).join(' · ')||'')}</small></span>${ok?`<em class="pk-m">${esc(p.email)}</em>`:'<em class="pk-m no">메일 없음</em>'}</label>`; }).join(''):`<p class="pk-e">${MAIL_PPL.length?'찾는 사람이 없어요':'연구원 명단이 비어 있어요'}</p>`;
+  L.querySelectorAll('input').forEach(c=>c.onchange=()=>{ c.checked?sel.add(c.value):sel.delete(c.value); count(); }); count(); };
+ const drawEx=()=>{ EX.querySelectorAll('.sm-ec').forEach(x=>x.remove()); extra.forEach((e,i)=>EI.insertAdjacentHTML('beforebegin',`<span class="sm-ec">${esc(e)}<button type="button" data-i="${i}" aria-label="${esc(e)} 빼기">×</button></span>`));
+  EX.querySelectorAll('.sm-ec button').forEach(b=>b.onclick=()=>{ extra.splice(+b.dataset.i,1); drawEx(); count(); }); };
+ const drawF=()=>{ const P=[...new Set((MAIL_PPL||[]).flatMap(pjOf))]; F.hidden=!P.length; if(!P.length) return;
+  F.innerHTML=[['','전체'],...P.map(x=>[x,x]),['-','사업 없음']].map(([v,l])=>`<button type="button" aria-pressed="${fpj===v}" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+  F.querySelectorAll('button').forEach(b=>b.onclick=()=>{ fpj=b.dataset.v; F.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); drawList(); }); };
+ Q.oninput=()=>{ q=Q.value.trim().toLowerCase(); drawList(); };
+ A.onclick=()=>{ const v=vis().filter(p=>MAIL_OK(p.email)), all=v.every(p=>sel.has(p.name)); v.forEach(p=>all?sel.delete(p.name):sel.add(p.name)); drawList(); };
+ /* 주소는 여러 개를 한 번에 붙여 넣어도 됨(쉼표 · 줄바꿈 · 띄어쓰기로 나눔) */
+ const add=()=>{ const parts=EI.value.split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean); if(!parts.length) return true; const bad=parts.filter(x=>!MAIL_OK(x));
+  parts.filter(MAIL_OK).forEach(v=>{ if(!extra.includes(v)) extra.push(v); }); EI.value=bad.join(', '); drawEx(); count();
+  if(bad.length){ ER.textContent=`메일 주소 모양을 확인해 주세요: ${bad.slice(0,3).join(', ')}${bad.length>3?' 외':''}`; EI.focus(); return false; } ER.textContent=''; return true; };
+ EI.onkeydown=e=>{ if(e.key==='Enter'||e.key===','||e.key===';'){ e.preventDefault(); add(); } }; EI.onblur=()=>{ if(EI.value.trim()) add(); }; EI.onpaste=()=>setTimeout(add,0);
+ mailPplLoad().then(()=>{ drawF(); drawList(); }).catch(e=>{ L.innerHTML=`<p class="pk-e">${e.message==='OLD'?'시트 코드를 새 버전으로 배포해야 명단을 불러올 수 있어요':'명단을 불러오지 못했어요'}</p>`; });
+ count();
  return {flush:add, names:()=>[...sel], extra:()=>[...extra], n:()=>sel.size+extra.length}; }
-const PICK_HTML=`<div class="sm-to"><div class="sm-pp"><span class="sm-ld">명단을 불러오는 중…</span></div><div class="sm-ex"><input class="sm-ei" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="명단에 없는 주소를 적고 Enter… (예: name@hoseo.edu)" aria-label="메일 주소 더하기"></div></div>`;
+const PICK_HTML=`<div class="pk"><div class="pk-h"><input class="pk-q" type="search" placeholder="이름 · 직위 · 메일로 찾기…" aria-label="받는 사람 찾기" autocomplete="off" spellcheck="false"><button type="button" class="btn sm pk-all">보이는 사람 전체 선택</button><span class="pk-n" aria-live="polite"></span></div>
+ <div class="pk-f" role="group" aria-label="사업으로 걸러 보기" hidden></div><div class="pk-l"><p class="pk-e">명단을 불러오는 중…</p></div>
+ <div class="sm-ex"><input class="sm-ei" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="명단에 없는 주소를 적고 Enter… 여러 개는 쉼표로 (예: a@hoseo.edu, b@gmail.com)" aria-label="메일 주소 더하기"></div></div>`;
 /* ── 구글 캘린더: 일정을 「센터 공통」 + 사업단별 구글 캘린더로 보냄(한쪽 방향). 공유는 시트 「연구원」 탭(이메일 · 사업)대로 「공유 맞추기」 ── */
 function gcalDialog(){ if(!canSee()){ landing(true); return; }
  const adm=myAll();
@@ -3582,7 +3608,7 @@ function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
   <div class="sm-row"><span class="sm-l">물어볼 것</span><div class="sm-ask"><label><input type="checkbox" id="ivA" checked>참석 여부</label><label><input type="checkbox" id="ivM" checked>식사 여부</label><span class="sm-l2">회신 마감</span><input id="ivDue" type="date" value="${ymdAdd(t0,10)}" aria-label="회신 마감"></div></div>
   <label class="sm-row top"><span class="sm-l">덧붙일 말</span><textarea id="ivN" rows="3" maxlength="1500" placeholder="예: 한 해 성과를 함께 나누는 자리입니다…"></textarea></label>
   <p class="lf-e" role="alert"></p><div class="lf-a"><button type="button" class="btn" id="ivPv">받는 화면 미리 보기</button><button type="button" class="btn p sm-go" id="ivB">보내기</button></div></div>
-`,{wide:true});
+`,{wide:true,cls:'iv-big'});
  /* 두 번 누르기: 첫 번째는 받는 사람 수를 보여 주고, 한 번 더 눌러야 보냄 */
  const arm=(B,lab)=>{ let sure=false; return {reset:()=>{ sure=false; B.textContent='보내기'; B.classList.remove('sure'); }, go:()=>{ if(sure) return true; sure=true; B.textContent=lab()+' · 한 번 더 누르세요'; B.classList.add('sure'); return false; }}; };
  const send=async(B,ER,body,ok)=>{ B.disabled=true; B.textContent='보내는 중…';
@@ -5261,8 +5287,7 @@ function landing(force,quiet){
   <div class="lp-side"><section class="lp-card lc lc2"><div class="lc-bot2" aria-hidden="true"><div class="lc-peek">${aibot('118')}</div></div><div class="lc-top2"><h2 id="lpT">로그인</h2><p class="lp-lead">연구원 이름과 비밀번호로 로그인해 주세요</p></div>
     
     <div class="lc-pane" id="lcAll"><p class="lc-info">한 번 로그인하면 <b>센터의 모든 사업단</b> 예산을 한 화면에서 봐요.</p><div id="lcAllF">${loginForm('lpU')}</div><div id="lcAllL" hidden></div></div>
-    ${ADMIN.on?'<button type="button" class="lp-adm" id="lpAdm"><span class="adm-dot"></span>관리자 미리보기로 들어가기</button>':''}<button type="button" class="lp-guest" id="lpGuest">로그인 없이 홈 둘러보기</button></section>
-   <p class="lp-foot">문의 041-423-2429 · 호서대학교 AI·SW교육센터</p></div>`;
+    ${ADMIN.on?'<button type="button" class="lp-adm" id="lpAdm"><span class="adm-dot"></span>관리자 미리보기로 들어가기</button>':''}<button type="button" class="lp-guest" id="lpGuest">로그인 없이 홈 둘러보기</button></section></div>`;
  document.body.appendChild(w); document.body.classList.add('lp-on');
  const close=(to)=>{ w.classList.add('out'); const sp=spring(200,24); $('.lp-card',w).animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-12px) scale(.97)'}],{duration:200,fill:'forwards'}); w.animate([{opacity:1,clipPath:'circle(150% at 70% 50%)'},{opacity:1,clipPath:'circle(0% at 70% 50%)'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',delay:120,fill:'forwards'}).onfinish=()=>{ w.remove(); document.body.classList.remove('lp-on'); if(to){ if(location.hash==='#'+to) render(); else location.hash=to; } else render(); }; };
  /* 사업 고르기 · 통합 로그인. 닫을 때 고른 사업 내용으로 화면을 바꿈 */
@@ -5384,8 +5409,8 @@ const springIn=(el,i=0)=>el&&el.animate([{opacity:0,transform:'translateY(10px)'
 /* 금액 입력: 쉼표 · 한글 금액 */
 function moneyBind(inp,hint,onv){ const f=()=>{ const v=Number(String(inp.value).replace(/[^\d]/g,''))||0; inp.value=v?NUM.format(v):''; if(hint) hint.textContent=v?krw(v).replace(/원$/,' 원')+(v>=1e4&&v%1e4?` (${fullWon(v)})`:''):''; onv&&onv(v); }; inp.addEventListener('input',f); f(); return ()=>Number(String(inp.value).replace(/[^\d]/g,''))||0; }
 /* 대화상자 틀 (로그인 창과 같은 모양·움직임) */
-function labDlg(title,body,{wide}={}){ const w=document.createElement('div'); w.className='lg-mw'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label',title);
- w.innerHTML=`<div class="lg-bg"></div><section class="card lg-md ld ${wide?'wide':''}"><button type="button" class="lg-x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>${esc(title)}</h2>${body}</section>`; document.body.appendChild(w);
+function labDlg(title,body,{wide,cls}={}){ const w=document.createElement('div'); w.className='lg-mw'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label',title);
+ w.innerHTML=`<div class="lg-bg"></div><section class="card lg-md ld ${wide?'wide':''} ${cls||''}"><button type="button" class="lg-x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>${esc(title)}</h2>${body}</section>`; document.body.appendChild(w);
  const md=$('.lg-md',w), close=()=>{ md.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.97)'}],{duration:160,fill:'forwards'}); $('.lg-bg',w).animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>w.remove(); };
  md.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],{...spring(260,22)}); $('.lg-bg',w).onclick=close; $('.lg-x',w).onclick=close; const esc_=e=>{ if(e.key==='Escape'&&w.isConnected&&document.querySelector('.lg-mw:last-of-type')===w){ e.stopPropagation(); close(); document.removeEventListener('keydown',esc_,true); } }; document.addEventListener('keydown',esc_,true);
  setTimeout(()=>{ const f=md.querySelector('input:not([type=hidden]),select,textarea'); f&&f.focus(); },80); return {w,md,close}; }
