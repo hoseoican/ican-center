@@ -2555,7 +2555,7 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 .gd-t b{font-size:20px;margin-left:auto}.gd-t small{font-size:13.5px;font-weight:800;color:var(--mute)}.gd-t small.up{color:#2C7BD0}.gd-t small.dn{color:var(--pri)}
 .bv .hk-one{grid-template-columns:auto 1fr;gap:28px}
 @media (max-width:860px){.bv .hk-one{grid-template-columns:1fr}.gd-r{grid-template-columns:1fr}}
-.bcal .hd{align-items:center}.bcal .hd .btn{margin-left:auto}
+.bcal .hd{align-items:center}.bcal .hd .sp{flex:1}.bcal .hd .btn{margin-left:0}
 .bc-w{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 .bc-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bc-hd strong{font-size:20px;min-width:130px;text-align:center}
 .bc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -2577,7 +2577,21 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 @media (max-width:980px){.bc-w{grid-template-columns:1fr}.bc-d{min-height:64px;padding:6px}.bc-d i{font-size:11px}}
 @media (max-width:560px){.bc-d i{display:none}.bc-d{min-height:48px}}
 .bc-f select{height:36px;padding:0 30px 0 12px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700}
-.bcal .hd .bc-f{margin-left:auto}.bcal .hd .btn{margin-left:0}
+.bc-tw{overflow-x:auto;scrollbar-width:none;margin:2px 0 14px;padding:2px}.bc-tw::-webkit-scrollbar{display:none}
+.bc-tabs{position:relative;display:flex;gap:2px;width:max-content;padding:6px;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(60,40,50,.08),0 0 0 1px #F0E9EB}
+.bc-hl{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;transition:transform .35s cubic-bezier(.23,1,.32,1),width .35s cubic-bezier(.23,1,.32,1),background-color .25s ease}
+.bc-tb2{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:14.5px;font-weight:800;color:#6B6168;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .25s ease}
+.bc-tb2 small{font-size:12px;font-weight:700;margin-left:6px;opacity:.6}.bc-tb2[aria-selected=true]{color:var(--fg)}.bc-tb2:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+#bCal .bc-c{align-items:stretch;justify-content:flex-start;padding:6px 6px 0}
+.bc-dh{display:flex;align-items:center;gap:4px;height:26px;min-width:0}
+#bCal .bc-c b{width:26px;height:26px;font-size:13.5px;flex:none;box-shadow:none}
+.bc-pd{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:99px;white-space:nowrap}.bc-pd.p{background:#E3F5EA;color:#1E7A45}.bc-pd.k{background:#E4EEFB;color:#1F5FA8}
+#bCal .bc-bar{height:21px;line-height:21px;padding:0 7px;border-radius:6px;font-size:11.5px;font-weight:700;text-align:left;color:#2a2022;background:color-mix(in srgb,var(--c) 20%,#fff);box-shadow:inset 3px 0 0 var(--c)}
+#bCal .bc-bar.cl{box-shadow:none;border-top-left-radius:0;border-bottom-left-radius:0}#bCal .bc-bar.cr{border-top-right-radius:0;border-bottom-right-radius:0}
+#bCal .bc-bar em{font-style:normal;font-weight:900;color:var(--c);margin-right:4px}
+#bCal .bc-bar:hover{background:color-mix(in srgb,var(--c) 32%,#fff)}
+.bc-lg b.bc-pd{display:inline-block;width:auto;height:auto;margin-right:2px}.bc-more{position:absolute;z-index:1;border:0;background:none;font:inherit;font-size:11px;font-weight:800;color:var(--mute);padding:1px 4px;border-radius:6px;cursor:pointer}.bc-more:hover{background:#F3EEEF;color:var(--ink,#2a2022)}
+.bc-f{margin-left:auto}.bcal .hd .btn{margin-left:0}
 .bc-d.pay b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2.5px #2FA36B;color:#1E7A4E}
 .bc-d.pay.on b{background:var(--pri);color:#fff;box-shadow:0 0 0 2.5px #2FA36B,0 0 0 4.5px #fff inset}
 .bc-pt{font-size:11.5px;font-weight:700;color:#1E7A4E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3248,13 +3262,13 @@ VIEWS.home = el => {
  const week = Array.from({length:7},(_,i)=>addDays(today, i - today.getDay()));
  const has = new Set(D.schedule.map(s=>s.date));
  el.innerHTML = `
+ ${bigCalHTML()}
  <section class="quick" id="quick" aria-roledescription="carousel" aria-label="바로가기">
   <div class="qhead"><h2>사업단별 예산</h2><p>카드를 누르면 아래에 그 사업단 예산이 보여요</p></div>
   <div class="qstage" id="qstage" tabindex="0">${QT.map((t,i)=>`<button class="qc" style="--c:${t.c}" data-i="${i}" aria-label="${t.t}: ${t.s}"><span class="chip">${pad(i+1)}</span><span class="ill">${t.ill||QICONS[t.q||t.r]||`<svg viewBox="0 0 132 118" aria-hidden="true"><ellipse cx="66" cy="106" rx="40" ry="5" fill="rgba(0,0,0,.06)"/><rect x="30" y="18" width="72" height="80" rx="20" fill="#fff" stroke="#eee" stroke-width="2"/><svg x="44" y="34" width="44" height="44" viewBox="0 0 24 24" class="i" style="color:${t.c}"><use href="#${t.i}"/></svg></svg>`}</span><h3>${t.t}</h3><p>${t.s}</p><span class="go">${t.go||'바로 가기'}<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}</div>
   <div class="qctl"><button class="nb" id="qPrev" aria-label="이전 카드"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nb" id="qPlay" aria-label="자동 넘김 멈추기"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><div class="qdots" id="qdots">${QT.map((t,i)=>`<button aria-label="${t.t}"></button>`).join('')}</div><button class="nb" id="qNext" aria-label="다음 카드"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </section>
  ${labHomeHTML()}
- ${bigCalHTML()}
  <div class="grid hm2">
   <section class="card nc" id="notices">
    <div class="hd"><span class="bell mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#gbell"/></svg></span><h2>공지사항</h2><span class="pill">${D.notices.length}건</span>${canSee()?'<button type="button" class="btn sm nt-new" id="ntNew">공지 쓰기</button>':''}</div>
@@ -3329,18 +3343,27 @@ function schedOcc(s,from,to){ const st=s.date, len=Math.max(0,s.end&&s.end>st?da
  return out; }
 function pjOfSched(s){ if(!s.pj) return null; return projects().find(p=>p.name===s.pj||pjShort(p.name)===s.pj||(p.name.match(/\(([^)]+)\)\s*$/)||[])[1]===s.pj)||{name:s.pj,c:'#8A93A6'}; }
 function bigCalHTML(){ const P=projects().filter(p=>p.go==='here'); return `<section class="card bcal" id="bCal"><div class="hd"><span class="calic" aria-hidden="true"><b>${today.getMonth()+1}월</b><i>${today.getDate()}</i></span><h2>일정</h2>
- <label class="bc-f"><span class="sr">사업 고르기</span><select id="bcF"><option value="">모든 일정</option><option value="-">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</option>`).join('')}</select></label>
- <button type="button" class="btn sm" id="bcPay">지출일 설정</button><button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul><div class="bc-lg"><span><i class="o"></i>지출일</span><span><i class="o cd"></i>법인카드</span><span><i class="g" style="background:#CDEBFB"></i>일정</span><span><i class="r" style="background:#F9C1C5"></i>마감</span></div></div></div></section>`; }
+ <span class="sp"></span><button type="button" class="btn sm" id="bcPay">지출일 설정</button><button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-tw"><div class="bc-tabs" id="bcT" role="tablist" aria-label="사업단"><span class="bc-hl" aria-hidden="true"></span></div></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul><div class="bc-lg"><span><b class="bc-pd p">지출일</b></span><span><b class="bc-pd k">카드</b>법인카드 결제일</span><span>막대 색은 사업단 색</span></div></div></div></section>`; }
 function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||new Date(today.getFullYear(),today.getMonth(),1);
- const F=$('#bcF',box); F.value=BC_PJ; F.onchange=()=>{ BC_PJ=F.value; drawAll(); };
- const all=()=>[...D.schedule.filter(s=>s.type!=='지출일'),...paySched(),...extSched().filter(s=>s.kind!=='지출일')].filter(s=>s&&s.date&&(!BC_PJ||(BC_PJ==='-'?!s.pj:pjOfSched(s)&&pjOfSched(s).name===BC_PJ)));
+ const raw=()=>[...D.schedule.filter(s=>s.type!=='지출일'),...paySched(),...extSched().filter(s=>s.kind!=='지출일')].filter(s=>s&&s.date);
+ const inTab=(s,t)=>!t||((s.type==='지출일'||s.kind==='card')&&!s.pj)||(t==='-'?!s.pj:pjOfSched(s)&&pjOfSched(s).name===t);
+ const all=()=>raw().filter(s=>inTab(s,BC_PJ));
+ /* 사업단 탭: 흰 막대 안에서 고른 탭만 사업단 색 알약. 숫자 = 보고 있는 달의 일정 수(지출일 · 카드 결제일 제외) */
+ const drawT=()=>{ const T=$('#bcT',box), y=BC_VIEW.getFullYear(), m=BC_VIEW.getMonth(), f=ymd(new Date(y,m,1)), t=ymd(new Date(y,m+1,0)), R=raw().filter(s=>s.type!=='지출일'&&s.kind!=='card'&&schedOcc(s,f,t).length);
+  const tabs=[['','전체','#2a2022','#fff'],['-','센터 공통','#ECEEF2','#44506A'],...projects().filter(p=>p.go==='here').map(p=>[p.name,(p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name),`color-mix(in srgb,${p.c} 16%,#fff)`,`color-mix(in srgb,${p.c} 70%,#1D2B53)`])];
+  if(!tabs.some(x=>x[0]===BC_PJ)) BC_PJ='';
+  T.innerHTML='<span class="bc-hl" aria-hidden="true"></span>'+tabs.map(([k,l,bg,fg])=>`<button type="button" role="tab" class="bc-tb2" data-t="${esc(k)}" style="--bg:${bg};--fg:${fg}" aria-selected="${k===BC_PJ}">${esc(l)}<small class="num">${R.filter(s=>inTab(s,k)).length}</small></button>`).join('');
+  const hl=$('.bc-hl',T), mv=b=>{ hl.style.width=b.offsetWidth+'px'; hl.style.transform=`translateX(${b.offsetLeft}px)`; hl.style.background=b.style.getPropertyValue('--bg'); };
+  const cur=T.querySelector('[aria-selected=true]'); if(cur) requestAnimationFrame(()=>{ hl.style.transition='none'; mv(cur); requestAnimationFrame(()=>hl.style.transition=''); });
+  T.querySelectorAll('.bc-tb2').forEach(b=>b.onclick=()=>{ if(BC_PJ===b.dataset.t) return; BC_PJ=b.dataset.t; T.querySelectorAll('.bc-tb2').forEach(x=>x.setAttribute('aria-selected',String(x===b))); mv(b); drawM(); drawL(); }); };
  const lbl=s=>{ const p=pjOfSched(s); return p?`<span class="bc-pj" style="--c:${p.c}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}</span>`:''; };
  let S=[], by={};
  const build=(from,to)=>{ S=all(); by={}; S.forEach((s,si)=>schedOcc(s,from,to).forEach(o=>{ const n=dayDiff(o.s,o.e); for(let k=0;k<=n;k++){ const d=ymdAdd(o.s,k); if(d<from||d>to) continue; (by[d] ||= []).push({s,si,pos:n?(k===0?'bs':k===n?'be':'bm'):'',occ:o}); } }));
   Object.values(by).forEach(L=>L.sort((a,b)=>(b.pos?1:0)-(a.pos?1:0)||dayDiff(a.occ.s,a.occ.e)<dayDiff(b.occ.s,b.occ.e))); };
  const chip=d=>{ const dd=dday(d); return dd===0?'오늘':dd>0?'D-'+dd:fmtDate(d); };
- const PAL=['#CDEBFB','#D5F5C4','#FFE49A','#F2DDFB','#FDC9A4','#E6E6E6','#FBD3E6','#C9F0EA'];
- const colOf=s=>{ if(s.kind==='팀 일정') return '#E7E4EE'; const p=pjOfSched(s); if(p&&p.c) return `color-mix(in srgb,${p.c} 32%,#fff)`; if(s.type==='마감') return '#F9C1C5'; let h=0; for(const ch of String(s.title)) h=(h*31+ch.charCodeAt(0))>>>0; return PAL[h%PAL.length]; };
+ /* 막대 색: 사업단 색(센터 공통은 회색). 옅게 칠하고 왼쪽에 진한 선 */
+ const colOf=s=>{ const p=pjOfSched(s); return p&&p.c?p.c:'#8A93A6'; };
+ const BT=36, LH=24, MAXL=4;
  const drawM=()=>{ const y=BC_VIEW.getFullYear(), m=BC_VIEW.getMonth(), first=new Date(y,m,1), days=new Date(y,m+1,0).getDate();
   const g0=addDays(first,-first.getDay()), nW=Math.ceil((first.getDay()+days)/7), gEnd=ymd(addDays(g0,nW*7-1)); build(ymd(g0),gEnd);
   const SS=all(); let html='';
@@ -3348,14 +3371,17 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
    /* 이 주에 놓이는 막대(지출일 빼고) */
    const segs=[]; SS.forEach((s,si)=>{ if(s.type==='지출일'&&!(s.end&&s.end>s.date)) return; schedOcc(s,ws,we).forEach(o=>{ const a=o.s<ws?ws:o.s, e=o.e>we?we:o.e; segs.push({s,si,c0:dayDiff(ws,a),c1:dayDiff(ws,e),cl:o.s<ws,cr:o.e>we}); }); });
    segs.sort((p,q)=>p.c0-q.c0||(q.c1-q.c0)-(p.c1-p.c0)); const lanes=[]; segs.forEach(g=>{ let l=0; while((lanes[l]||[]).some(x=>!(g.c1<x.c0||g.c0>x.c1))) l++; (lanes[l] ||= []).push(g); g.l=l; });
-   const nL=Math.max(2,lanes.length), H=40+nL*28+10;
+   const hid=Array(7).fill(0); segs.forEach(g=>{ if(g.l>=MAXL) for(let c=g.c0;c<=g.c1;c++) hid[c]++; });
+   const nL=Math.max(1,Math.min(MAXL,lanes.length)), more=hid.some(Boolean), H=BT+nL*LH+(more?20:0)+8;
    let cells=''; for(let d=0;d<7;d++){ const dt=addDays(g0,w*7+d), k=ymd(dt), inM=dt.getMonth()===m, pay=(by[k]||[]).filter(x=>x.s.type==='지출일'&&x.s.kind!=='card'), cardD=(by[k]||[]).filter(x=>x.s.kind==='card');
-    cells+=`<button type="button" class="bc-c ${inM?'':'out'} ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${d===0?'sun':d===6?'sat':''} ${pay.length?'pay':''} ${cardD.length?'card':''}" data-day="${k}" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일${pay.length?' '+esc(pay[0].s.title):''}"><b>${dt.getDate()}</b>${pay.length||cardD.length?`<small class="bc-pt">${[pay.length?'지출일':'',cardD.length?'법인카드':''].filter(Boolean).join(' · ')}</small>`:''}</button>`; }
-   const bars=segs.map(g=>`<button type="button" class="bc-bar ${g.cl?'cl':''} ${g.cr?'cr':''}" data-si="${g.si}" style="left:calc(${g.c0}/7*100% + 4px);width:calc(${g.c1-g.c0+1}/7*100% - 8px);top:${40+g.l*28}px;background:${colOf(g.s)}" title="${esc(g.s.title.replace(/[\[\]{}]/g,''))}">${esc(g.s.title.replace(/[\[\]{}]/g,''))}</button>`).join('');
+    cells+=`<button type="button" class="bc-c ${inM?'':'out'} ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${d===0?'sun':d===6?'sat':''}" data-day="${k}" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일${pay.length?' 지출일':''}${cardD.length?' 법인카드 결제일':''}"><span class="bc-dh"><b>${dt.getDate()}</b>${pay.length?'<i class="bc-pd p">지출일</i>':''}${cardD.length?'<i class="bc-pd k">카드</i>':''}</span></button>`; }
+   const bars=segs.filter(g=>g.l<MAXL).map(g=>{ const t=g.s.title.replace(/[\[\]{}]/g,''); return `<button type="button" class="bc-bar ${g.cl?'cl':''} ${g.cr?'cr':''}" data-si="${g.si}" style="left:calc(${g.c0}/7*100% + 3px);width:calc(${g.c1-g.c0+1}/7*100% - 6px);top:${BT+g.l*LH}px;--c:${colOf(g.s)}" title="${esc(t)}">${g.s.type==='마감'?'<em>마감</em>':''}${esc(t)}</button>`; }).join('')
+    +hid.map((n,c)=>n?`<button type="button" class="bc-more" data-day="${ymd(addDays(g0,w*7+c))}" style="left:calc(${c}/7*100% + 6px);top:${BT+MAXL*LH}px">+${n}개 더</button>`:'').join('');
    html+=`<div class="bc-wk" style="height:${H}px">${cells}${bars}</div>`; }
   $('#bcM',box).innerHTML=`<div class="bc-hd"><button type="button" class="mnav" data-mv="-1" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong>${y}년 ${m+1}월</strong><button type="button" class="mnav" data-mv="1" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="more" data-mv="0">오늘</button></div>
    <div class="bc-tb"><div class="bc-wh">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map((w,i)=>`<span class="${i===0?'sun':i===6?'sat':''}">${w}</span>`).join('')}</div>${html}</div>`;
   $$a('[data-mv]',box).forEach(b=>b.onclick=()=>{ const v=+b.dataset.mv; BC_VIEW=v?new Date(y,m+v,1):new Date(today.getFullYear(),today.getMonth(),1); if(!v) BC_SEL=null; drawAll(); });
+  $$a('.bc-more',box).forEach(b=>b.onclick=()=>{ BC_SEL=b.dataset.day; drawAll(); });
   $$a('.bc-c',box).forEach(b=>{ b.onclick=()=>{ BC_SEL=BC_SEL===b.dataset.day?null:b.dataset.day; drawAll(); }; b.ondblclick=()=>schedDialog({date:b.dataset.day}); });
   $$a('.bc-bar',box).forEach(b=>b.onclick=()=>{ const x=SS[+b.dataset.si]; x.ext?extDialog(x):schedDialog(x); }); };
  const drawL=()=>{ let L;
@@ -3366,7 +3392,7 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
   const a=$('#bcAll',box); if(a) a.onclick=()=>{ BC_SEL=null; drawAll(); };
   const ad=$('#bcAddD',box); if(ad) ad.onclick=()=>schedDialog({date:BC_SEL});
   const SS=all(); $$a('[data-ed]',box).forEach(b=>b.onclick=()=>{ const x=SS[+b.dataset.ed]; x.cfg?payDialog():x.ext?extDialog(x):schedDialog(x); }); };
- const drawAll=()=>{ drawM(); drawL(); };
+ const drawAll=()=>{ drawT(); drawM(); drawL(); };
  $('#bcPay',box).onclick=payDialog;
  $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today),pj:BC_PJ&&BC_PJ!=='-'?BC_PJ:''});
  drawAll(); }
