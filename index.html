@@ -2578,6 +2578,13 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 @media (max-width:980px){.bc-w{grid-template-columns:1fr}.bc-d{min-height:64px;padding:6px}.bc-d i{font-size:11px}}
 @media (max-width:560px){.bc-d i{display:none}.bc-d{min-height:48px}}
 .bc-f select{height:36px;padding:0 30px 0 12px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700}
+.bcal{--sc:#4A78C8;--sbg:#E4ECFA;--sfg:#1E3F7A}
+#bCal .bc-hd strong{color:var(--sfg);transition:color .4s ease}
+.bc-sn{font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:99px;background:var(--sbg);color:var(--sfg);transition:background-color .4s ease,color .4s ease}
+#bCal .bc-wh span{background:var(--sbg);color:var(--sfg);transition:background-color .4s ease,color .4s ease}
+#bCal .bc-wh span.sun{color:#C8303D}#bCal .bc-wh span.sat{background:var(--sbg);color:#2F6BD6}
+#bCal .bc-c.on b{background:var(--sc);color:#fff;transition:background-color .4s ease}
+#bCal .bc-tb{border-top:3px solid var(--sc);transition:border-color .4s ease}
 .bc-tw{overflow-x:auto;scrollbar-width:none;margin:2px 0 14px;padding:2px}.bc-tw::-webkit-scrollbar{display:none}
 .bc-tabs{position:relative;display:flex;gap:2px;width:max-content;padding:6px;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(60,40,50,.08),0 0 0 1px #F0E9EB}
 .bc-tabs{--spring:cubic-bezier(.34,1.56,.64,1)}
@@ -3371,6 +3378,9 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
  /* 막대 색: 사업단 색(센터 공통은 회색). 옅게 칠하고 왼쪽에 진한 선 */
  const colOf=s=>{ const p=pjOfSched(s); return p&&p.c?p.c:'#8A93A6'; };
  const BT=36, LH=24, MAXL=4;
+ /* 달마다 계절 색: [이름, 진한 색, 옅은 바탕, 글자색]. 달 제목 · 요일 줄 · 오늘 동그라미에만 씀(막대는 사업단 색) */
+ const SEASON=[['겨울 눈','#4A78C8','#E4ECFA','#1E3F7A'],['겨울 끝','#6B8FD6','#E8EEFB','#2A4380'],['새싹','#6DB04A','#EAF5E2','#2E5C1A'],['벚꽃','#E5739A','#FCE6EE','#7A2443'],['신록','#2FA36B','#E1F4EA','#14573A'],['초여름','#1FA3B8','#DFF4F7','#0E5560'],['바다','#2B86D6','#E0EEFB','#123F6B'],['햇볕','#E99A1F','#FDF0D9','#6E430A'],['초가을','#D9822B','#FBEBDB','#6B3A0E'],['단풍','#D0532C','#FBE3DA','#6B220E'],['낙엽','#9C6B43','#F3E9DF','#4E331C'],['겨울 밤','#2F5F9E','#E3EAF5','#162F52']];
+ let SLIDE=0;
  const drawM=()=>{ const y=BC_VIEW.getFullYear(), m=BC_VIEW.getMonth(), first=new Date(y,m,1), days=new Date(y,m+1,0).getDate();
   const g0=addDays(first,-first.getDay()), nW=Math.ceil((first.getDay()+days)/7), gEnd=ymd(addDays(g0,nW*7-1)); build(ymd(g0),gEnd);
   const SS=all(); let html='';
@@ -3385,9 +3395,11 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
    const bars=segs.filter(g=>g.l<MAXL).map(g=>{ const t=g.s.title.replace(/[\[\]{}]/g,''); return `<button type="button" class="bc-bar ${g.cl?'cl':''} ${g.cr?'cr':''}" data-si="${g.si}" style="left:calc(${g.c0}/7*100% + 3px);width:calc(${g.c1-g.c0+1}/7*100% - 6px);top:${BT+g.l*LH}px;--c:${colOf(g.s)}" title="${esc(t)}">${g.s.type==='마감'?'<em>마감</em>':''}${esc(t)}</button>`; }).join('')
     +hid.map((n,c)=>n?`<button type="button" class="bc-more" data-day="${ymd(addDays(g0,w*7+c))}" style="left:calc(${c}/7*100% + 6px);top:${BT+MAXL*LH}px">+${n}개 더</button>`:'').join('');
    html+=`<div class="bc-wk" style="height:${H}px">${cells}${bars}</div>`; }
-  $('#bcM',box).innerHTML=`<div class="bc-hd"><button type="button" class="mnav" data-mv="-1" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong>${y}년 ${m+1}월</strong><button type="button" class="mnav" data-mv="1" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="more" data-mv="0">오늘</button></div>
+  const SN=SEASON[m]; box.style.setProperty('--sc',SN[1]); box.style.setProperty('--sbg',SN[2]); box.style.setProperty('--sfg',SN[3]);
+  $('#bcM',box).innerHTML=`<div class="bc-hd"><button type="button" class="mnav" data-mv="-1" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong>${y}년 ${m+1}월</strong><span class="bc-sn">${SN[0]}</span><button type="button" class="mnav" data-mv="1" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="more" data-mv="0">오늘</button></div>
    <div class="bc-tb"><div class="bc-wh">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map((w,i)=>`<span class="${i===0?'sun':i===6?'sat':''}">${w}</span>`).join('')}</div>${html}</div>`;
-  $$a('[data-mv]',box).forEach(b=>b.onclick=()=>{ const v=+b.dataset.mv; BC_VIEW=v?new Date(y,m+v,1):new Date(today.getFullYear(),today.getMonth(),1); if(!v) BC_SEL=null; drawAll(); });
+  if(SLIDE){ const tb=$('.bc-tb',box); tb&&tb.animate([{transform:`translateX(${SLIDE*48}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.23,1,.32,1)'}); SLIDE=0; }
+  $$a('[data-mv]',box).forEach(b=>b.onclick=()=>{ const v=+b.dataset.mv; SLIDE=v; BC_VIEW=v?new Date(y,m+v,1):new Date(today.getFullYear(),today.getMonth(),1); if(!v) BC_SEL=null; drawAll(); });
   $$a('.bc-more',box).forEach(b=>b.onclick=()=>{ BC_SEL=b.dataset.day; drawAll(); });
   $$a('.bc-c',box).forEach(b=>{ b.onclick=()=>{ BC_SEL=BC_SEL===b.dataset.day?null:b.dataset.day; drawAll(); }; b.ondblclick=()=>schedDialog({date:b.dataset.day}); });
   $$a('.bc-bar',box).forEach(b=>b.onclick=()=>{ const x=SS[+b.dataset.si]; x.ext?extDialog(x):schedDialog(x); }); };
