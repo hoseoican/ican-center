@@ -1410,6 +1410,21 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
 .pg-more svg{width:16px;height:16px;transition:transform .25s}
 .pg-c:hover .pg-more svg{transform:translateX(3px)}
 .pg-empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute)}
+.pgv-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pgv-h .btn{margin-left:auto}
+.pgt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.pgt-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.pgt-b i{width:10px;height:10px;border-radius:3px;background:var(--c)}.pgt-b b{font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--bg,#F3EEEF)}
+.pgt-b[aria-selected=true]{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff);color:color-mix(in srgb,var(--c) 75%,#1D2B53)}
+.pgt-b:active{transform:scale(.97)}.pgt-b:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.pk{max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain}.pk-n{margin:0 0 8px;font-weight:700;color:var(--mute)}.pk-n b{color:var(--ink,inherit);font-size:18px}
+.pk-g{border:0;margin:0 0 12px;padding:0}.pk-g legend{display:flex;align-items:center;gap:8px;width:100%;padding:0 0 6px;font-weight:900;color:var(--fc)}
+.pk-all{margin-left:auto;border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 6px;border-radius:8px}.pk-all:hover{background:var(--bg,#F3EEEF)}
+.pk-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.pk-i{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.pk-i:has(input:checked){border-color:var(--fc);background:color-mix(in srgb,var(--fc) 8%,#fff)}
+.pk-i input{margin-top:3px;width:18px;height:18px;accent-color:var(--fc)}.pk-i span{display:grid;gap:2px;font-weight:800;font-size:14px;min-width:0}.pk-i small{font-weight:600;font-size:12px;color:var(--mute)}
+.pk .btn.cf{background:var(--pri);color:#fff}
+.lf.pk .pk-i{display:flex;flex-direction:row;align-items:flex-start;gap:10px;margin:0}.lf.pk .pk-i input[type=checkbox]{flex:none;width:18px;height:18px;min-height:0;padding:0;margin:2px 0 0;border:0;box-shadow:none;background:none}.lf.pk .pk-i:has(input:focus-visible){outline:2px solid var(--fc);outline-offset:2px}
 .pgv-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;padding:18px 22px;border-radius:var(--r);background:linear-gradient(120deg,var(--rose),var(--yelt))}
 .pgv-cta b{font-size:17px}.pgv-cta span{color:var(--mute);font-size:14px}.pgv-cta .btn{margin-left:auto}
 /* 상세 */
@@ -4238,15 +4253,22 @@ const lesFrom=t=>+((String(t).match(/\d+/)||[0])[0]);
 const lesTo=t=>{ const n=String(t).match(/\d+/g)||[0]; return +n[n.length-1]; };
 const lesPub=L=>(L||[]).filter(l=>lesFrom(l.t)<=LES_MAX);
 const lesLock=(p,L)=>{ const end=L.length?Math.max(...L.map(l=>lesTo(l.t))):0, ses=+p.ses||0; return ses>end&&end?`${end+1}~${ses}차시`:''; };
-const PFIELDS=['창의과학','문화예술','체육','교과교육','인문사회','기후환경','학교적응정서'];
+const PFIELDS=['창의과학','문화예술','체육','교과교육','기후환경','학교적응정서','인문사회'];
 const PFC={'창의과학':'#257de0','문화예술':'#e8622a','체육':'#00a383','교과교육':'#d99400','인문사회':'#dc5f93','기후환경':'#1f8a33','학교적응정서':'#e04446'};
 /* 1학기 운영 프로그램 번호: 운영센터 「프로그램」 메뉴의 2027 1학기 목록과 연동(서버 action=progs). 서버가 없거나 응답이 없으면 아래 기본 목록 */
 let TERM1=[5,9,13,22,27,37,40,7,11,35,24,36,21,39];
-const progs = () => { const all=(D.catalog&&D.catalog.length?D.catalog:PROGS); const t=all.filter(p=>TERM1.includes(p.no)); return t.length?t:all; };
+/* 사업단별 운영 프로그램: 센터 공통 목록(PROGS) 중 사업마다 고른 번호(설정 progSets). 소외지역형은 고른 적이 없으면 1학기 목록(TERM1) */
+const progAll = () => (D.catalog&&D.catalog.length?D.catalog:PROGS);
+const progSets = () => { try{ const o=JSON.parse((D.settings||{}).progSets||'{}'); return o&&typeof o==='object'?o:{}; }catch(e){ return {}; } };
+const progPjs = () => projects().filter(p=>p.go!=='ended');
+const progNos = name => { const S=progSets(); if(Array.isArray(S[name])) return S[name]; return /소외지역형/.test(name)?TERM1:[]; };
+const progsOf = name => { const set=new Set(progNos(name)); const fo=f=>{ const i=PFIELDS.indexOf(f); return i<0?99:i; }; return progAll().filter(p=>set.has(p.no)).sort((a,b)=>fo(a.field)-fo(b.field)); };
+const progPj = () => { const L=progPjs(); if(!L.some(p=>p.name===PG.pj)) PG.pj=(L.find(p=>/소외지역형/.test(p.name))||L[0]||{}).name||''; return PG.pj; };
+const progs = () => progsOf(progPj());
 async function loadTerm(){ if(!CONFIG.API_URL) return; try{ const j=await apiGet({action:'progs'}); if(j&&j.ok&&Array.isArray(j.data)&&j.data.length){ const same=j.data.length===TERM1.length&&j.data.every(n=>TERM1.includes(n)); TERM1=j.data.map(Number); if(!same&&['programs','apply','home',''].includes((location.hash||'#home').slice(1).split('?')[0])) render(); } }catch(e){} }
 const progImg = p => p.img || `assets/prog/${p.no}.webp`;
 const gradeHit = (g,want) => { if(want==='all') return true; const m=String(g).match(/(\d)\D+(\d)/); if(!m) return true; const a=+m[1], b=+m[2], [x,y]=want.split('-').map(Number); return a<=y && b>=x; };
-const PG = {f:'전체', g:'all', ai:false, q:''};
+const PG = {f:'전체', g:'all', ai:false, q:'', pj:''};
 const spring = (k=170,c=20,m=1) => { /* 감쇠 스프링을 WAAPI linear() 곡선으로 */
  const w0=Math.sqrt(k/m), z=c/(2*Math.sqrt(k*m)), wd=w0*Math.sqrt(Math.max(1e-6,1-z*z));
  const x=t=> z<1 ? 1-Math.exp(-z*w0*t)*(Math.cos(wd*t)+(z*w0/wd)*Math.sin(wd*t)) : 1-Math.exp(-w0*t)*(1+w0*t);
@@ -4263,15 +4285,20 @@ const IC = {
  plan:'<svg viewBox="0 0 24 24" class="i"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>'
 };
 VIEWS.programs = el => {
- const L=progs(), cnt=f=>L.filter(p=>p.field===f).length;
- el.innerHTML = `<div class="pgv"><h1 class="pt">프로그램 소개</h1><p class="lead">호서대학교 AI·SW교육센터가 <b>1학기</b>에 운영하는 <span class="hl">${PFIELDS.filter(cnt).length}개 분야 ${L.length}개</span> 프로그램이에요. 카드를 누르면 자세히 볼 수 있어요.</p>
+ const pjn=progPj(), L=progs(), cnt=f=>L.filter(p=>p.field===f).length, PJL=progPjs(), sn=n=>(String(n).match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(n);
+ if(PG.f!=='전체'&&!cnt(PG.f)) PG.f='전체';
+ el.innerHTML = `<div class="pgv"><div class="pgv-h"><h1 class="pt">프로그램 소개</h1>${canSee()?'<button type="button" class="btn sm" id="pgPick">운영 프로그램 고르기</button>':''}</div>
+ <div class="pgt" role="tablist" aria-label="사업단">${PJL.map(p=>`<button type="button" role="tab" class="pgt-b" data-pj="${esc(p.name)}" style="--c:${p.c}" aria-selected="${p.name===pjn}"><i aria-hidden="true"></i>${esc(sn(p.name))}<b class="num">${progNos(p.name).length}</b></button>`).join('')}</div>
+ <p class="lead">${esc(sn(pjn))} 사업에서 운영하는 <span class="hl">${PFIELDS.filter(cnt).length}개 분야 ${L.length}개</span> 프로그램이에요. 카드를 누르면 자세히 볼 수 있어요.</p>
  <div class="pgv-tb"><div class="pgf" id="pgF" role="group" aria-label="분야"><span class="pgf-in" aria-hidden="true"></span>${['전체',...PFIELDS.filter(cnt)].map(f=>`<button type="button" data-f="${f}" style="--fc:${PFC[f]||'#2a2022'}" aria-pressed="${PG.f===f}">${f}<b>${f==='전체'?L.length:cnt(f)}</b></button>`).join('')}</div>
   <div class="pgv-r"><div class="pgv-seg" role="group" aria-label="학년">${[['all','전체 학년'],['1-2','1~2학년'],['3-4','3~4학년'],['5-6','5~6학년']].map(([k,l])=>`<button type="button" data-g="${k}" aria-pressed="${PG.g===k}">${l}</button>`).join('')}</div>
    <button type="button" class="pgv-ai" id="pgAi" aria-pressed="${PG.ai}"><span class="pgsw" aria-hidden="true"></span>X+AI만</button>
    <span class="pgv-cnt" id="pgCnt" aria-live="polite"></span>
    <label class="pgv-q"><span class="sr">프로그램 찾기</span><svg viewBox="0 0 24 24" class="i"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="pgQ" type="search" placeholder="프로그램 이름·내용 찾기…" value="${esc(PG.q)}" autocomplete="off"></label></div></div>
  <div class="pg-grid" id="pgG"></div>
- <div class="pgv-cta">${buddy('','58')}<div><b>마음에 드는 프로그램이 있나요?</b><br><span>여러 프로그램을 골라 한 번에 강사 신청을 할 수 있어요.</span></div><a class="btn p" href="#apply" data-go="apply">강사 신청하기</a></div></div>`;
+ </div>`;
+ el.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{ if(PG.pj===b.dataset.pj) return; PG.pj=b.dataset.pj; PG.f='전체'; VIEWS.programs(el); });
+ const pk=$('#pgPick',el); if(pk) pk.onclick=()=>progPickDlg(pjn,()=>VIEWS.programs(el));
  const grid=$('#pgG',el);
  const list=()=>L.filter(p=>(PG.f==='전체'||p.field===PG.f)&&gradeHit(p.grade,PG.g)&&(!PG.ai||p.ai)&&(!PG.q||(p.name+p.content+p.merit).toLowerCase().includes(PG.q.toLowerCase())));
  const card=p=>`<button type="button" class="pg-c" data-no="${p.no}" style="--fc:${PFC[p.field]||'#C8303D'}" aria-haspopup="dialog"><span class="pg-im"><img src="${esc(progImg(p))}" alt="" width="560" height="373" loading="lazy">${p.ai?'<span class="pg-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/></svg>X+AI</span>':''}</span>
@@ -4279,7 +4306,7 @@ VIEWS.programs = el => {
  const draw=(anim)=>{
   const before=new Map(); if(anim) grid.querySelectorAll('.pg-c').forEach(c=>before.set(c.dataset.no,c.getBoundingClientRect()));
   const ls=list(); $('#pgCnt',el).innerHTML=`<b>${ls.length}</b>개`;
-  grid.innerHTML=ls.map(card).join('')||`<p class="pg-empty">조건에 맞는 프로그램이 없어요. 필터를 바꿔 보세요.</p>`;
+  grid.innerHTML=ls.map(card).join('')||`<p class="pg-empty">${L.length?'조건에 맞는 프로그램이 없어요. 필터를 바꿔 보세요.':'운영 프로그램을 아직 고르지 않았어요.'+(canSee()?' 「운영 프로그램 고르기」에서 골라 주세요.':'')}</p>`;
   const sp=spring(210,22);
   grid.querySelectorAll('.pg-c').forEach((c,i)=>{ c.onclick=()=>pgOpen(+c.dataset.no,c,ls);
    const b=before.get(c.dataset.no); if(anim&&b){ const a=c.getBoundingClientRect(), dx=b.left-a.left, dy=b.top-a.top; if(dx||dy) c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{...sp}); }
@@ -4330,6 +4357,26 @@ function pgBody(p,ls){
     <ol class="pgd-st">${d.stages.map(st=>`<li><span class="pgd-sn">${esc(st.s)}</span><div><ul>${st.a.map(x=>`<li class="${/^▪/.test(x)?'h':''}">${esc(x.replace(/^[▪\-]\s*/,''))}</li>`).join('')}</ul>${st.n.length?`<p class="pgd-note">${st.n.map(esc).join('<br>')}</p>`:''}</div></li>`).join('')}</ol></div></details>`)(PLAN1[p.no]):''}
   </aside>
  </div>`;
+}
+/* 운영 프로그램 고르기: 분야 순서대로 체크. 이미 고른 것을 빼면 한 번 더 눌러야 저장 */
+function progPickDlg(name,done){ const cur=new Set(progNos(name)), A=progAll(), sn=(String(name).match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(name);
+ const groups=PFIELDS.map(f=>[f,A.filter(p=>p.field===f)]).filter(([,l])=>l.length);
+ const {md,close}=labDlg(`${sn} 운영 프로그램 고르기`,`<form class="lf pk" id="pkF"><p class="pk-n"><b class="num" id="pkC">${cur.size}</b>개 고름</p>
+  ${groups.map(([f,l])=>`<fieldset class="pk-g" style="--fc:${PFC[f]||'#2a2022'}"><legend>${esc(f)} <button type="button" class="pk-all" data-all="${esc(f)}">모두 고르기</button></legend><div class="pk-l">${l.map(p=>`<label class="pk-i"><input type="checkbox" value="${p.no}" data-f="${esc(f)}" ${cur.has(p.no)?'checked':''}><span>${esc(p.name)}<small>${esc(p.grade)} · ${esc(p.ses)}차시</small></span></label>`).join('')}</div></fieldset>`).join('')}
+  <p class="lf-e" id="pkE" role="alert"></p><div class="lf-a"><button type="submit" class="btn p" id="pkS">저장</button></div></form>`);
+ const boxes=()=>[...md.querySelectorAll('.pk-i input')], picked=()=>boxes().filter(b=>b.checked).map(b=>+b.value), S=$('#pkS',md);
+ const upd=()=>{ $('#pkC',md).textContent=picked().length; S.dataset.sure=''; S.classList.remove('cf'); S.textContent='저장'; $('#pkE',md).textContent=''; };
+ md.querySelectorAll('.pk-i input').forEach(b=>b.onchange=upd);
+ md.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{ const L=boxes().filter(x=>x.dataset.f===b.dataset.all), on=!L.every(x=>x.checked); L.forEach(x=>x.checked=on); upd(); });
+ $('#pkF',md).onsubmit=async e=>{ e.preventDefault(); const nos=picked(), gone=[...cur].filter(n=>!nos.includes(n)).length;
+  if(gone&&S.dataset.sure!=='1'){ S.dataset.sure='1'; S.classList.add('cf'); S.textContent=`${gone}개를 빼요. 한 번 더 누르면 저장`; return; }
+  S.disabled=true; S.textContent='저장 중…';
+  if(!HUB.api){ const o=progSets(); o[name]=nos; D={...D,settings:{...(D.settings||{}),progSets:JSON.stringify(o)}}; close(); toast(`${sn} 운영 프로그램을 저장했어요 · ${nos.length}개 (미리보기라 이 화면에서만)`); done&&done(); return; }
+  try{ const j=await apiPost({action:'progSetSave',token:(AUTH.u||{}).token||'',pj:pjCur().p.name,item:{pj:name,nos}},HUB.api);
+   if(j&&j.ok){ D={...D,settings:{...(D.settings||{}),progSets:JSON.stringify(j.data)}}; close(); toast(`${sn} 운영 프로그램을 저장했어요 · ${nos.length}개`); done&&done(); return; }
+   $('#pkE',md).textContent=j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 저장할 수 있어요':j&&j.error==='NEED_LOGIN'?'로그인이 끝났어요. 다시 로그인해 주세요':'저장하지 못했어요: '+((j&&j.error)||''); }
+  catch(err){ $('#pkE',md).textContent='시트 서버에 연결하지 못했어요'; }
+  S.disabled=false; S.textContent='저장'; S.dataset.sure=''; S.classList.remove('cf'); };
 }
 function pgOpen(no,cardEl,ls){
  if(PGD) return; const p=progs().find(x=>x.no===no); if(!p) return;
