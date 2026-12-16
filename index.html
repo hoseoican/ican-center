@@ -2556,7 +2556,8 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 .gd-t b{font-size:20px;margin-left:auto}.gd-t small{font-size:13.5px;font-weight:800;color:var(--mute)}.gd-t small.up{color:#2C7BD0}.gd-t small.dn{color:var(--pri)}
 .bv .hk-one{grid-template-columns:auto 1fr;gap:28px}
 @media (max-width:860px){.bv .hk-one{grid-template-columns:1fr}.gd-r{grid-template-columns:1fr}}
-.bcal .hd{align-items:center}.bcal .hd .sp{flex:1}.bcal .hd .btn{margin-left:0}
+.bcal .hd{align-items:center}
+.bc-acts{display:flex;gap:10px;align-items:center}.bc-acts .btn{height:46px;padding:0 20px;font-size:15.5px;font-weight:800;border-radius:14px;gap:8px;transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .2s ease,background-color .2s ease}.bc-acts .btn .i{width:18px;height:18px}.bc-acts .btn:active{transform:scale(.97)}.bc-acts .btn:focus-visible{outline:2px solid var(--pri);outline-offset:2px}.bcal .hd .sp{flex:1}.bcal .hd .btn{margin-left:0}
 .bc-w{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,22vw,400px);gap:24px;align-items:start}
 .bc-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bc-hd strong{font-size:20px;min-width:130px;text-align:center}
 .bc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -2713,6 +2714,7 @@ body.ro .lg-md .lf-a,body.ro .lab-add,body.ro #bAdd,body.ro #bXl,body.ro #bCp,bo
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14 4l6 6L9 21H3v-6z"/><path d="M12 6l6 6"/></symbol>
  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
  <symbol id="i-won" viewBox="0 0 24 24"><path d="M4 6l3.5 12L12 8l4.5 10L20 6"/><path d="M3 11h18"/></symbol>
@@ -3377,7 +3379,7 @@ function schedOcc(s,from,to){ const st=s.date, len=Math.max(0,s.end&&s.end>st?da
  return out; }
 function pjOfSched(s){ if(!s.pj) return null; return projects().find(p=>p.name===s.pj||pjShort(p.name)===s.pj||(p.name.match(/\(([^)]+)\)\s*$/)||[])[1]===s.pj)||{name:s.pj,c:'#8A93A6'}; }
 function bigCalHTML(){ const P=projects().filter(p=>p.go==='here'); return `<section class="card bcal" id="bCal"><div class="hd"><span class="calic" aria-hidden="true"><b>${today.getMonth()+1}월</b><i>${today.getDate()}</i></span><h2>일정</h2>
- <span class="sp"></span><button type="button" class="btn sm" id="bcPay">지출일 설정</button><button type="button" class="btn sm p" id="bcAdd"><svg class="i"><use href="#i-pen"/></svg>일정 추가</button></div><div class="bc-tw"><div class="bc-tabs" id="bcT" role="tablist" aria-label="사업단"><span class="bc-hl" aria-hidden="true"></span></div></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul><div class="bc-lg"><span><b class="bc-pd p">지출일</b></span><span><b class="bc-pd k">카드</b>법인카드 결제일</span><span>막대 색은 사업단 색</span></div></div></div></section>`; }
+ <span class="sp"></span><div class="bc-acts"><button type="button" class="btn" id="bcPay">지출일 설정</button><button type="button" class="btn" id="bcMail"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>일정 보내기</button><button type="button" class="btn p" id="bcAdd"><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg>일정 추가</button></div></div><div class="bc-tw"><div class="bc-tabs" id="bcT" role="tablist" aria-label="사업단"><span class="bc-hl" aria-hidden="true"></span></div></div><div class="bc-w"><div class="bc-m" id="bcM"></div><div class="bc-s"><h3 id="bcH"></h3><ul class="bc-l" id="bcL"></ul><div class="bc-lg"><span><b class="bc-pd p">지출일</b></span><span><b class="bc-pd k">카드</b>법인카드 결제일</span><span>막대 색은 사업단 색</span></div></div></div></section>`; }
 function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||new Date(today.getFullYear(),today.getMonth(),1);
  const raw=()=>[...D.schedule.filter(s=>s.type!=='지출일'),...paySched(),...extSched().filter(s=>s.kind!=='지출일')].filter(s=>s&&s.date&&!(s.pj&&(pjOfSched(s)||{}).go==='locked'));
  const inTab=(s,t)=>!t||((s.type==='지출일'||s.kind==='card')&&!s.pj)||(t==='-'?!s.pj:pjOfSched(s)&&pjOfSched(s).name===t);
@@ -3434,6 +3436,7 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
   const SS=all(); $$a('[data-ed]',box).forEach(b=>b.onclick=()=>{ const x=SS[+b.dataset.ed]; x.cfg?payDialog():x.ext?extDialog(x):schedDialog(x); }); };
  const drawAll=()=>{ drawT(); drawM(); drawL(); };
  const bp=$('#bcPay',box); if(canSee()&&!myAll()) bp.style.display='none'; else bp.onclick=payDialog;
+ $('#bcMail',box).onclick=()=>toast('일정 보내기는 다음 단계에서 연결돼요');
  $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today),pj:BC_PJ&&BC_PJ!=='-'?BC_PJ:''});
  drawAll(); }
 async function schedSave(action,item){ if(!canSee()){ landing(true); return null; }
