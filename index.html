@@ -1372,7 +1372,7 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);white-space:normal}.stack td:empty{display:none}.stack td.num{text-align:start}
 }
 /* 컴퓨터의 '애니메이션 효과 끄기'는 배너를 뺀 나머지에만 적용 (배너는 멈춤 버튼으로 끌 수 있음) */
-@media (prefers-reduced-motion:reduce){body :not(.rsv):not(.rsv *):not(.stk-thumb):not(.snt *):not(.bc-nw):not(.bc-nw *):not(.bc-tabs):not(.bc-tabs *):not(.dcv):not(.dcv *):not(.hero):not(.hero *):not(.ticker):not(.ticker *):not(.quick):not(.quick *):not(.rail):not(.rail *):not(.railtog):not(.railtog *):not(.fguide):not(.fguide *):not(.cd):not(.cd *):not(.rolepick):not(.rolepick *):not(.as):not(.as *):not(.pgv):not(.pgv *):not(.pgd):not(.pgd *):not(.apv):not(.apv *):not(.nav-grp):not(.nav-grp *):not(.lg-mw):not(.lg-mw *):not(.mp-tabs):not(.mp-tabs *):not(.adm-b):not(.adm-b *):not(.lp):not(.lp *):not(.clv):not(.clv *):not(.cdv):not(.cdv *):not(.lab-k):not(.lab-k *):not(.lq):not(.lq *):not(.og):not(.og *):not(.ovg):not(.ovg *):not(.bel):not(.bel *):not(#splash):not(#splash *):not(#ldBar){transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){body :not(.rsv):not(.rsv *):not(.stk-thumb):not(.stk-alarm):not(.snt *):not(.bc-nw):not(.bc-nw *):not(.bc-tabs):not(.bc-tabs *):not(.dcv):not(.dcv *):not(.hero):not(.hero *):not(.ticker):not(.ticker *):not(.quick):not(.quick *):not(.rail):not(.rail *):not(.railtog):not(.railtog *):not(.fguide):not(.fguide *):not(.cd):not(.cd *):not(.rolepick):not(.rolepick *):not(.as):not(.as *):not(.pgv):not(.pgv *):not(.pgd):not(.pgd *):not(.apv):not(.apv *):not(.nav-grp):not(.nav-grp *):not(.lg-mw):not(.lg-mw *):not(.mp-tabs):not(.mp-tabs *):not(.adm-b):not(.adm-b *):not(.lp):not(.lp *):not(.clv):not(.clv *):not(.cdv):not(.cdv *):not(.lab-k):not(.lab-k *):not(.lq):not(.lq *):not(.og):not(.og *):not(.ovg):not(.ovg *):not(.bel):not(.bel *):not(#splash):not(#splash *):not(#ldBar){transition:none!important;animation:none!important}}
 /* ───────── 프로그램 소개 · 강사 신청 ───────── */
 .pgv-tb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 16px}
 .pgv-tb .chips button{display:inline-flex;align-items:center;gap:7px}
@@ -1423,6 +1423,13 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
 .pf-gate{max-width:560px;margin:60px auto;padding:40px 32px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(40,30,35,.08);text-align:center}
 .pf-ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#F3EEEF;margin-bottom:14px}.pf-ic svg{width:28px;height:28px;fill:none;stroke:#8A7F84;stroke-width:2;stroke-linecap:round}
 .pf-gate h1{margin:0 0 10px;font-size:24px;word-break:keep-all}.pf-gate p{margin:0 0 22px;font-size:16px;line-height:1.6;color:var(--mute);word-break:keep-all}
+.pop-w{z-index:130}.pop-c{position:relative;z-index:1;display:flex;flex-direction:column;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 40px);border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 30px 80px rgba(40,20,28,.35)}
+.pop-c img{display:block;width:100%;max-height:62vh;object-fit:contain;background:#F3EEEF}
+.pop-hero{display:grid;place-items:end start;height:120px;padding:18px 24px;background:linear-gradient(135deg,#8E1B3A,#C8303D)}.pop-hero span{font-size:14px;font-weight:800;letter-spacing:.04em;color:#fff;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.18)}
+.pop-b{padding:20px 24px 8px;overflow:auto}.pop-b h2{margin:0 0 8px;font-family:var(--disp);font-weight:400;font-size:26px;line-height:1.3;word-break:keep-all}.pop-b p{margin:0 0 14px;font-size:16px;line-height:1.65;white-space:pre-line;color:#3A3035;word-break:keep-all}
+.pop-go{display:inline-flex;margin-bottom:8px}
+.pop-c footer{display:flex;align-items:center;gap:10px;padding:12px 18px 16px;border-top:1px solid var(--line)}.pop-n{font-size:14px;font-weight:700;color:var(--mute)}
+.pop-l{margin-left:auto;border:0;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.pop-l:focus-visible{outline:2px solid var(--pri);border-radius:6px}
 .iv-mb.off{color:#B4372F}.iv-mb.off i{background:#D9534A}
 .iv-gm{margin-left:6px}
 .snt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px 4px;gap:8px}
@@ -2827,6 +2834,12 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .stk-h .pt{margin:0}.stk-sub{margin:6px 0 0;font-size:17.5px;color:var(--mute);word-break:keep-all}
 .stk-act{display:flex;gap:10px}.stk-act .btn{min-height:48px;padding:0 22px;font-size:18px;border-radius:16px}
+.stk-tbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.stk-tbar .stk-alarm{margin-left:auto}.stk-tbar .stk-tabs{order:0}.stk-alarm{order:1}
+.stk-alarm{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:16px;background:#B4372F;color:#fff;font:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(180,55,47,.3);animation:stkBlink 1.2s ease-in-out infinite}
+.stk-alarm b{font-size:17px;font-weight:800}.stk-alarm span:last-child{font-size:14.5px;font-weight:600;opacity:.92}.stk-alarm:focus-visible{outline:3px solid #F2C14E;outline-offset:2px}
+.stk-ab{width:12px;height:12px;border-radius:50%;background:#FFE08A;box-shadow:0 0 0 4px rgba(255,224,138,.35)}
+@keyframes stkBlink{50%{background:#D9534A;box-shadow:0 0 0 6px rgba(217,83,74,.18),0 8px 22px rgba(180,55,47,.3)}}
+.stk-pop p{margin:0 0 14px;font-size:16px;line-height:1.6;color:var(--ink)}.stk-pop .stk-ll li{grid-template-columns:minmax(0,1fr) auto}.stk-pop .stk-ln{padding:12px}
 .stk-tabs{position:relative;display:flex;gap:10px;flex-wrap:wrap}
 .stk-thumb{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:color-mix(in srgb,var(--c) 9%,#fff);box-shadow:var(--shi),inset 0 0 0 1.5px color-mix(in srgb,var(--c) 30%,#fff);pointer-events:none}
 .stk-thumb.go{transition:transform .42s cubic-bezier(.32,.72,0,1),width .42s cubic-bezier(.32,.72,0,1),background-color .3s ease,box-shadow .3s ease}
@@ -2885,6 +2898,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-ct td.up .num{font-weight:800;color:var(--ink)}.stk-ct td .num{font-size:20px;color:var(--mute)}.stk-ct td small{display:block;font-size:14.5px;color:var(--mute);margin-top:2px}
 .stk-cn{margin:6px 0 0;font-size:14.5px;color:var(--mute);text-align:right}
 .stk-pf select{height:44px;padding:0 34px 0 14px;border:0;border-radius:14px;background:var(--card2);box-shadow:var(--shi);font:inherit;font-size:16px;font-weight:700;color:var(--ink)}.stk-pf select:focus-visible{outline:2px solid var(--pri)}
+.stk-cm{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:999px;background:#3E3438;color:#fff;font-size:12.5px;font-weight:700}.stk-cm::before{content:"";width:6px;height:6px;border-radius:50%;background:#F2C14E}
 .stk-fd{display:inline-block;padding:0 8px;border-radius:6px;font-size:13.5px;font-weight:700;background:color-mix(in srgb,var(--fc) 12%,#fff);color:color-mix(in srgb,var(--fc) 80%,#1d1013)}
 .stk-kd{display:inline-block;padding:0 7px;border:1px solid #DCCFD3;border-radius:6px;font-size:13.5px;font-weight:600;color:#6B5A60;background:#fff}.stk-kd.c{border-style:dashed}
 .stk-tot{display:grid;gap:6px;justify-items:end}.stk-tot b{font-size:23px;font-weight:800}.stk-tot small{margin-left:3px;font-size:14.5px;color:var(--mute);font-weight:700}
@@ -3101,6 +3115,7 @@ const today = new Date(); today.setHours(0,0,0,0);
 const next5 = new Date(today.getFullYear(), today.getMonth()+(today.getDate()>5?1:0), 5);
 
 const DEMO = {
+ popups:[{id:'pdemo',title:'2026 성과공유회 안내',body:'12월 30일 오후 2시, 아산캠퍼스 강석규교육관에서 한 해 성과를 함께 나눠요.\n참석 여부는 메일로 받은 링크에서 알려 주세요.',img:'',link:'',btn:'자세히 보기',who:'전체'}],
  settings:{paydays:'{"공통":{"days":[10,25],"card":15}}',siteName:'2027년 초등학교 방과후 프로그램 공급사업(소외지역형)', org:'호서대학교 AI·SW교육센터', contact:'회계 문의 041-423-2429', footZip:'31470', footAddr:'충남 아산시 고속철대로 71', footJibun:'충남 아산시 배방읍 장재리 1781', footNotice:'호서대학교에서 운영하는 모든 사이트의 콘텐츠는 저작권의 보호를 받는 바, 무단 전재, 복사, 배포 등을 금합니다.', footRights:'Copyright © Hoseo University. All rights reserved.'},
  /* 메인 배너: 제목의 [대괄호]는 형광펜 강조, 설명의 [대괄호]는 굵게. 링크는 #메뉴 또는 https:// 주소(새 창) */
  banners:[
@@ -3274,7 +3289,7 @@ async function apiPost(body,url){
 }
 async function loadContent(){
  CUR_API = CONFIG.API_URL; if(!CONFIG.API_URL) return;
- try{ const j = await apiGet({action:'content'}); if(j.ok){ D = Object.assign({}, DEMO, {notices:[],schedule:[]}, j.data); /* 시트에 연결되면 예시 공지·일정은 보이지 않게 */ if(CONFIG.API_URL===HUB.api){ HUB.raw = String(((j.data||{}).settings||{}).projects||''); HUB.pub={notices:D.notices,schedule:D.schedule}; } else if(HUB.pub) Object.assign(D,HUB.pub); /* 홈 공지·일정은 센터(허브) 것을 모두 같이 봄 */ $('#mode').hidden = true; } else throw 0; }
+ try{ const j = await apiGet({action:'content'}); if(j.ok){ D = Object.assign({}, DEMO, {notices:[],schedule:[],popups:[]}, j.data); /* 시트에 연결되면 예시 공지·일정은 보이지 않게 */ if(CONFIG.API_URL===HUB.api){ HUB.raw = String(((j.data||{}).settings||{}).projects||''); HUB.pub={notices:D.notices,schedule:D.schedule}; } else if(HUB.pub) Object.assign(D,HUB.pub); /* 홈 공지·일정은 센터(허브) 것을 모두 같이 봄 */ $('#mode').hidden = true; } else throw 0; }
  catch(e){ toast('시트 데이터를 불러오지 못해 예시 데이터로 보여 드립니다'); }
 }
 
@@ -3969,6 +3984,24 @@ function rsvpGroupPage(g){ const w=document.createElement('div'); w.id='rsvpg'; 
  (async()=>{ if(!CONFIG.API_URL){ show({inv:RSVP_DEMO.inv,people:[{name:'최수지',t:'',done:true},{name:'강민규',t:'',done:false},{name:'한이슬',t:'',done:false}],closed:false}); return; }
   try{ const j=await apiPost({action:'rsvpGroup',g},HUB.api||CONFIG.API_URL); show(j&&j.ok?j.data:{bad:j&&j.error==='알 수 없는 요청'?'아직 준비 중이에요. 보낸 분께 문의해 주세요.':'회신 링크가 올바르지 않거나 행사 안내가 지워졌어요. 보낸 분께 문의해 주세요.'}); }
   catch(e){ show({bad:'연결하지 못했어요. 잠시 뒤 새로 고침해 주세요.'}); } })(); }
+/* ── 팝업(중요 행사 · 포스터): 시트 「팝업」 탭. 로그인한 사람에게, 「오늘 하루 보지 않기」 누르면 그날은 안 뜸 ── */
+const popImg = u => { u = String(u || '').trim(); const m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/); return m && /drive\.google\.com|docs\.google\.com/.test(u) ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600` : u; };
+function popShow(next) {
+ const done = () => { next && setTimeout(next, 300); };
+ if (!canSee() || document.querySelector('.pop-w')) return done(); const t = ymd(today), seen = k => { try { return localStorage.getItem('ican-pop-' + k) === t; } catch (e) { return false; } };
+ const L = (D.popups || []).filter(p => !seen(p.id) && (p.who === '전체' || !p.who || (p.who === '교수' ? isProf() : !isProf())));
+ if (!L.length) return done(); let i = 0;
+ const w = document.createElement('div'); w.className = 'lg-mw pop-w'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '알림');
+ const draw = () => { const p = L[i], img = popImg(p.img), lk = /^https?:\/\//.test(p.link) ? p.link : '';
+  w.innerHTML = `<div class="lg-bg"></div><section class="pop-c ${img ? 'has-img' : ''}">${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="eager">` : `<div class="pop-hero" aria-hidden="true"><span>알림</span></div>`}
+   <div class="pop-b"><h2>${esc(p.title)}</h2>${p.body ? `<p>${esc(p.body)}</p>` : ''}${lk ? `<a class="btn p pop-go" href="${esc(lk)}" target="_blank" rel="noopener">${esc(p.btn || '자세히 보기')}</a>` : ''}</div>
+   <footer>${L.length > 1 ? `<span class="pop-n num">${i + 1} / ${L.length}</span>` : '<span></span>'}<button type="button" class="pop-l" data-today>오늘 하루 보지 않기</button><button type="button" class="btn sm" data-next>${i < L.length - 1 ? '다음' : '닫기'}</button></footer></section>`;
+  const close = () => { w.querySelector('.pop-c').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 160, fill: 'forwards' }).onfinish = () => { w.remove(); done(); }; };
+  w.querySelector('[data-next]').onclick = () => { if (i < L.length - 1) { i++; draw(); } else close(); };
+  w.querySelector('[data-today]').onclick = () => { try { L.forEach(p => localStorage.setItem('ican-pop-' + p.id, t)); } catch (e) {} close(); };
+  w.querySelector('.lg-bg').onclick = close; w.querySelector('.pop-c').animate([{ opacity: 0, transform: 'translateY(14px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' }); w.querySelector('[data-next]').focus(); };
+ document.body.appendChild(w); draw(); w.addEventListener('keydown', e => { if (e.key === 'Escape') w.querySelector('[data-next]') && w.remove(); });
+}
 /* ── 행사 회신 화면: 메일의 「회신하기」 링크(?rsvp=토큰)로 열림. 로그인 없이 참석 · 식사 · 메모를 적어 보냄. 미리 보기(pv.preview)는 저장하지 않음 ── */
 const RSVP_DEMO={inv:{title:'2026 성과공유회',pj:'소외지역형',date:ymd(addDays(today,13)),end:'',time:'14:00~17:00',place:'호서대 아산캠퍼스 강석규교육관',note:'한 해 성과를 함께 나누는 자리입니다.',askAtt:true,askMeal:true,asks:['숙박'],due:ymd(addDays(today,8)),by:'최수지'},me:{name:'',att:'',meal:'',memo:''},closed:false};
 function rsvpPage(t,pv){ const old=$('#rsvp'); if(old) old.remove(); const w=document.createElement('div'); w.id='rsvp'; w.className='rsv'; document.body.appendChild(w); document.body.classList.add('rv-on');
@@ -5337,7 +5370,7 @@ function loginBind(px,done,multi){ multi=true; const f=$('#'+px+'F'); const eye=
      token=j.token||''; ph=j.phone||''; pjs=Array.isArray(j.pjs)?j.pjs:[]; role=j.role||''; } else ph=SUB.info.phone||'010-1234-5678';
    if(!multi) toks[pj]={token,phone:ph}; /* 사업별 로그인은 그 사업만 */
    if(pjs.length){ const L=projects(), k=L.findIndex(p=>pjs.includes(p.name)); if(k>=0&&!pjs.includes((L[pj]||{}).name)) pj=k; }
-   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL&&!HUB.api,token,pj,toks,reg,mode:multi?'all':'one',pjs,role}); store.set('ican-pj',pj); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n}님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); }
+   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL&&!HUB.api,token,pj,toks,reg,mode:multi?'all':'one',pjs,role}); store.set('ican-pj',pj); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n}님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); setTimeout(()=>popShow(stkLatePop),700); }
   catch(err){ er.textContent='시트 서버에 연결하지 못했어요. 담당자에게 웹 앱 액세스 권한(모든 사용자)을 확인해 달라고 알려 주세요.'; b.disabled=false; b.textContent='로그인'; } }; }
 function loginGate(el,R){ el.innerHTML=`<div class="lg-gate"><section class="card lg-card"><div class="lg-ic"><img class="chr-g" src="${CHR[1]}" alt="" width="110" height="147"><span class="lg-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h1 class="pt" style="font-size:28px;margin:6px 0 4px">로그인이 필요해요</h1><p class="lead" style="margin:0 0 18px"><b>${esc(R.label)}</b> 화면은 센터 연구원만 볼 수 있어요. 연구원 명단의 이름과 비밀번호로 로그인해 주세요.</p>${loginForm('lgG')}</section>
   </div>`;
@@ -5816,21 +5849,18 @@ const stkIc = (t, cls = '') => `<svg class="stk-ic ${cls}" viewBox="0 0 24 24" a
 function stkDemo() {
  const P = projects().filter(p => p.go === 'here').map(p => p.name), pj = i => P[i % Math.max(1, P.length)] || '';
  const items = [
-  ['레고 스파이크 프라임', 0, '반납형', '세트'], ['코드위즈 베이직 키트', 0, '반납형', '세트'], ['태블릿 PC', 1, '반납형', '대'],
-  ['큐로AI 멀티허브', 2, '반납형', '세트'], ['메이킹 재료 꾸러미', 0, '소모형', '개'], ['색종이 · 공작 재료', 1, '소모형', '박스'],
-  ['AI 스피커', 2, '반납형', '대'], ['위즈브릭카', 2, '반납형', '대'], ['활동지 묶음', 3, '소모형', '권'], ['노트북', 3, '반납형', '대']
- ].map((x, i) => ({ id: 'K' + (i + 1), name: x[0], pj: pj(x[1]), kind: x[2], unit: x[3], place: i % 3 ? '지하 3층 창고' : '404호', memo: '', progs: [] }));
+  ['레고 스파이크 프라임', 0, '세트'], ['코드위즈 베이직 키트', 0, '세트'], ['태블릿 PC', -1, '대'], ['큐로AI 멀티허브', 2, '세트'],
+  ['AI 스피커', 2, '대'], ['위즈브릭카', 2, '대'], ['노트북', -1, '대'], ['스파이크 확장 세트', 1, '세트']
+ ].map((x, i) => ({ id: 'K' + (i + 1), name: x[0], pj: x[1] < 0 ? '' : pj(x[1]), kind: '반납형', unit: x[2], place: i % 3 ? '지하 3층 창고' : '404호', memo: '', progs: [] }));
  const pn = n => (progsOf(n).map(p => p.name));
  items.forEach((x, i) => { const L = pn(x.pj); if (L.length) x.progs = [L[i % L.length], ...(i % 2 ? [] : [L[(i + 3) % L.length]])].filter((v, k, a) => v && a.indexOf(v) === k); });
  const d = n => ymd(addDays(today, n)), M = [];
  const mv = (day, item, type, qty, where = '', due = '', by = '최수지') => M.push({ id: 'M' + (M.length + 1), date: d(day), item, type, qty, where, due, by, memo: '' });
- mv(-60, 'K1', '들어옴', 30); mv(-60, 'K2', '들어옴', 40); mv(-55, 'K3', '들어옴', 24); mv(-50, 'K4', '들어옴', 20); mv(-50, 'K5', '들어옴', 300);
- mv(-48, 'K6', '들어옴', 25); mv(-45, 'K7', '들어옴', 16); mv(-45, 'K8', '들어옴', 18); mv(-40, 'K9', '들어옴', 500); mv(-40, 'K10', '들어옴', 12);
- mv(-30, 'K1', '나감', 12, '신방초등학교', d(-2)); mv(-28, 'K2', '나감', 15, '아산배방초등학교', d(10)); mv(-26, 'K3', '나감', 10, '천안용곡초등학교', d(20), '한이슬');
- mv(-20, 'K5', '나감', 120, '신방초등학교'); mv(-18, 'K5', '소모', 120, '신방초등학교'); mv(-15, 'K4', '나감', 8, '당진초등학교', d(5), '강민규');
- mv(-12, 'K1', '회수', 10, '신방초등학교'); mv(-12, 'K1', '분실', 1, '신방초등학교'); mv(-10, 'K6', '소모', 9); mv(-8, 'K9', '나감', 180, '김하늘 강사');
- mv(-6, 'K7', '나감', 6, '홍성초등학교', d(14)); mv(-5, 'K3', '분실', 1); mv(-3, 'K2', '회수', 5, '아산배방초등학교'); mv(-2, 'K8', '나감', 10, '대전갈마초등학교', d(-1), '용미지');
- mv(-1, 'K10', '나감', 4, '김하늘 강사', d(30)); mv(0, 'K5', '들어옴', 100); mv(2, 'K7', '나감', 4, '천안신당초등학교', d(12), '최수지');
+ mv(-60, 'K1', '들어옴', 30); mv(-60, 'K2', '들어옴', 40); mv(-55, 'K3', '들어옴', 24); mv(-50, 'K4', '들어옴', 20); mv(-45, 'K5', '들어옴', 16); mv(-45, 'K6', '들어옴', 18); mv(-40, 'K7', '들어옴', 12); mv(-40, 'K8', '들어옴', 10);
+ mv(-30, 'K1', '나감', 12, '신방초등학교', d(-4)); mv(-28, 'K2', '나감', 15, '아산배방초등학교', d(10)); mv(-26, 'K3', '나감', 10, '천안용곡초등학교', d(20), '한이슬');
+ mv(-15, 'K4', '나감', 8, '당진초등학교', d(5), '강민규'); mv(-12, 'K1', '회수', 10, '신방초등학교'); mv(-12, 'K1', '분실', 1, '신방초등학교');
+ mv(-6, 'K5', '나감', 6, '홍성초등학교', d(14)); mv(-5, 'K3', '분실', 1); mv(-3, 'K2', '회수', 5, '아산배방초등학교'); mv(-2, 'K6', '나감', 10, '대전갈마초등학교', d(-1), '용미지');
+ mv(-1, 'K7', '나감', 4, '김하늘 강사', d(30)); mv(-9, 'K8', '나감', 3, '천안신당초등학교', d(-1), '최수지');
  M.find(m => m.item === 'K2' && m.type === '나감').req = { t: '반납', qty: 10, due: '', memo: '수업이 끝났어요', by: '최수지', at: d(0) };
  M.find(m => m.item === 'K3' && m.type === '나감').req = { t: '연장', qty: 0, due: d(27), memo: '방학 수업 한 주 연장', by: '한이슬', at: d(0) };
  return { items, moves: M };
@@ -5876,7 +5906,8 @@ VIEWS.stock = async el => {
  el.innerHTML = `<div class="stk">
   <header class="stk-h"><div><h1 class="pt">교구대장</h1><p class="stk-sub">교구가 지금 창고에 있는지, 어디에 나가 있는지, 얼마나 사라졌는지</p></div>
    <div class="stk-act"><button type="button" class="btn" id="stkAdd">교구 등록</button><button type="button" class="btn p" id="stkMv">기록하기</button></div></header>
-  <div class="stk-tabs" role="tablist" aria-label="사업단"><span class="stk-thumb" aria-hidden="true"></span>${[{ name: 'all', c: '#8E1B3A' }, ...P, { name: '', c: '#6E6368' }].map(p => { const n = p.name === 'all' ? STK.items.length : STK.items.filter(x => x.pj === p.name).length; return `<button type="button" role="tab" class="stk-tab" data-pj="${esc(p.name)}" style="--c:${p.c}" aria-selected="${STK.pj === p.name}"><i aria-hidden="true"></i>${p.name === 'all' ? '전체' : p.name === '' ? '공통 교구' : esc(stkPjName(p.name))}<b class="num">${n}</b></button>`; }).join('')}</div>
+  <div class="stk-tbar">${(L => L.length ? `<button type="button" class="stk-alarm" id="stkAlarm"><span class="stk-ab" aria-hidden="true"></span><b>반납 늦은 교구 ${L.length}건</b><span>반납 신청하기</span></button>` : '')(stkMyLate())}
+  <div class="stk-tabs" role="tablist" aria-label="사업단"><span class="stk-thumb" aria-hidden="true"></span>${[{ name: 'all', c: '#8E1B3A' }, ...P, { name: '', c: '#6E6368' }].map(p => { const n = p.name === 'all' ? STK.items.length : STK.items.filter(x => x.pj === p.name).length; return `<button type="button" role="tab" class="stk-tab" data-pj="${esc(p.name)}" style="--c:${p.c}" aria-selected="${STK.pj === p.name}"><i aria-hidden="true"></i>${p.name === 'all' ? '전체' : p.name === '' ? '공통 교구' : esc(stkPjName(p.name))}<b class="num">${n}</b></button>`; }).join('')}</div></div>
   <section class="stk-kpis" aria-label="요약">
    ${kpi('보유', sum('total'), '개', `품목 ${I.length}종`, '#8E1B3A', '<svg viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></svg>')}
    ${kpi('창고에 있음', sum('wh'), '개', '지금 바로 쓸 수 있어요', '#8E1B3A', '<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M8 20v-6h8v6"/></svg>')}
@@ -5890,7 +5921,7 @@ VIEWS.stock = async el => {
      <label class="stk-q"><span class="sr">교구 찾기</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="stkQ" type="search" placeholder="교구 이름 찾기…" value="${esc(STK.q)}" autocomplete="off"></label></div>
     ${STK.by === 'prog' ? stkProgView(list, C) : `<div class="stk-th" aria-hidden="true"><span>교구</span><span class="w"><i></i>창고</span><span class="o"><i></i>나가 있음</span><span>사라짐</span><span>보유</span><span></span></div>
     <ul class="stk-rows">${list.map(x => { const c = C[x.id]; return `<li><button type="button" class="stk-r" data-id="${x.id}" aria-label="${esc(x.name)} 자세히"${(f => f ? ` style="--fc:${PFC[f] || '#8A6D72'}" data-fd="${esc(f)}"` : '')(stkField(x))}>
-      <span class="stk-nm"><b>${esc(x.name)}</b><small>${(f => f ? `<span class="stk-fd" style="--fc:${PFC[f] || '#8A6D72'}">${esc(f)}</span>` : '')(stkField(x))}${stkNeul(x.pj) ? '' : `<span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>`}${x.place ? `<span class="stk-pc">${esc(x.place)}</span>` : ''}${STK.pj === 'all' ? esc(stkPjName(x.pj)) : ''}</small>${(x.progs || []).length ? `<small class="stk-pg">${x.progs.map(n => esc(n.replace(/\s*\[.*$/, ''))).join(' · ')}</small>` : ''}</span>
+      <span class="stk-nm"><b>${esc(x.name)}</b><small>${(f => f ? `<span class="stk-fd" style="--fc:${PFC[f] || '#8A6D72'}">${esc(f)}</span>` : '')(stkField(x))}${stkNeul(x.pj) ? '' : `<span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>`}${x.place ? `<span class="stk-pc">${esc(x.place)}</span>` : ''}${x.pj ? (STK.pj === 'all' ? esc(stkPjName(x.pj)) : '') : '<span class="stk-cm">공통 교구</span>'}</small>${(x.progs || []).length ? `<small class="stk-pg">${x.progs.map(n => esc(n.replace(/\s*\[.*$/, ''))).join(' · ')}</small>` : ''}</span>
       <span class="num w ${c.wh <= 0 ? 'zero' : ''}">${stkNum(c.wh)}</span><span class="num o">${c.outN ? stkNum(c.outN) : '—'}</span><span class="num g">${c.gone ? stkNum(c.gone) : '—'}</span>
       <span class="stk-tot"><b class="num">${stkNum(c.total)}<small>${esc(x.unit)}</small></b>${bar(c)}</span></button>
       <button type="button" class="stk-rq" data-mv="${x.id}" aria-label="${esc(x.name)} 기록하기">기록</button></li>`; }).join('') || `<li class="stk-em">${STK.items.length ? '조건에 맞는 교구가 없어요' : '아직 등록된 교구가 없어요. 오른쪽 위 「교구 등록」으로 시작해 보세요'}</li>`}</ul>
@@ -5918,6 +5949,7 @@ VIEWS.stock = async el => {
  $('#stkCmp', el).onclick = () => stkCompare(list[0] && list[0].id, list[1] && list[1].id);
  el.querySelectorAll('[data-pgi]').forEach(b => b.onclick = () => stkDetail(b.dataset.pgi, el));
  el.querySelectorAll('[data-loan]').forEach(b => b.onclick = () => stkLoanDlg(b.dataset.loan, el));
+ { const A = $('#stkAlarm', el); if (A) A.onclick = () => { const L = stkMyLate(); if (L.length === 1) stkLoanDlg(L[0].m.id, el, '반납'); else { const t = $('#stkMy', el); t && t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }; }
  el.querySelectorAll('[data-lq]').forEach(b => b.onclick = () => { const [id, t] = b.dataset.lq.split('|'); stkLoanDlg(id, el, t); });
  el.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => { STK.calD = b.dataset.cd; const y0 = scrollY; VIEWS.stock(el); scrollTo(0, y0); });
  el.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { const d = +b.dataset.cm, V = STK.calM; STK.calM = d ? new Date(V.getFullYear(), V.getMonth() + d, 1) : new Date(today.getFullYear(), today.getMonth(), 1); const y0 = scrollY; VIEWS.stock(el); scrollTo(0, y0); });
@@ -5967,6 +5999,17 @@ function stkLoans() {
  return L.filter(l => l.rem > 0).map(l => ({ ...l, start: l.m.date, due: l.m.due || '', late: !!(l.m.due && l.m.due < t), req: l.m.req || null }));
 }
 const stkMe = () => (AUTH.u || {}).name || '';
+/* 내가 빌렸고 돌려받을 날이 지났는데 반납 · 연장 신청을 안 한 대여 */
+const stkMyLate = () => STK.moves ? stkLoans().filter(l => l.late && !l.req && l.m.by === stkMe()) : [];
+const stkLateDays = l => Math.round((new Date(ymd(today) + 'T00:00:00') - new Date(l.due + 'T00:00:00')) / 864e5);
+/* 3일 넘게 늦었으면 로그인 뒤 한 번 팝업(한 번 닫으면 그날은 다시 안 뜸) */
+async function stkLatePop() { if (!canSee() || isProf()) return; const k = 'ican-stklate-' + ymd(today) + '-' + stkMe(); try { if (localStorage.getItem(k)) return; } catch (e) {}
+ try { await stkLoad(); } catch (e) { return; } const L = stkMyLate().filter(l => stkLateDays(l) >= 3); if (!L.length || document.querySelector('.lg-mw')) return;
+ const { md, close } = labDlg('반납이 늦은 교구가 있어요', `<div class="stk-pop"><p>돌려받을 날이 3일 넘게 지났어요. 반납했다면 「반납 신청」을, 더 써야 한다면 「연장 신청」을 눌러 주세요.</p>
+  <ul class="stk-ll">${L.map(l => `<li class="late"><div class="stk-ln"><b>${esc(l.x.name)} <span class="num">${l.rem}${esc(l.x.unit)}</span></b><small>${esc(l.m.where)} · 돌려받을 날 ${esc(fmtDate(l.due))}</small></div><span class="stk-st">${stkLateDays(l)}일 늦음</span><span class="stk-la"><button type="button" class="btn sm p" data-pl="${l.m.id}|반납">반납 신청</button><button type="button" class="btn sm" data-pl="${l.m.id}|연장">연장 신청</button></span></li>`).join('')}</ul>
+  <div class="lf-a"><button type="button" class="btn" data-later>오늘은 그만 보기</button></div></div>`, { cls: 'stk-dlg' });
+ md.querySelector('[data-later]').onclick = () => { try { localStorage.setItem(k, '1'); } catch (e) {} close(); };
+ md.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { const [id, t] = b.dataset.pl.split('|'); close(); go('stock'); setTimeout(() => stkLoanDlg(id, $('#view'), t), 500); }); }
 const stkLoanSt = l => l.req ? (l.req.t === '반납' ? '반납 확인 기다림' : '연장 확인 기다림') : l.late ? '반납 늦음' : '사용 중';
 const stkLoanCls = l => l.req ? 'req' : l.late ? 'late' : 'on';
 const stkDday = d => { if (!d) return ''; const n = Math.round((new Date(d + 'T00:00:00') - new Date(ymd(today) + 'T00:00:00')) / 864e5); return n === 0 ? '오늘까지' : n > 0 ? `D-${n}` : `${-n}일 늦음`; };
@@ -7140,6 +7183,7 @@ function siteApply(){ const S=D.settings||{};
    lp.remove(); document.body.classList.remove('lp-on'); landing(true,true); const st=(id,x)=>{ const e=document.getElementById(id); if(e&&x) e.value=x; }; st('lpLN',v.n); st('lpLW',v.w); st('lpUN',v.un); st('lpUW',v.uw); if(v.t) $('#lcT2').click(); } }
  startTicker();
  render();
+ setTimeout(()=>popShow(stkLatePop),900);
 })();
 }
 </script>
