@@ -1420,6 +1420,10 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
 .sv-pill{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:120;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(40,30,35,.16);font-size:14.5px;font-weight:800;color:var(--ink)}.sv-pill[hidden]{display:none}
 .sv-pill i{width:9px;height:9px;border-radius:50%;background:#C9BEC3}.sv-pill.busy i{background:#E9A23B;animation:svP 1s ease-in-out infinite}.sv-pill.ok i{background:#22A15F}.sv-pill.bad{color:#B4372F}.sv-pill.bad i{background:#D9534A}
 @keyframes svP{50%{opacity:.35}}
+.pf-gate{max-width:560px;margin:60px auto;padding:40px 32px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(40,30,35,.08);text-align:center}
+.pf-ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#F3EEEF;margin-bottom:14px}.pf-ic svg{width:28px;height:28px;fill:none;stroke:#8A7F84;stroke-width:2;stroke-linecap:round}
+.pf-gate h1{margin:0 0 10px;font-size:24px;word-break:keep-all}.pf-gate p{margin:0 0 22px;font-size:16px;line-height:1.6;color:var(--mute);word-break:keep-all}
+.nav a.plk{opacity:.55}.nav a.plk .nic{background:#F1EEF0;color:#9A8F94}
 .iv-mb.off{color:#B4372F}.iv-mb.off i{background:#D9534A}
 .iv-gm{margin-left:6px}
 .snt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px 4px;gap:8px}
@@ -3146,9 +3150,14 @@ const canSee=()=>!!AUTH.u||ADMIN.on;
 const myPjs=()=>((AUTH.u||{}).pjs)||[];
 const myAll=()=>!myPjs().length;
 function isAll(){ return canSee()&&myPjs().length!==1; }
+/* 교수 계정(연구원 탭 직위에 「교수」): 예산 · 운영 숫자 메뉴는 잠그고, 홈의 예산 카드 · 공지는 보이지 않음 */
+const isProf=()=>canSee()&&/교수/.test((AUTH.u||{}).role||'');
+const PROF_LOCK=new Set(['budget','spend','close','vouch','ipay','kit','report','ops','overview','past']);
+const profLocked=id=>isProf()&&PROF_LOCK.has(id);
+function profGate(el,R){ el.innerHTML=`<div class="pf-gate"><span class="pf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h1>교수님 계정에서는 볼 수 없는 메뉴예요</h1><p>${esc(R.label||'이 메뉴')} 같은 예산 · 운영 현황은 센터 연구원만 볼 수 있어요. 필요하시면 센터 담당자에게 문의해 주세요.</p><button type="button" class="btn p" data-home>홈으로</button></div>`; el.querySelector('[data-home]').onclick=()=>go('home'); }
 function drawNav(){ const li=canSee(); const fo=document.querySelector('.fl [data-go="overview"]'); if(fo) fo.hidden=!isAll(); let gi=0, html='<span class="ind" id="navInd" aria-hidden="true"></span>', done={};
- const item=(r,sub)=>`<a href="#${r.id}" data-r="${r.id}"${r.pj!=null?` data-pj="${r.pj}"`:''} class="${sub?'sub':''}" style="--c:${r.c};--i:${gi++}"><span class="nic"><svg class="i"><use href="#${r.icon}"/></svg>${r.auth&&!li?'<span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>':''}</span><span class="nl">${r.label}</span>${r.auth&&!li?'<span class="sr"> (로그인 필요)</span>':''}</a>`;
- ROUTES.forEach(r=>{ if(r.grp==='acc') return; if(r.id==='overview'&&li&&!isAll()) return; if(r.id==='budget'){ const kids=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here').map(x=>({id:'budget',pj:x.i,label:esc((x.p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(x.p.name)),icon:'i-won',c:x.p.c,auth:true})); const g=NAVG.bud; html+=`<div class="nav-grp ${NAVOPEN.bud?'open':''}" data-g="bud" style="--c:${g.c}"><button type="button" class="nav-gh" aria-expanded="${!!NAVOPEN.bud}" style="--i:${gi++}"><span class="nic"><svg class="i"><use href="#${g.icon}"/></svg></span><span class="nl">${g.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-sub"><div>${kids.map(k=>item(k,true)).join('')}</div></div></div>`; return; } if(r.id==='overview'&&!isAll()) return; if(r.id==='past'&&!projects().some(p=>p.go==='ended')) return; if(!r.grp){ html+=item(r); return; } if(done[r.grp]) return; done[r.grp]=1; const g=NAVG[r.grp], kids=ROUTES.filter(x=>x.grp===r.grp);
+ const item=(r,sub)=>profLocked(r.id)?`<a href="#${r.id}" data-r="${r.id}" class="plk" aria-disabled="true" style="--c:#9A8F94;--i:${gi++}"><span class="nic"><svg class="i"><use href="#${r.icon}"/></svg><span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span><span class="nl">${r.label}</span><span class="sr"> (잠김)</span></a>`:`<a href="#${r.id}" data-r="${r.id}"${r.pj!=null?` data-pj="${r.pj}"`:''} class="${sub?'sub':''}" style="--c:${r.c};--i:${gi++}"><span class="nic"><svg class="i"><use href="#${r.icon}"/></svg>${r.auth&&!li?'<span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>':''}</span><span class="nl">${r.label}</span>${r.auth&&!li?'<span class="sr"> (로그인 필요)</span>':''}</a>`;
+ ROUTES.forEach(r=>{ if(r.grp==='acc') return; if(profLocked(r.id)){ if(r.id!=='past'||projects().some(p=>p.go==='ended')) html+=item(r); return; } if(r.id==='overview'&&li&&!isAll()) return; if(r.id==='budget'){ const kids=projects().map((p,i)=>({p,i})).filter(x=>x.p.go==='here').map(x=>({id:'budget',pj:x.i,label:esc((x.p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(x.p.name)),icon:'i-won',c:x.p.c,auth:true})); const g=NAVG.bud; html+=`<div class="nav-grp ${NAVOPEN.bud?'open':''}" data-g="bud" style="--c:${g.c}"><button type="button" class="nav-gh" aria-expanded="${!!NAVOPEN.bud}" style="--i:${gi++}"><span class="nic"><svg class="i"><use href="#${g.icon}"/></svg></span><span class="nl">${g.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-sub"><div>${kids.map(k=>item(k,true)).join('')}</div></div></div>`; return; } if(r.id==='overview'&&!isAll()) return; if(r.id==='past'&&!projects().some(p=>p.go==='ended')) return; if(!r.grp){ html+=item(r); return; } if(done[r.grp]) return; done[r.grp]=1; const g=NAVG[r.grp], kids=ROUTES.filter(x=>x.grp===r.grp);
   html+=`<div class="nav-grp ${NAVOPEN[r.grp]?'open':''}" data-g="${r.grp}" style="--c:${g.c}"><button type="button" class="nav-gh" aria-expanded="${!!NAVOPEN[r.grp]}" style="--i:${gi++}"><span class="nic"><svg class="i"><use href="#${g.icon}"/></svg></span><span class="nl">${g.label}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-sub"><div>${kids.map(k=>item(k,true)).join('')}</div></div></div>`; });
  $('#nav').innerHTML=html;
  document.querySelectorAll('#nav [data-pj]').forEach(a=>a.onclick=async e=>{ e.preventDefault(); const i=+a.dataset.pj; if(i!==pjCur().i) await switchPj(i); if(location.hash==='#budget') render(); else location.hash='budget'; });
@@ -3225,7 +3234,7 @@ function render(){
  const R=ROUTES.find(x=>x.id===r)||{}; if(R.grp&&!NAVOPEN[R.grp]){ NAVOPEN[R.grp]=true; const g=document.querySelector(`.nav-grp[data-g="${R.grp}"]`); if(g){ g.classList.add('open'); g.querySelector('.nav-gh').setAttribute('aria-expanded','true'); } }
  document.querySelectorAll('#nav a').forEach(a=>{ if(a.dataset.r===r&&(a.dataset.pj==null||+a.dataset.pj===pjCur().i)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
  moveInd();
- clearTimeout(heroTimer); clearTimeout(qTimer); $('#view').innerHTML = ''; if(R.auth&&!canSee()) loginGate($('#view'),R); else VIEWS[r]($('#view')); window.scrollTo({top:0});
+ clearTimeout(heroTimer); clearTimeout(qTimer); $('#view').innerHTML = ''; if(R.auth&&!canSee()) loginGate($('#view'),R); else if(profLocked(r)) profGate($('#view'),R); else VIEWS[r]($('#view')); window.scrollTo({top:0});
  const label=(ROUTES.find(x=>x.id===r)||{}).label||'홈'; document.title = `${label} | 사업 현황 센터 · ${pjCur().p.name||'2027 방과후 공급사업(소외지역형)'}`;
  if(rendered && location.hash){ const hd=$('#view h1, #view h2'); if(hd){ hd.setAttribute('tabindex','-1'); hd.focus({preventScroll:true}); } }
  rendered=true;
@@ -3238,7 +3247,7 @@ setTimeout(()=>landing(),0);
 let tkI=0, tkTimer;
 function startTicker(){
  const list=[...D.notices].sort((a,b)=>(b.important==='Y')-(a.important==='Y')||String(b.date).localeCompare(a.date));
- if(!list.length) return;
+ if(!list.length||isProf()) return;
  $('#ticker').hidden=false;
  const show=()=>{
   const n=list[tkI%list.length]; const box=$('#tkMsg'); const old=box.firstElementChild;
@@ -3414,14 +3423,14 @@ VIEWS.home = el => {
  const has = new Set(D.schedule.map(s=>s.date));
  el.innerHTML = `
  ${bigCalHTML()}
- <section class="quick" id="quick" aria-roledescription="carousel" aria-label="바로가기">
+ ${isProf()?'':`<section class="quick" id="quick" aria-roledescription="carousel" aria-label="바로가기">
   <div class="qhead"><h2>사업단별 예산</h2><p>카드를 누르면 아래에 그 사업단 예산이 보여요</p></div>
   <div class="qstage" id="qstage" tabindex="0">${QT.map((t,i)=>`<button class="qc" style="--c:${t.c}" data-i="${i}" aria-label="${t.t}: ${t.s}"><span class="chip">${pad(i+1)}</span><span class="ill">${t.ill||QICONS[t.q||t.r]||`<svg viewBox="0 0 132 118" aria-hidden="true"><ellipse cx="66" cy="106" rx="40" ry="5" fill="rgba(0,0,0,.06)"/><rect x="30" y="18" width="72" height="80" rx="20" fill="#fff" stroke="#eee" stroke-width="2"/><svg x="44" y="34" width="44" height="44" viewBox="0 0 24 24" class="i" style="color:${t.c}"><use href="#${t.i}"/></svg></svg>`}</span><h3>${t.t}</h3><p>${t.s}</p><span class="go">${t.go||'바로 가기'}<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}</div>
   <div class="qctl"><button class="nb" id="qPrev" aria-label="이전 카드"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nb" id="qPlay" aria-label="자동 넘김 멈추기"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><div class="qdots" id="qdots">${QT.map((t,i)=>`<button aria-label="${t.t}"></button>`).join('')}</div><button class="nb" id="qNext" aria-label="다음 카드"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
- </section>
- ${labHomeHTML()}
+ </section>`}
+ ${isProf()?'':labHomeHTML()}
  <div class="grid hm2">
-  <section class="card nc" id="notices">
+  ${isProf()?'':`<section class="card nc" id="notices">
    <div class="hd"><span class="bell mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#gbell"/></svg></span><h2>공지사항</h2><span class="pill">${D.notices.length}건</span>${canSee()?'<button type="button" class="btn sm nt-new" id="ntNew">공지 쓰기</button>':''}</div>
    <ul class="nlist" id="nlist">${[...D.notices].map((n,i)=>({n,i})).sort((a,b)=>(b.n.important==='Y')-(a.n.important==='Y')||String(b.n.date).localeCompare(a.n.date)).map(({n,i},j)=>{const d=new Date(n.date); const fresh=dday(n.date)>=-3; return `<li class="${n.important==='Y'?'imp':''} ${i===openNotice?'open':''} ${j>=NOTICE_SHOW&&i!==openNotice?'extra':''}">
     <button class="nrow" data-n="${i}" aria-expanded="${i===openNotice}"><span class="ndate"><b>${isNaN(d)?'':(d.getMonth()+1)+'월'}</b><i>${isNaN(d)?'':d.getDate()}</i></span>
@@ -3429,7 +3438,7 @@ VIEWS.home = el => {
      <svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
     ${n.body||canSee()?`<div class="nbody2"><div>${n.body?markText(n.body):''}${canSee()?`<p class="nt-ed">${n.by?`<span>${esc(n.by)}</span>`:''}<button type="button" class="btn sm" data-ned="${i}">수정</button></p>`:''}</div></div>`:''}</li>`}).join('') || '<li class="empty">공지가 없습니다</li>'}</ul>
    ${D.notices.length>NOTICE_SHOW?`<button class="nmore" id="nmore" aria-expanded="false"><span>공지 ${D.notices.length-NOTICE_SHOW}건 더보기</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`:''}
-  </section>
+  </section>`}
   ${canSee()?`<section class="card rq-home" id="rqHome" aria-busy="true"><div class="hd"><h2>직원 요청</h2><span class="pill" id="rqHn">…</span><a class="more" href="#reqs" data-go="reqs">전체 보기</a></div><ul class="rq-hl" id="rqHl"><li class="empty">불러오는 중…</li></ul></section>`:''}
  </div>`;
  reqHomeFill();
@@ -5549,7 +5558,7 @@ async function labReady(force){ const k=labKey(); if(!force&&LAB.key===k&&LAB.da
   else { const u=AUTH.u; if(!u||!u.token) return null;
    try{ const j=await apiPost({action:'data',token:u.token,pj:pjCur().p.name||''}); if(!j||!j.ok){ if(j&&j.error==='NEED_LOGIN'){ labExpired(); return null; } throw new Error(j&&j.error||'ERR'); } d=j.data||{}; }
    catch(e){ toast('사업단 시트를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'); return null; }
-   (CONFIG.API_URL===HUB.api?['notices','schedule','programs']:['programs']).forEach(x=>{ if(Array.isArray(d[x])) D[x]=d[x]; }); if(CONFIG.API_URL===HUB.api){ HUB.pub={notices:D.notices,schedule:D.schedule}; LAB.fresh=true; } try{ tkI=0; $('#ticker').hidden=!D.notices.length; startTicker(); }catch(e){} }
+   (CONFIG.API_URL===HUB.api?['notices','schedule','programs']:['programs']).forEach(x=>{ if(Array.isArray(d[x])) D[x]=d[x]; }); if(CONFIG.API_URL===HUB.api){ HUB.pub={notices:D.notices,schedule:D.schedule}; LAB.fresh=true; } try{ tkI=0; $('#ticker').hidden=!D.notices.length||isProf(); startTicker(); }catch(e){} }
   d.budget=d.budget||[]; d.exp=(d.exp||[]).map(e=>({...e,amount:Number(e.amount)||0,status:e.status==='plan'||e.status==='예정'||e.status==='쓸 예정'?'plan':'done'})); d.ops=d.ops||[];
   LAB.key=k; LAB.data=d; setTimeout(()=>bellRefresh(),0); return d; })();
  try{ return await LAB.busy; } finally{ LAB.busy=null; } }
