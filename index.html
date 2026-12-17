@@ -1416,6 +1416,7 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
 .pgt-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
 .pgt-b i{width:10px;height:10px;border-radius:3px;background:var(--c)}.pgt-b b{font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--bg,#F3EEEF)}
 .pgt-b[aria-selected=true]{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff);color:color-mix(in srgb,var(--c) 75%,#1D2B53)}
+.pg-x-st{margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
 .pgt-b:active{transform:scale(.97)}.pgt-b:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .pcf-tb{display:flex;gap:4px;border-bottom:1.5px solid var(--line);margin:-4px 0 12px}.pcf-tb button{border:0;background:none;font:inherit;font-weight:800;color:var(--mute);padding:10px 12px;border-bottom:3px solid transparent;margin-bottom:-1.5px;cursor:pointer}.pcf-tb button[aria-selected=true]{color:var(--ink,#2a2022);border-color:var(--pri)}.pcf-tb b{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--bg,#F3EEEF)}
 .pcf-body{max-height:min(58vh,560px);overflow:auto;overscroll-behavior:contain;padding:2px}
@@ -4697,7 +4698,19 @@ const PG_GR0=['1~2학년','3~4학년','5~6학년'];
 /* 공통 목록 학년(예: 초3~4)을 사업단 학년 구분에 맞춤: 「중학교」처럼 학교급 이름이면 학교급으로, 「3~4학년」처럼 숫자면 학년 범위로 */
 const schoolOf=t=>/^\s*(초|초등)/.test(t)?'초':/^\s*(중|중학)/.test(t)?'중':/^\s*(고|고등)/.test(t)?'고':'';
 const gradeLabels=(g,labels)=>{ const gs=schoolOf(g)||'초', m=String(g).match(/(\d)\D+(\d)/); return labels.filter(l=>{ const ls=schoolOf(l), n=String(l).match(/(\d)\D+(\d)/); if(ls&&ls!==gs) return false; if(n&&m) return +m[1]<=+n[2]&&+m[2]>=+n[1]; return !!ls||!n; }); };
-const progCfgRaw = name => { try{ const o=JSON.parse((D.settings||{})['progCfg:'+name]||'null'); return o&&typeof o==='object'&&Array.isArray(o.list)?o:null; }catch(e){ return null; } };
+/* 운영센터가 따로 있는 사업(방학집중형)은 프로그램을 그 운영센터 목록(계획서 27종)에서 그대로 읽어 옴: 두 곳에 따로 적어 서로 어긋나지 않게. 현황 센터에서는 보기만 */
+const PROG_EXT=[[/방학집중형/,'https://hoseoican.github.io/ican-vac-ops/']];
+const progExtSite = name => (PROG_EXT.find(([re])=>re.test(name))||[])[1]||'';
+const PROG_X={};   /* 사업 이름 → {cfg} | {err} | {busy} */
+function progExtCfg(C){ const L=a=>Array.isArray(a)?a.filter(Boolean):[];
+ return {fields:PFIELDS.map(n=>({n,c:PFC[n]})),grades:PG_GR0.slice(),ai:true,list:C.map(p=>({no:0,name:String(p.name||''),field:PFIELDS.includes(p.field)?p.field:'창의과학',grade:gradeLabels(p.grade||'',PG_GR0),ses:+p.ses||0,ai:!!p.ai,
+  content:[p.content,p.kind&&('운영 형태: '+p.kind),p.grade&&('대상: '+p.grade+(p.ppl?' · '+p.ppl:'')),p.sesNote&&('수업: '+(p.sesTxt||p.ses)+'차시 · '+p.sesNote),p.mat&&('교구: '+p.mat),p.region&&('지역: '+p.region)].filter(Boolean).join('\n'),
+  merit:[p.kw,...L(p.req).map(x=>'운영 조건: '+x)].filter(Boolean).join('\n')}))}; }
+async function progExtLoad(name,force){ const site=progExtSite(name); if(!site) return; const X=PROG_X[name]; if(X&&(X.busy||(X.cfg&&!force))) return; PROG_X[name]={busy:true};
+ try{ const t=await (await fetch(site+'index.html',{cache:'no-cache'})).text(), m=t.match(/const CATALOG=(\[[\s\S]*?\]);\n/); if(!m) throw 0; const C=JSON.parse(m[1]); if(!Array.isArray(C)) throw 0; PROG_X[name]={cfg:progExtCfg(C)}; }
+ catch(e){ PROG_X[name]={err:true}; }
+ if((location.hash||'').slice(1).split('?')[0]==='programs') render(); }
+const progCfgRaw = name => { if(progExtSite(name)) return (PROG_X[name]||{}).cfg||{fields:[],grades:[],ai:true,list:[]}; try{ const o=JSON.parse((D.settings||{})['progCfg:'+name]||'null'); return o&&typeof o==='object'&&Array.isArray(o.list)?o:null; }catch(e){ return null; } };
 function progCfg(name){ const c=progCfgRaw(name); if(c) return {fields:c.fields&&c.fields.length?c.fields:PFIELDS.map(n=>({n,c:PFC[n]})),grades:c.grades&&c.grades.length?c.grades:PG_GR0.slice(),ai:c.ai!==false,list:c.list};
  let old=null; try{ const o=JSON.parse((D.settings||{}).progSets||'{}'); if(Array.isArray(o[name])) old=o[name]; }catch(e){}
  const nos=new Set(old||(/소외지역형/.test(name)?TERM1:[]));
@@ -4730,7 +4743,8 @@ const IC = {
 VIEWS.programs = el => {
  const pjn=progPj(), C=progCfg(pjn), L=progs(), cnt=f=>L.filter(p=>p.field===f).length, PJL=progPjs(), sn=n=>(String(n).match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(n), FN=C.fields.map(x=>x.n), aiOn=C.ai&&L.some(p=>p.ai);
  if(PG.f!=='전체'&&!cnt(PG.f)) PG.f='전체'; if(PG.g!=='all'&&!C.grades.includes(PG.g)) PG.g='all'; if(!aiOn) PG.ai=false;
- el.innerHTML = `<div class="pgv"><div class="pgv-h"><h1 class="pt">프로그램 소개</h1>${canSee()?'<button type="button" class="btn sm" id="pgPick">프로그램 설정</button>':''}</div>
+ el.innerHTML = `<div class="pgv"><div class="pgv-h"><h1 class="pt">프로그램 소개</h1>${progExtSite(pjn)?`<a class="btn sm" href="${esc(progExtSite(pjn))}#prog" target="_blank" rel="noopener">${esc(sn(pjn))} 운영센터에서 고치기</a>`:canSee()?'<button type="button" class="btn sm" id="pgPick">프로그램 설정</button>':''}</div>
+ ${progExtSite(pjn)&&!(PROG_X[pjn]||{}).cfg?`<p class="pg-x-st" role="status">${(PROG_X[pjn]||{}).err?`${esc(sn(pjn))} 운영센터 프로그램 목록을 읽지 못했어요. <button type="button" class="btn sm" id="pgXr">다시 읽기</button>`:`${esc(sn(pjn))} 운영센터에서 프로그램 목록을 읽는 중…`}</p>`:''}
  <div class="pgt" role="tablist" aria-label="사업단">${PJL.map(p=>`<button type="button" role="tab" class="pgt-b" data-pj="${esc(p.name)}" style="--c:${p.c}" aria-selected="${p.name===pjn}"><i aria-hidden="true"></i>${esc(sn(p.name))}<b class="num">${progCfg(p.name).list.length}</b></button>`).join('')}</div>
  <p class="lead">${esc(sn(pjn))} 사업에서 운영하는 <span class="hl">${FN.filter(cnt).length}개 분야 ${L.length}개</span> 프로그램이에요. 카드를 누르면 자세히 볼 수 있어요.</p>
  <div class="pgv-tb"><div class="pgf" id="pgF" role="group" aria-label="분야"><span class="pgf-in" aria-hidden="true"></span>${['전체',...FN.filter(cnt)].map(f=>`<button type="button" data-f="${esc(f)}" style="--fc:${f==='전체'?'#2a2022':pfc(f)}" aria-pressed="${PG.f===f}">${esc(f)}<b>${f==='전체'?L.length:cnt(f)}</b></button>`).join('')}</div>
@@ -4742,10 +4756,11 @@ VIEWS.programs = el => {
  </div>`;
  el.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{ if(PG.pj===b.dataset.pj) return; PG.pj=b.dataset.pj; PG.f='전체'; VIEWS.programs(el); });
  const pk=$('#pgPick',el); if(pk) pk.onclick=()=>progCfgDlg(pjn,()=>VIEWS.programs(el));
+ PJL.forEach(p=>progExtLoad(p.name)); const xr=$('#pgXr',el); if(xr) xr.onclick=()=>{ delete PROG_X[pjn]; progExtLoad(pjn); render(); };
  const grid=$('#pgG',el);
  const list=()=>L.filter(p=>(PG.f==='전체'||p.field===PG.f)&&(PG.g==='all'||!p.grades.length||p.grades.includes(PG.g))&&(!PG.ai||p.ai)&&(!PG.q||(p.name+p.content+p.merit).toLowerCase().includes(PG.q.toLowerCase())));
  const card=p=>`<button type="button" class="pg-c" data-no="${p.no}" style="--fc:${pfc(p.field)}" aria-haspopup="dialog"><span class="pg-im"><img src="${esc(progImg(p))}" alt="" width="560" height="373" loading="lazy">${p.ai?'<span class="pg-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/></svg>X+AI</span>':''}</span>
-  <span class="pg-bd"><span class="pg-tg"><i></i>${esc(p.field)}<span>${esc(p.grade)} · ${esc(p.ses)}차시</span></span><h3>${esc(p.name)}</h3><p>${esc(p.content)}</p><span class="pg-more">자세히 보기${IC.arr}</span></span></button>`;
+  <span class="pg-bd"><span class="pg-tg"><i></i>${esc(p.field)}<span>${esc(p.grade)} · ${esc(p.ses)}차시</span></span><h3>${esc(p.name)}</h3><p>${esc(String(p.content||"").split("\n")[0])}</p><span class="pg-more">자세히 보기${IC.arr}</span></span></button>`;
  const draw=(anim)=>{
   const before=new Map(); if(anim) grid.querySelectorAll('.pg-c').forEach(c=>before.set(c.dataset.no,c.getBoundingClientRect()));
   const ls=list(); $('#pgCnt',el).innerHTML=`<b>${ls.length}</b>개`;
