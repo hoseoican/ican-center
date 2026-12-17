@@ -2593,7 +2593,7 @@ body.rv-on{overflow:hidden}
 .sd-lb{display:flex;align-items:baseline;gap:8px}.sd-lb small{font-size:12.5px;font-weight:600;color:var(--mute)}
 .lf .sc-rp input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:0;flex:none;accent-color:var(--pri)}.sd-big .sc-rp{font-size:15.5px;color:#2A2226;cursor:pointer;width:max-content}
 .sd-big .sc-who{min-height:52px}.sd-big .lf-a .btn{height:50px;padding:0 28px;font-size:16px;font-weight:800;border-radius:14px}
-.iv-g{display:grid;gap:18px}.iv-c{display:grid;gap:18px;align-content:start;min-width:0}.iv-due{width:200px;max-width:100%}
+.iv-g{display:grid;gap:18px}.iv-c{display:grid;gap:18px;align-content:start;min-width:0}.iv-due{width:200px;max-width:100%}.iv-tm{max-width:360px}
 @media (min-width:1000px){.iv-g{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 40px}.iv-to{padding-left:40px;margin-left:-40px;border-left:1px solid #F0E8EB}.iv-to .sm-row{grid-template-columns:1fr;gap:10px}.iv-to .sm-row.top .sm-l{padding-top:0}.iv-to .pk-l{max-height:min(420px,46vh)}}
 .iv-big input[type=date],.iv-big input[type=time],.sd-big input[type=date]{height:54px;min-height:54px;font-size:17.5px;font-weight:700;padding:0 14px;cursor:pointer;font-variant-numeric:tabular-nums}
 .iv-big .sm-dt input[type=date]{width:200px}.iv-big .sm-dt input[type=time]{width:160px}.iv-big .iv-due{width:220px}
@@ -3679,7 +3679,7 @@ function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
   <label class="sm-row"><span class="sm-l">사업</span><select id="ivP">${pjOpts(tab&&tab!=='-'?tab:'')}</select></label>
   <label class="sm-row"><span class="sm-l">행사명</span><input id="ivT" maxlength="100" placeholder="예: 2026 성과공유회…" autocomplete="off"></label>
   <div class="sm-row"><span class="sm-l">날짜</span><div class="sm-dt"><input id="ivD" type="date" value="${ymdAdd(t0,14)}" aria-label="시작 날짜"><span>~</span><input id="ivE" type="date" aria-label="끝 날짜 (하루면 비워 두기)"><small class="sm-hn">하루 행사면 끝 날짜는 비워 두기</small></div></div>
-  <div class="sm-row"><span class="sm-l">시간</span><div class="sm-dt"><input id="ivS" type="time" value="14:00" aria-label="시작 시각"><span>~</span><input id="ivU" type="time" value="17:00" aria-label="끝 시각"></div></div>
+  <label class="sm-row"><span class="sm-l">시간</span><input id="ivTm" maxlength="40" placeholder="예: 오후 2시 ~ 5시…" autocomplete="off" class="iv-tm"></label>
   <label class="sm-row"><span class="sm-l">장소</span><input id="ivL" maxlength="120" placeholder="예: 호서대 아산캠퍼스 강석규교육관…" autocomplete="off"></label>
   <div class="sm-row"><span class="sm-l">물어볼 것</span><div class="sm-ask"><label><input type="checkbox" id="ivA" checked>참석 여부</label><label><input type="checkbox" id="ivM" checked>식사 여부</label><span class="sm-xq" id="ivX"></span><span class="sm-xa"><input id="ivXi" maxlength="20" placeholder="예: 숙박…" aria-label="물어볼 것 추가" autocomplete="off"><button type="button" class="btn sm" id="ivXb">+ 추가</button></span></div></div>
   <label class="sm-row"><span class="sm-l">회신 마감</span><input id="ivDue" type="date" value="${ymdAdd(t0,10)}" class="iv-due"></label>
@@ -3696,8 +3696,8 @@ function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
  /* 행사 안내 */
  { const IV=$('#smInv',md), ER=$('.lf-e',IV), B=$('#ivB',md), A=arm(B,()=>`${pk.n()}명에게 보내기`), pk=pplPicker($('#ivTo',md),()=>A.reset());
   IV.addEventListener('input',()=>A.reset());
-  const val=()=>{ const g=id=>$(id,md).value.trim(), S=g('#ivS'), U=g('#ivU'), pj=$('#ivP',md).value;
-   return {pj, pjName:pjTag(pjOfSched({pj})), title:g('#ivT'), date:g('#ivD'), end:g('#ivE')>g('#ivD')?g('#ivE'):'', time:S?(S+(U?'~'+U:'')):'', place:g('#ivL'), note:g('#ivN'), askAtt:$('#ivA',md).checked, askMeal:$('#ivM',md).checked, asks:[...XQ], due:g('#ivDue')}; };
+  const val=()=>{ const g=id=>$(id,md).value.trim(), pj=$('#ivP',md).value;
+   return {pj, pjName:pjTag(pjOfSched({pj})), title:g('#ivT'), date:g('#ivD'), end:g('#ivE')>g('#ivD')?g('#ivE'):'', time:g('#ivTm'), place:g('#ivL'), note:g('#ivN'), askAtt:$('#ivA',md).checked, askMeal:$('#ivM',md).checked, asks:[...XQ], due:g('#ivDue')}; };
   /* 물어볼 것 직접 추가(예: 숙박): 받는 사람은 「예 / 아니요」로 답함. 최대 5개 */
   const XQ=[], XI=$('#ivXi',md), drawX=()=>{ $('#ivX',md).innerHTML=XQ.map((q,i)=>`<label class="sm-xc"><input type="checkbox" checked data-i="${i}">${esc(q)} 여부<button type="button" data-i="${i}" aria-label="${esc(q)} 빼기">×</button></label>`).join('');
    $('#ivX',md).querySelectorAll('input').forEach(c=>c.onchange=()=>{ XQ.splice(+c.dataset.i,1); drawX(); A.reset(); }); $('#ivX',md).querySelectorAll('button').forEach(b=>b.onclick=e=>{ e.preventDefault(); XQ.splice(+b.dataset.i,1); drawX(); A.reset(); }); $('.sm-xa',md).hidden=XQ.length>=5; };
