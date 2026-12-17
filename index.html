@@ -1372,7 +1372,7 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);white-space:normal}.stack td:empty{display:none}.stack td.num{text-align:start}
 }
 /* 컴퓨터의 '애니메이션 효과 끄기'는 배너를 뺀 나머지에만 적용 (배너는 멈춤 버튼으로 끌 수 있음) */
-@media (prefers-reduced-motion:reduce){body :not(.rsv):not(.rsv *):not(.bc-nw):not(.bc-nw *):not(.bc-tabs):not(.bc-tabs *):not(.dcv):not(.dcv *):not(.hero):not(.hero *):not(.ticker):not(.ticker *):not(.quick):not(.quick *):not(.rail):not(.rail *):not(.railtog):not(.railtog *):not(.fguide):not(.fguide *):not(.cd):not(.cd *):not(.rolepick):not(.rolepick *):not(.as):not(.as *):not(.pgv):not(.pgv *):not(.pgd):not(.pgd *):not(.apv):not(.apv *):not(.nav-grp):not(.nav-grp *):not(.lg-mw):not(.lg-mw *):not(.mp-tabs):not(.mp-tabs *):not(.adm-b):not(.adm-b *):not(.lp):not(.lp *):not(.clv):not(.clv *):not(.cdv):not(.cdv *):not(.lab-k):not(.lab-k *):not(.lq):not(.lq *):not(.og):not(.og *):not(.ovg):not(.ovg *):not(.bel):not(.bel *):not(#splash):not(#splash *):not(#ldBar){transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){body :not(.rsv):not(.rsv *):not(.snt *):not(.bc-nw):not(.bc-nw *):not(.bc-tabs):not(.bc-tabs *):not(.dcv):not(.dcv *):not(.hero):not(.hero *):not(.ticker):not(.ticker *):not(.quick):not(.quick *):not(.rail):not(.rail *):not(.railtog):not(.railtog *):not(.fguide):not(.fguide *):not(.cd):not(.cd *):not(.rolepick):not(.rolepick *):not(.as):not(.as *):not(.pgv):not(.pgv *):not(.pgd):not(.pgd *):not(.apv):not(.apv *):not(.nav-grp):not(.nav-grp *):not(.lg-mw):not(.lg-mw *):not(.mp-tabs):not(.mp-tabs *):not(.adm-b):not(.adm-b *):not(.lp):not(.lp *):not(.clv):not(.clv *):not(.cdv):not(.cdv *):not(.lab-k):not(.lab-k *):not(.lq):not(.lq *):not(.og):not(.og *):not(.ovg):not(.ovg *):not(.bel):not(.bel *):not(#splash):not(#splash *):not(#ldBar){transition:none!important;animation:none!important}}
 /* ───────── 프로그램 소개 · 강사 신청 ───────── */
 .pgv-tb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 16px}
 .pgv-tb .chips button{display:inline-flex;align-items:center;gap:7px}
@@ -1417,6 +1417,16 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
 .pgt-b i{width:10px;height:10px;border-radius:3px;background:var(--c)}.pgt-b b{font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--bg,#F3EEEF)}
 .pgt-b[aria-selected=true]{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff);color:color-mix(in srgb,var(--c) 75%,#1D2B53)}
 .iv-mb{margin-right:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute)}.iv-mb i{width:8px;height:8px;border-radius:50%;background:#C9BEC3}.iv-mb.on{color:#1C7A4A}.iv-mb.on i{background:#22A15F}
+.iv-mb.off{color:#B4372F}.iv-mb.off i{background:#D9534A}
+.iv-gm{margin-left:6px}
+.snt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px 4px;gap:8px}
+.snt-ic{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#F3EEEF;margin-bottom:6px}
+.snt-ic svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.snt-ic.ok{background:#22A15F}.snt-ic.ok svg{opacity:1}.snt-ic.bad{background:#D9534A}
+.snt-ic.wait i{position:absolute;inset:6px;border-radius:50%;border:3px solid #E7DDE1;border-top-color:#C8303D;animation:sntSpin .9s linear infinite}
+@keyframes sntSpin{to{transform:rotate(360deg)}}
+.snt-h{margin:0;font-size:24px;line-height:1.35;word-break:keep-all}.snt-s{margin:0;font-size:16px;font-weight:700;color:var(--ink)}.snt-g{margin:4px 0 6px;max-width:440px;font-size:15px;line-height:1.6;color:var(--mute);word-break:keep-all}
+.snt .lf-a{width:100%;justify-content:center}.snt .lf-a .btn{min-width:140px}
 .rv-who{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
 .rv-who button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:58px;padding:12px 16px;border:1.5px solid var(--line,#EADFE3);border-radius:14px;background:#fff;font:inherit;font-size:17px;cursor:pointer;text-align:left;transition:border-color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
 .rv-who button:hover{border-color:#C8303D}.rv-who button:active{transform:scale(.97)}.rv-who button:focus-visible{outline:2px solid #C8303D;outline-offset:2px}.rv-who b{word-break:keep-all}.rv-who small{font-size:12.5px;font-weight:700;color:#1C7A4A}
@@ -3694,7 +3704,7 @@ function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
   <label class="sm-row"><span class="sm-l">회신 마감</span><input id="ivDue" type="date" value="${ymdAdd(t0,10)}" class="iv-due"></label>
   <label class="sm-row top"><span class="sm-l">덧붙일 말</span><textarea id="ivN" rows="3" maxlength="1500" placeholder="예: 한 해 성과를 함께 나누는 자리입니다…"></textarea></label></div>
   <div class="iv-c iv-to"><div class="sm-row top"><span class="sm-l">받는 사람</span><div id="ivTo">${PICK_HTML}</div></div></div></div>
-  <p class="lf-e" role="alert"></p><div class="lf-a"><span class="iv-mb ${mbOn()?'on':''}" role="status"><i aria-hidden="true"></i>${mbOn()?'학교 메일로 한 통에 묶어 보내요':'메일 매크로가 꺼져 있어 센터 메일로 보내요'}</span><button type="button" class="btn" id="ivPv">받는 화면 미리 보기</button><button type="button" class="btn p sm-go" id="ivB">보내기</button></div></div>
+  <p class="lf-e" role="alert"></p><div class="lf-a"><span class="iv-mb ${mbOn()?'on':'off'}" role="status"><i aria-hidden="true"></i>${mbOn()?'학교 메일로 한 통에 묶어 보내요':'학교 메일 매크로가 연결되지 않았어요'}</span><button type="button" class="btn" id="ivPv">받는 화면 미리 보기</button><button type="button" class="btn p sm-go" id="ivB">보내기</button></div></div>
 `,{wide:true,cls:'iv-big'});
  /* 두 번 누르기: 첫 번째는 받는 사람 수를 보여 주고, 한 번 더 눌러야 보냄 */
  const arm=(B,lab)=>{ let sure=false; return {reset:()=>{ sure=false; B.textContent='보내기'; B.classList.remove('sure'); }, go:()=>{ if(sure) return true; sure=true; B.textContent=lab()+' · 한 번 더 누르세요'; B.classList.add('sure'); return false; }}; };
@@ -3718,9 +3728,11 @@ function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
   B.onclick=async()=>{ if(!pk.flush()) return; const v=val();
    if(!v.title){ ER.textContent='행사명을 적어 주세요'; $('#ivT',md).focus(); return; } if(!v.date){ ER.textContent='날짜를 골라 주세요'; return; }
    if(!pk.n()){ ER.textContent='받는 사람을 골라 주세요'; return; } if(v.due&&v.due>v.date){ ER.textContent='회신 마감은 행사 날짜보다 앞이어야 해요'; return; } ER.textContent='';
-   if(!A.go()) return;
    const web=mbOn();
-   const r=await send(B,ER,{action:'inviteSend',item:{...v,names:pk.names(),extra:pk.extra(),via:web?'web':''}},d=>{ if(d.web){ mbSend(d,v.title); toast(`학교 메일 쓰기 창을 열어요. ${d.to.length}명이 받는 사람에 들어가요`); } else toast(`${d.sent}명에게 행사 안내를 보냈어요. 달력 ${fmtDate(v.date)}에 일정이 생겼어요`); loadContent().then(()=>initBigCal()); });
+   if(!web&&B.dataset.gm!=='1'){ A.reset(); mbOffNote(ER,B,()=>B.click()); return; }
+   if(B.dataset.gm!=='1'&&!A.go()) return;
+   /* 매크로가 없으면 구글 메일(스팸 위험)로 그냥 보내지 않음. 「센터 메일로 보내기」를 따로 두 번 눌러야 보냄 */
+   const r=await send(B,ER,{action:'inviteSend',item:{...v,names:pk.names(),extra:pk.extra(),via:web?'web':''}},d=>{ if(d.web) mbSend(d,v.title); sentDlg(d,v.title,fmtDate(v.date)); loadContent().then(()=>initBigCal()); });
    if(r==='fail') A.reset(); }; }
  setTimeout(()=>$('#ivT',md).focus(),90); }
 
@@ -3728,10 +3740,25 @@ function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
    스크립트가 이 화면에 표시(data-hs-mail-bridge)를 남기면 켜진 것. 한 통에 받는 사람을 모두 넣어 웹메일 쓰기 창을 엶 ── */
 const mbOn = () => document.documentElement.dataset.hsMailBridge==='1';
 const MB_SENT = {};
+let SENT_UI=null;   /* 보낸 뒤 결과 창: 학교 메일에서 「보내기」를 누르면 「보냈습니다」로 바뀜 */
+function mbOffNote(ER,B,go){ ER.innerHTML=`학교 메일 매크로가 연결되지 않았어요. 실제 사이트(hoseoican.github.io/ican-center)에서 Tampermonkey 「호서대 메일 보내기」를 켜고 새로 고침해 주세요. <button type="button" class="btn sm iv-gm">그래도 센터 메일(구글)로 보내기</button>`;
+ const g=ER.querySelector('.iv-gm'); g.onclick=()=>{ if(g.dataset.sure!=='1'){ g.dataset.sure='1'; g.classList.add('sure'); g.textContent='스팸함에 갈 수 있어요. 한 번 더 누르면 보내요'; return; } B.dataset.gm='1'; ER.textContent=''; go(); }; }
+function sentDlg(d,title,when,again){ const n=d.web?d.to.length:d.sent;
+ const {md,close}=labDlg(again?'다시 안내':'행사 안내',`<div class="snt" role="status" aria-live="polite"><div class="snt-ic ${d.web?'wait':'ok'}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><i></i></div>
+  <h2 class="snt-h">${d.web?'학교 메일 쓰기 창을 열었어요':`${n}명에게 보냈습니다`}</h2>
+  <p class="snt-s">${esc(title)}${when?` · 달력 ${esc(when)}에 일정이 생겼어요`:''}</p>
+  ${d.web?`<p class="snt-g">받는 사람 <b>${n}명</b>이 들어갔어요. 학교 메일에서 내용을 확인하고 「보내기」를 누르면 여기에 「보냈습니다」가 떠요.</p>`:'<p class="snt-g">센터 메일(구글)로 보냈어요. 받는 분의 스팸함에 들어갈 수 있어요.</p>'}
+  <div class="lf-a"><button type="button" class="btn p" data-ok>확인</button></div></div>`);
+ md.querySelector('[data-ok]').onclick=close; SENT_UI={md,n,title}; }
 function mbSend(d,label){ const id='inv-'+Date.now(); MB_SENT[id]=label;
  window.postMessage({type:'hs-mail-send',id,kind:'invite',label:'행사 안내 · '+label,school:'',names:[],to:d.to.join(', '),toName:'',subject:d.mail.subject,body:d.mail.text,bodyHtml:d.mail.html,files:[],auto:false},(location.protocol==='file:'||location.origin==='null')?'*':location.origin); }
 window.addEventListener('message',e=>{ const d=e.data; if(e.source!==window||!d||!/^hs-mail-(sent|error)$/.test(d.type||'')||!(d.id in MB_SENT)) return;
- toast(d.type==='hs-mail-sent'?`「${MB_SENT[d.id]}」 안내 메일을 학교 메일로 보냈어요`:'학교 메일 연결 오류: '+(d.msg||'')); delete MB_SENT[d.id]; });
+ const ok=d.type==='hs-mail-sent', U=SENT_UI&&document.body.contains(SENT_UI.md)?SENT_UI:null;
+ if(U){ const ic=U.md.querySelector('.snt-ic'); ic.classList.remove('wait'); ic.classList.toggle('ok',ok); ic.classList.toggle('bad',!ok);
+  U.md.querySelector('.snt-h').textContent=ok?`${U.n}명에게 보냈습니다`:'보내지 못했어요';
+  U.md.querySelector('.snt-g').textContent=ok?'학교 메일에서 보냈어요. 회신이 오면 달력 일정에 「새 회신」이 깜빡여요.':'학교 메일 연결 오류: '+(d.msg||'')+' · 학교 메일 창을 확인해 주세요.';
+  ic.animate([{transform:'scale(.8)'},{transform:'scale(1.08)',offset:.6},{transform:'scale(1)'}],{duration:360,easing:'cubic-bezier(.23,1,.32,1)'}); }
+ toast(ok?`「${MB_SENT[d.id]}」 안내 메일을 보냈습니다`:'학교 메일 연결 오류: '+(d.msg||'')); delete MB_SENT[d.id]; });
 /* 한 통으로 받은 메일의 링크(?rg=키): 받는 사람 이름을 고르면 그 사람 회신 화면으로 */
 function rsvpGroupPage(g){ const w=document.createElement('div'); w.id='rsvpg'; w.className='rsv'; document.body.appendChild(w); document.body.classList.add('rv-on');
  const show=st=>{ if(st.bad){ w.innerHTML=`<div class="rv-card"><h1>링크를 확인해 주세요</h1><p class="rv-note">${esc(st.bad)}</p></div>`; return; }
@@ -3797,7 +3824,7 @@ async function invLoad(box,id,grow){ let d;
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=`${v.title} 회신 명단.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast('회신 명단을 내려받았어요'); };
  const rm=$('[data-rm]',box); if(rm) rm.onclick=async()=>{ if(rm.dataset.sure!=='1'){ rm.dataset.sure='1'; rm.textContent=`한 번 더 누르면 ${wait.length}명에게 보내요`; rm.classList.add('sure'); return; }
   rm.disabled=true; rm.textContent='보내는 중…'; if(!CONFIG.API_URL||id==='Vdemo'){ await new Promise(r=>setTimeout(r,600)); toast('예시 데이터라 메일은 실제로 보내지 않았어요'); rm.disabled=false; rm.dataset.sure=''; rm.classList.remove('sure'); rm.textContent=`미회신 ${wait.length}명에게 다시 보내기`; return; }
-  try{ const j=await apiPost({action:'inviteRemind',token:(AUTH.u||{}).token||'',pj:pjCur().p.name,item:{id,via:mbOn()?'web':''}},HUB.api||CONFIG.API_URL); if(j&&j.ok&&j.data.web){ mbSend(j.data,v.title); toast(`학교 메일 쓰기 창을 열어요. 미회신 ${j.data.to.length}명이 받는 사람에 들어가요`); } else toast(j&&j.ok?`${j.data.sent}명에게 다시 보냈어요`:(j&&j.error)||'보내지 못했어요'); }catch(e){ toast('시트 서버에 연결하지 못했어요'); }
+  try{ const j=await apiPost({action:'inviteRemind',token:(AUTH.u||{}).token||'',pj:pjCur().p.name,item:{id,via:mbOn()?'web':''}},HUB.api||CONFIG.API_URL); if(j&&j.ok){ if(j.data.web) mbSend(j.data,v.title); sentDlg(j.data,v.title,'',true); } else toast((j&&j.error)||'보내지 못했어요'); }catch(e){ toast('시트 서버에 연결하지 못했어요'); }
   rm.disabled=false; rm.dataset.sure=''; rm.classList.remove('sure'); rm.textContent=`미회신 ${wait.length}명에게 다시 보내기`; };
  grow&&grow(); }
 function schedDialog(s){ if(!canSee()){ landing(true); return; } const isNew=!s||!s.title; s=s||{}; const P=projects().filter(p=>p.go==='here'), cur=pjOfSched(s);
