@@ -2611,6 +2611,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .bp-l{margin:10px 0 6px;font-size:13.5px;font-weight:800;color:#8A7F84}.bp.tm{width:420px}.bp-ts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .bp-ts button{height:46px;border:1.5px solid #EFE6EA;border-radius:12px;background:#fff;font:inherit;font-size:16.5px;font-weight:800;color:#2A2226;cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .15s ease,border-color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}.bp-ts button:hover{background:#F6EEF1}.bp-ts button:active{transform:scale(.94)}.bp-ts .s{background:var(--pri);border-color:var(--pri);color:#fff}
 .bp-v{font-size:15px;font-weight:800;color:var(--pri)}.bp-f .bp-ok{background:var(--pri);color:#fff}.bp-f .bp-ok:hover{background:#8E1B3A}
+.iv-tmw{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.iv-tmw select{height:54px;min-height:54px;font-size:16px;font-weight:700;padding:0 24px 0 10px;border-radius:14px;cursor:pointer;background-position:right 8px center}.iv-tp{display:inline-flex;gap:6px;white-space:nowrap}.iv-tmw .iv-h{width:116px}.iv-tmw .iv-m{width:96px}.iv-tmw select:disabled{opacity:.45;cursor:not-allowed}.iv-tl{align-self:center;color:#5E5359;font-size:15px;font-weight:800;padding:0 10px 0 2px}
 .sm-xq{display:contents}.lf .sm-xc,.sm-xc{display:inline-flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:4px 4px 4px 10px;border-radius:99px;background:color-mix(in srgb,var(--pri) 7%,#fff);border:1.5px solid color-mix(in srgb,var(--pri) 30%,#EAE3E5);font-size:14.5px;font-weight:700;color:#2A2226;cursor:pointer}
 .sm-xc input{width:18px;height:18px;accent-color:var(--pri);margin:0}.sm-xc button{border:0;background:transparent;width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1;color:#7A6B72;cursor:pointer}.sm-xc button:hover{background:#F1E9EC}
 .sm-xa{display:inline-flex;align-items:center;gap:6px}.sm-xa[hidden]{display:none}.sm-xa input{width:130px;height:36px}.sm-xa .btn{height:36px;font-weight:800}
@@ -3674,12 +3675,15 @@ const BigPick=(()=>{ let el=null, inp=null, view=null;
  return {open,close}; })();
 function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
  const P=projects().filter(p=>p.go==='here'), t0=ymd(today);
+ /* 시간: 시 · 분을 따로 골라 모두 같은 모양(14:00~17:00)으로 저장. 끝 시간은 「없음」 가능 */
+ const tmSel=(hid,mid,h0,m0,lab,opt,suf)=>`<span class="iv-tp"><select id="${hid}" class="iv-h" aria-label="${lab} 시">${opt?'<option value="">끝 없음</option>':''}${[...Array(17)].map((_,i)=>{ const h=i+6; return `<option value="${h}" ${h===h0?'selected':''}>${h<12?'오전':'오후'} ${h%12||12}시</option>`; }).join('')}</select><select id="${mid}" class="iv-m" aria-label="${lab} 분">${[0,10,20,30,40,50].map(m=>`<option value="${m}" ${m===m0?'selected':''}>${String(m).padStart(2,'0')}분</option>`).join('')}</select><span class="iv-tl">${suf}</span></span>`;
+ const tmVal=()=>{ const f=n=>String(n).padStart(2,'0'), sh=$('#ivSh',md).value, eh=$('#ivEh',md).value; return `${f(sh)}:${f($('#ivSm',md).value)}`+(eh?`~${f(eh)}:${f($('#ivEm',md).value)}`:''); };
  const pjOpts=v=>`<option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${p.name===v?'selected':''}>${esc(pjTag(p))}</option>`).join('')}`;
  const {md,close}=labDlg('일정 보내기',`<div class="lf sm-f sm-pn" id="smInv"><div class="iv-g"><div class="iv-c">
   <label class="sm-row"><span class="sm-l">사업</span><select id="ivP">${pjOpts(tab&&tab!=='-'?tab:'')}</select></label>
   <label class="sm-row"><span class="sm-l">행사명</span><input id="ivT" maxlength="100" placeholder="예: 2026 성과공유회…" autocomplete="off"></label>
   <div class="sm-row"><span class="sm-l">날짜</span><div class="sm-dt"><input id="ivD" type="date" value="${ymdAdd(t0,14)}" aria-label="시작 날짜"><span>~</span><input id="ivE" type="date" aria-label="끝 날짜 (하루면 비워 두기)"><small class="sm-hn">하루 행사면 끝 날짜는 비워 두기</small></div></div>
-  <label class="sm-row"><span class="sm-l">시간</span><input id="ivTm" maxlength="40" placeholder="예: 오후 2시 ~ 5시…" autocomplete="off" class="iv-tm"></label>
+  <div class="sm-row"><span class="sm-l" id="ivTmL">시간</span><div class="iv-tmw" role="group" aria-labelledby="ivTmL">${tmSel('ivSh','ivSm',14,0,'시작','','부터')}${tmSel('ivEh','ivEm',17,0,'끝',true,'까지')}</div></div>
   <label class="sm-row"><span class="sm-l">장소</span><input id="ivL" maxlength="120" placeholder="예: 호서대 아산캠퍼스 강석규교육관…" autocomplete="off"></label>
   <div class="sm-row"><span class="sm-l">물어볼 것</span><div class="sm-ask"><label><input type="checkbox" id="ivA" checked>참석 여부</label><label><input type="checkbox" id="ivM" checked>식사 여부</label><span class="sm-xq" id="ivX"></span><span class="sm-xa"><input id="ivXi" maxlength="20" placeholder="예: 숙박…" aria-label="물어볼 것 추가" autocomplete="off"><button type="button" class="btn sm" id="ivXb">+ 추가</button></span></div></div>
   <label class="sm-row"><span class="sm-l">회신 마감</span><input id="ivDue" type="date" value="${ymdAdd(t0,10)}" class="iv-due"></label>
@@ -3697,13 +3701,14 @@ function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
  { const IV=$('#smInv',md), ER=$('.lf-e',IV), B=$('#ivB',md), A=arm(B,()=>`${pk.n()}명에게 보내기`), pk=pplPicker($('#ivTo',md),()=>A.reset());
   IV.addEventListener('input',()=>A.reset());
   const val=()=>{ const g=id=>$(id,md).value.trim(), pj=$('#ivP',md).value;
-   return {pj, pjName:pjTag(pjOfSched({pj})), title:g('#ivT'), date:g('#ivD'), end:g('#ivE')>g('#ivD')?g('#ivE'):'', time:g('#ivTm'), place:g('#ivL'), note:g('#ivN'), askAtt:$('#ivA',md).checked, askMeal:$('#ivM',md).checked, asks:[...XQ], due:g('#ivDue')}; };
+   return {pj, pjName:pjTag(pjOfSched({pj})), title:g('#ivT'), date:g('#ivD'), end:g('#ivE')>g('#ivD')?g('#ivE'):'', time:tmVal(), place:g('#ivL'), note:g('#ivN'), askAtt:$('#ivA',md).checked, askMeal:$('#ivM',md).checked, asks:[...XQ], due:g('#ivDue')}; };
   /* 물어볼 것 직접 추가(예: 숙박): 받는 사람은 「예 / 아니요」로 답함. 최대 5개 */
   const XQ=[], XI=$('#ivXi',md), drawX=()=>{ $('#ivX',md).innerHTML=XQ.map((q,i)=>`<label class="sm-xc"><input type="checkbox" checked data-i="${i}">${esc(q)} 여부<button type="button" data-i="${i}" aria-label="${esc(q)} 빼기">×</button></label>`).join('');
    $('#ivX',md).querySelectorAll('input').forEach(c=>c.onchange=()=>{ XQ.splice(+c.dataset.i,1); drawX(); A.reset(); }); $('#ivX',md).querySelectorAll('button').forEach(b=>b.onclick=e=>{ e.preventDefault(); XQ.splice(+b.dataset.i,1); drawX(); A.reset(); }); $('.sm-xa',md).hidden=XQ.length>=5; };
   const addX=()=>{ const q=XI.value.trim().replace(/\s*여부$/,'').replace(/[\[\]{}"]/g,''); if(!q) return; if(['참석','식사'].includes(q)||XQ.includes(q)){ ER.textContent='이미 있는 질문이에요'; return; } ER.textContent=''; XQ.push(q); XI.value=''; drawX(); A.reset();
    const el=$('#ivX',md).lastElementChild; el&&el.animate([{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'scale(1.05)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:260,easing:'ease-out'}); XI.focus(); };
   $('#ivXb',md).onclick=addX; XI.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); addX(); } };
+  { const eh=$('#ivEh',md), em=$('#ivEm',md), sync=()=>{ em.disabled=!eh.value; }; eh.addEventListener('change',sync); sync(); }
   $('#ivPv',md).onclick=()=>{ const v=val(); rsvpPage('',{inv:{...v,pj:v.pj?v.pjName:'',title:v.title||'행사명',by:(AUTH.u||{}).name||''},me:{name:(pk.names()[0]||'받는 분')},preview:true}); };
   B.onclick=async()=>{ if(!pk.flush()) return; const v=val();
    if(!v.title){ ER.textContent='행사명을 적어 주세요'; $('#ivT',md).focus(); return; } if(!v.date){ ER.textContent='날짜를 골라 주세요'; return; }
