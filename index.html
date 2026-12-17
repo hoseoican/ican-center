@@ -2920,6 +2920,33 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-have{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:10px 14px;border-radius:14px;background:var(--card2);font-size:14.5px;color:var(--mute)}.stk-have b{color:var(--ink);font-size:16px}.stk-have small{flex-basis:100%;font-size:13px}
 .stk-step{display:flex;align-items:center;gap:6px}.stk-step input{text-align:center;font-size:18px;font-weight:800}
 .stk-step button{flex:none;width:46px;height:46px;border:0;border-radius:14px;background:var(--card2);font-size:22px;font-weight:700;cursor:pointer}.stk-step button:active{transform:scale(.94)}
+.stk-calw{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
+.stk-calh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.stk-calh h2{margin:0}
+.stk-mn{display:flex;align-items:center;gap:6px}.stk-mn b{min-width:110px;text-align:center;font-size:17px}
+.stk-mn button{min-width:40px;height:40px;border:0;border-radius:12px;background:var(--card2);box-shadow:var(--shi);font:inherit;font-size:18px;font-weight:800;cursor:pointer}.stk-mn .stk-tdy{font-size:14px;padding:0 12px}
+.stk-mn button:focus-visible{outline:2px solid var(--pri)}
+.stk-clg{margin:0 0 0 auto;display:flex;gap:12px;font-size:13px;font-weight:700;color:var(--mute)}.stk-clg span::before{content:"";display:inline-block;width:14px;height:8px;border-radius:99px;margin-right:5px;vertical-align:1px;background:#4C86DD}
+.stk-clg .req::before{background:#E9A23B}.stk-clg .late::before{background:#D9534A}
+.stk-cw,.stk-cds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.stk-cw span{padding:6px 8px;font-size:13px;font-weight:800;color:var(--mute)}.stk-cw span:first-child{color:#C2352F}.stk-cw span:last-child{color:#2F6FCF}
+.stk-cds{gap:4px}.stk-cd{position:relative;min-height:96px;padding:6px 0 4px;border-radius:12px;background:var(--card2);display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.stk-cd.out{opacity:.45}.stk-cd.today{box-shadow:inset 0 0 0 2px var(--pri)}.stk-cn2{padding:0 8px;font-size:13px;font-weight:800;color:var(--mute)}.stk-cd.today .stk-cn2{color:var(--pri)}
+.stk-lb2{height:20px;margin:0 -2px;padding:0 8px;border:0;background:#4C86DD;color:#fff;font:inherit;font-size:11.5px;font-weight:800;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.stk-lb2.s{margin-left:4px;border-radius:7px 0 0 7px}.stk-lb2.e{margin-right:4px;border-radius:0 7px 7px 0}.stk-lb2.s.e{border-radius:7px}
+.stk-lb2.req{background:#E9A23B}.stk-lb2.late{background:#D9534A}.stk-lb2:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.stk-more{padding:0 8px;font-size:11.5px;font-weight:800;color:var(--mute)}.stk-dots{display:flex;gap:3px;padding:0 8px;margin-top:auto}.stk-dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.stk-loans{display:grid;gap:22px}.stk-ll{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stk-ll li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:16px;background:var(--card2);box-shadow:inset 4px 0 0 #4C86DD}
+.stk-ll li.req{box-shadow:inset 4px 0 0 #E9A23B;background:#FFF6E6}.stk-ll li.late{box-shadow:inset 4px 0 0 #D9534A;background:#FDECEC}.stk-ll li.stk-em{box-shadow:none;display:block}
+.stk-ln{display:grid;gap:2px;min-width:0;padding:10px 10px;border:0;background:none;font:inherit;text-align:left;cursor:pointer}.stk-ln b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stk-ln small{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stk-ln:focus-visible{outline:2px solid var(--pri);border-radius:12px}.stk-st{font-size:13px;font-weight:900;color:#2F6FCF;white-space:nowrap}.stk-ll li.req .stk-st{color:#9A5A08}.stk-ll li.late .stk-st{color:#C2352F}
+.stk-n.hot{background:#FFE9C7;color:#9A5A08}
+.stk-lo{display:grid;gap:14px}.stk-los{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 16px;border-radius:14px;background:#EEF3FC;color:#2F5FAF;font-size:16px}
+.stk-los.req{background:#FFF6E6;color:#9A5A08}.stk-los.late{background:#FDECEC;color:#B4372F}.stk-los span{font-weight:900}
+.stk-lod{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 12px;margin:0;font-size:15.5px}.stk-lod dt{color:var(--mute);font-weight:700}.stk-lod dd{margin:0;font-weight:700}.stk-lod small{color:var(--mute);font-weight:600}
+.stk-rq2{display:grid;gap:4px;padding:12px 16px;border-radius:14px;background:#FFF6E6;font-size:15px}.stk-rq2 b{color:#9A5A08}
+#stkLf{display:grid;gap:10px}#stkLf:empty{display:none}
+@media (max-width:1180px){.stk-calw{grid-template-columns:1fr}}
+@media (max-width:720px){.stk-cd{min-height:64px}.stk-lb2{font-size:0;height:8px}}
 .stk-unit{display:grid;gap:8px}.stk-uc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stk-uc button{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:800;color:var(--mute);cursor:pointer;transition:transform .16s var(--ease-out)}
 .stk-uc [aria-checked=true]{border-color:var(--pri);background:#FDF0F1;color:var(--prid)}.stk-uc button:active{transform:scale(.95)}.stk-uc button:focus-visible{outline:2px solid var(--pri)}
@@ -5784,7 +5811,9 @@ function stkDemo() {
  mv(-20, 'K5', '나감', 120, '신방초등학교'); mv(-18, 'K5', '소모', 120, '신방초등학교'); mv(-15, 'K4', '나감', 8, '당진초등학교', d(5), '강민규');
  mv(-12, 'K1', '회수', 10, '신방초등학교'); mv(-12, 'K1', '분실', 1, '신방초등학교'); mv(-10, 'K6', '소모', 9); mv(-8, 'K9', '나감', 180, '김하늘 강사');
  mv(-6, 'K7', '나감', 6, '홍성초등학교', d(14)); mv(-5, 'K3', '분실', 1); mv(-3, 'K2', '회수', 5, '아산배방초등학교'); mv(-2, 'K8', '나감', 10, '대전갈마초등학교', d(-1), '용미지');
- mv(-1, 'K10', '나감', 4, '김하늘 강사', d(30)); mv(0, 'K5', '들어옴', 100);
+ mv(-1, 'K10', '나감', 4, '김하늘 강사', d(30)); mv(0, 'K5', '들어옴', 100); mv(2, 'K7', '나감', 4, '천안신당초등학교', d(12), '최수지');
+ M.find(m => m.item === 'K2' && m.type === '나감').req = { t: '반납', qty: 10, due: '', memo: '수업이 끝났어요', by: '최수지', at: d(0) };
+ M.find(m => m.item === 'K3' && m.type === '나감').req = { t: '연장', qty: 0, due: d(27), memo: '방학 수업 한 주 연장', by: '한이슬', at: d(0) };
  return { items, moves: M };
 }
 async function stkLoad(force) { if (STK.items && !force) return; if (!HUB.api) { const d = stkDemo(); STK.items = d.items; STK.moves = d.moves; return; }
@@ -5857,6 +5886,7 @@ VIEWS.stock = async el => {
      <ul class="stk-pl">${PL.map(([w, p]) => { const lt = p.due && p.due < ymd(today); return `<li class="${lt ? 'late' : ''}"><div><b>${esc(w)}</b><small>${p.items.map(y => `${esc(y.x.name)} ${y.n}`).join(' · ')}</small></div><span class="num">${stkNum(p.n)}개</span>${p.due ? `<em>${lt ? '회수 늦음 · ' : '회수 '}${esc(fmtDate(p.due))}</em>` : '<em class="no">회수 없음</em>'}</li>`; }).join('') || '<li class="stk-em">밖에 나가 있는 교구가 없어요</li>'}</ul></section>
    </aside>
   </div>
+  <div class="stk-calw">${stkLoanHTML(stkLoans().filter(l => stkPjOk(l.x.pj)))}</div>
   <section class="stk-card stk-log" aria-labelledby="stkGt"><h2 id="stkGt">최근 기록</h2>
    <ol>${log.map(m => { const x = stkItem(m.item), t = STK_T[m.type] || {}; return `<li style="--c:${t.c}"><span class="stk-lic">${stkIc(m.type)}</span><span class="stk-lt">${esc(stkLb(m.type))}</span><b>${esc(x.name || '')}</b><span class="num stk-lq">${t.s === '±' ? (m.qty > 0 ? '+' : '') : t.s}${stkNum(Math.abs(m.qty))}${esc(x.unit || '')}</span><span class="stk-lw">${esc(m.where || '창고')}</span><span class="stk-lb">${esc(m.by || '')}</span><time>${esc(fmtDate(m.date))}</time></li>`; }).join('') || '<li class="stk-em">아직 기록이 없어요</li>'}</ol></section>
  </div>`;
@@ -5870,6 +5900,8 @@ VIEWS.stock = async el => {
  el.querySelectorAll('[data-by]').forEach(b => b.onclick = () => { if (STK.by === b.dataset.by) return; STK.by = b.dataset.by; VIEWS.stock(el); });
  $('#stkCmp', el).onclick = () => stkCompare(list[0] && list[0].id, list[1] && list[1].id);
  el.querySelectorAll('[data-pgi]').forEach(b => b.onclick = () => stkDetail(b.dataset.pgi, el));
+ el.querySelectorAll('[data-loan]').forEach(b => b.onclick = () => stkLoanDlg(b.dataset.loan, el));
+ el.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { const d = +b.dataset.cm, V = STK.calM; STK.calM = d ? new Date(V.getFullYear(), V.getMonth() + d, 1) : new Date(today.getFullYear(), today.getMonth(), 1); const y0 = scrollY; VIEWS.stock(el); scrollTo(0, y0); });
  const Q = $('#stkQ', el); Q.oninput = () => { STK.q = Q.value; const k = Q.value.trim(); el.querySelectorAll('.stk-rows li').forEach(li => { const r = li.querySelector('.stk-r'); if (r) li.hidden = !!k && !li.textContent.includes(k); }); };
  el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => stkMoveDlg({ item: b.dataset.mv }, el));
  el.querySelectorAll('[data-qt]').forEach(b => b.onclick = () => stkMoveDlg({ type: b.dataset.qt }, el));
@@ -5903,6 +5935,75 @@ function stkCompare(a, b) {
   </tbody></table><p class="stk-cn">많은 쪽 숫자를 진하게 표시했어요</p>`; };
  md.querySelectorAll('[data-ci]').forEach(s => s.onchange = draw); draw();
 }
+/* ───────── 대여(나감 한 건 = 대여 한 건): 쓰는 기간(나가는 날 ~ 돌려받을 날) · 반납 신청 · 연장 신청 · 담당자 확인 ─────────
+   나감 기록: {…, due: 돌려받을 날, req: {t:'반납'|'연장', qty, due, memo, by, at} | null}
+   회수 기록: {…, link: 나감 기록 ID(반납 확인으로 생긴 것)}. 연결 없는 회수 · 밖에서 소모/분실은 같은 교구 · 같은 곳의 오래된 대여부터 줄여 감 */
+function stkLoans() {
+ const L = STK.moves.filter(m => m.type === '나감').sort((a, b) => String(a.date).localeCompare(b.date) || String(a.id).localeCompare(b.id)).map(m => ({ m, x: stkItem(m.item), rem: +m.qty || 0 }));
+ const byId = Object.fromEntries(L.map(l => [l.m.id, l]));
+ STK.moves.filter(m => m.type === '회수' && m.link && byId[m.link]).forEach(m => { byId[m.link].rem -= +m.qty || 0; });
+ STK.moves.filter(m => (m.type === '회수' && !(m.link && byId[m.link])) || ((m.type === '소모' || m.type === '분실') && m.where)).sort((a, b) => String(a.date).localeCompare(b.date)).forEach(m => {
+  let q = +m.qty || 0; L.filter(l => l.m.item === m.item && l.m.where === m.where && l.rem > 0).forEach(l => { const k = Math.min(q, l.rem); l.rem -= k; q -= k; }); });
+ const t = ymd(today);
+ return L.filter(l => l.rem > 0).map(l => ({ ...l, start: l.m.date, due: l.m.due || '', late: !!(l.m.due && l.m.due < t), req: l.m.req || null }));
+}
+const stkMe = () => (AUTH.u || {}).name || '';
+const stkLoanSt = l => l.req ? (l.req.t === '반납' ? '반납 확인 기다림' : '연장 확인 기다림') : l.late ? '반납 늦음' : '사용 중';
+const stkLoanCls = l => l.req ? 'req' : l.late ? 'late' : 'on';
+const stkDday = d => { if (!d) return ''; const n = Math.round((new Date(d + 'T00:00:00') - new Date(ymd(today) + 'T00:00:00')) / 864e5); return n === 0 ? '오늘까지' : n > 0 ? `D-${n}` : `${-n}일 늦음`; };
+/* 대여 달력 + 내 대여 · 확인 기다림 */
+function stkLoanHTML(loans) {
+ const V = STK.calM || (STK.calM = new Date(today.getFullYear(), today.getMonth(), 1)), y = V.getFullYear(), mo = V.getMonth();
+ const first = new Date(y, mo, 1), start = addDays(first, -first.getDay()), days = Array.from({ length: 42 }, (_, i) => addDays(start, i)), t = ymd(today);
+ const on = d => loans.filter(l => l.start <= d && d <= (l.due || l.start));
+ const mine = loans.filter(l => l.m.by === stkMe()), wait = loans.filter(l => l.req);
+ const cell = dt => { const d = ymd(dt), L = on(d), ev = STK.moves.filter(m => m.date === d && m.type !== '나감' && stkPjOk(stkItem(m.item).pj));
+  return `<div class="stk-cd ${dt.getMonth() !== mo ? 'out' : ''} ${d === t ? 'today' : ''}"><span class="stk-cn2">${dt.getDate()}</span>${L.slice(0, 3).map(l => `<button type="button" class="stk-lb2 ${stkLoanCls(l)} ${l.start === d ? 's' : ''} ${l.due === d ? 'e' : ''}" data-loan="${l.m.id}" title="${esc(l.x.name)} ${l.rem}${esc(l.x.unit)} · ${esc(l.m.where)} · ${esc(stkLoanSt(l))}">${l.start === d || dt.getDay() === 0 ? `${esc(l.x.name)} · ${esc(l.m.where)}` : ''}</button>`).join('')}${L.length > 3 ? `<span class="stk-more">+${L.length - 3}</span>` : ''}${ev.length ? `<span class="stk-dots">${ev.slice(0, 4).map(m => `<i style="--c:${(STK_T[m.type] || {}).c}" title="${esc(stkLb(m.type))} ${esc(stkItem(m.item).name || '')}"></i>`).join('')}</span>` : ''}</div>`; };
+ const row = (l, act) => `<li class="${stkLoanCls(l)}"><button type="button" class="stk-ln" data-loan="${l.m.id}"><b>${esc(l.x.name)} <span class="num">${l.rem}${esc(l.x.unit)}</span></b><small>${esc(l.m.where)} · ${esc(fmtDate(l.start))} ~ ${l.due ? esc(fmtDate(l.due)) : '기간 없음'}${act ? '' : ` · ${esc(l.m.by)}`}</small></button><span class="stk-st">${l.req ? esc(stkLoanSt(l)) : esc(stkDday(l.due) || stkLoanSt(l))}</span></li>`;
+ return `<section class="stk-card stk-cal" aria-labelledby="stkCt2">
+  <div class="stk-calh"><h2 id="stkCt2">대여 달력</h2><div class="stk-mn"><button type="button" data-cm="-1" aria-label="지난달">‹</button><b>${y}년 ${mo + 1}월</b><button type="button" data-cm="1" aria-label="다음 달">›</button><button type="button" data-cm="0" class="stk-tdy">오늘</button></div>
+   <p class="stk-clg" aria-hidden="true"><span class="on">사용 중</span><span class="req">확인 기다림</span><span class="late">반납 늦음</span></p></div>
+  <div class="stk-cgrid"><div class="stk-cw" aria-hidden="true">${'일월화수목금토'.split('').map(w => `<span>${w}</span>`).join('')}</div><div class="stk-cds">${days.map(cell).join('')}</div></div></section>
+ <aside class="stk-loans">
+  <section class="stk-card" aria-labelledby="stkMy"><h2 id="stkMy">내가 빌린 교구<span class="stk-n num">${mine.length}건</span></h2><ul class="stk-ll">${mine.map(l => row(l, true)).join('') || '<li class="stk-em">빌린 교구가 없어요</li>'}</ul></section>
+  <section class="stk-card" aria-labelledby="stkWt"><h2 id="stkWt">확인 기다림<span class="stk-n num ${wait.length ? 'hot' : ''}">${wait.length}건</span></h2><ul class="stk-ll">${wait.map(l => row(l, false)).join('') || '<li class="stk-em">확인할 신청이 없어요</li>'}</ul></section>
+ </aside>`;
+}
+/* 대여 한 건: 정보 + (빌린 사람) 반납 신청 · 연장 신청 / (담당자) 반납 확인 · 연장 승인 · 돌려보내기 */
+function stkLoanDlg(id, el) {
+ const l = stkLoans().find(z => z.m.id === id); if (!l) { toast('이미 반납이 끝난 대여예요'); return; }
+ const mine = l.m.by === stkMe(), can = canSee(), r = l.req;
+ const { md, close } = labDlg(`${l.x.name} 대여`, `<div class="stk-lo">
+  <p class="stk-los ${stkLoanCls(l)}"><b>${esc(stkLoanSt(l))}</b>${l.due ? `<span>${esc(stkDday(l.due))}</span>` : ''}</p>
+  <dl class="stk-lod"><dt>빌린 곳</dt><dd>${esc(l.m.where)}</dd><dt>빌린 사람</dt><dd>${esc(l.m.by || '—')}</dd><dt>쓰는 기간</dt><dd>${esc(fmtDate(l.start))} ~ ${l.due ? esc(fmtDate(l.due)) : '정하지 않음'}</dd><dt>남은 수량</dt><dd><b class="num">${l.rem}</b>${esc(l.x.unit)} <small>(처음 ${l.m.qty}${esc(l.x.unit)})</small></dd>${l.m.memo ? `<dt>메모</dt><dd>${esc(l.m.memo)}</dd>` : ''}</dl>
+  ${r ? `<div class="stk-rq2"><b>${esc(r.by)}님의 ${esc(r.t)} 신청</b><span>${r.t === '반납' ? `${r.qty}${esc(l.x.unit)} 돌려줌` : `${esc(fmtDate(l.due))} → ${esc(fmtDate(r.due))}`}${r.memo ? ` · ${esc(r.memo)}` : ''}</span></div>` : ''}
+  <div id="stkLf" class="lf"></div><p class="lf-e" role="alert"></p>
+  <div class="lf-a">${r ? `${can ? `<button type="button" class="btn" data-no>돌려보내기</button><button type="button" class="btn p" data-ok>${r.t === '반납' ? '반납 확인' : '연장 승인'}</button>` : ''}`
+   : `${mine || can ? `<button type="button" class="btn" data-rq="연장">연장 신청</button><button type="button" class="btn p" data-rq="반납">반납 신청</button>` : ''}`}</div></div>`, { cls: 'stk-dlg' });
+ const E = $('.lf-e', md), F = $('#stkLf', md);
+ const busy = (b, t) => { b.disabled = true; b.dataset.t0 = b.textContent; b.textContent = t; }, undo = b => { b.disabled = false; b.textContent = b.dataset.t0; };
+ const send = async (action, item, b, msg) => { busy(b, '저장 중…');
+  if (HUB.api) { const j = await stkApi(action, item); if (!j) { undo(b); return; } stkSet(j.data); }
+  else stkLocal(action, item);
+  close(); toast(msg); VIEWS.stock(el); };
+ md.querySelectorAll('[data-rq]').forEach(b => b.onclick = () => { const t = b.dataset.rq;
+  if (!F.dataset.t || F.dataset.t !== t) { F.dataset.t = t; md.querySelectorAll('[data-rq]').forEach(y => y.classList.toggle('p', y === b));
+   F.innerHTML = t === '반납' ? `<label>돌려줄 수량<input id="lqQ" type="number" inputmode="numeric" min="1" max="${l.rem}" value="${l.rem}"></label><label>메모<input id="lqM" placeholder="예: 404호 캐비닛에 두었어요…" maxlength="200" autocomplete="off"></label>`
+    : `<label>언제까지 쓸까요<input id="lqD" type="date" min="${l.due || ymd(today)}" value="${ymd(addDays(new Date((l.due || ymd(today)) + 'T00:00:00'), 7))}"></label><label>연장하는 까닭<input id="lqM" placeholder="예: 겨울방학 수업이 한 주 늘었어요…" maxlength="200" autocomplete="off"></label>`;
+   b.textContent = `${t} 신청 보내기`; E.textContent = ''; return; }
+  const item = { id: l.m.id, t, memo: $('#lqM', md).value.trim() };
+  if (t === '반납') { item.qty = Math.round(+$('#lqQ', md).value || 0); if (item.qty < 1 || item.qty > l.rem) { E.textContent = `1~${l.rem}${l.x.unit} 사이로 적어 주세요`; return; } }
+  else { item.due = $('#lqD', md).value; if (!item.due || (l.due && item.due <= l.due)) { E.textContent = '지금 돌려받을 날보다 뒤로 골라 주세요'; return; } }
+  send('stkReq', item, b, `${t} 신청을 보냈어요. 담당자가 확인하면 반영돼요`); });
+ const ok = md.querySelector('[data-ok]'); if (ok) ok.onclick = () => send('stkReqDo', { id: l.m.id, ok: true }, ok, r.t === '반납' ? `${l.x.name} ${r.qty}${l.x.unit} 반납을 확인했어요` : `${l.x.name} 기간을 ${fmtDate(r.due)}까지 늘렸어요`);
+ const no = md.querySelector('[data-no]'); if (no) no.onclick = () => { if (no.dataset.sure !== '1') { no.dataset.sure = '1'; no.classList.add('sure'); no.textContent = '한 번 더 누르면 돌려보내요'; return; } send('stkReqDo', { id: l.m.id, ok: false }, no, `${r.t} 신청을 돌려보냈어요`); };
+}
+/* 시트 없이(미리보기) 신청 · 확인 처리 */
+function stkLocal(action, it) {
+ const m = STK.moves.find(z => z.id === it.id); if (!m) return;
+ if (action === 'stkReq') m.req = { t: it.t, qty: it.qty || 0, due: it.due || '', memo: it.memo || '', by: stkMe(), at: ymd(today) };
+ else if (action === 'stkReqDo') { const r = m.req; if (it.ok && r) { if (r.t === '반납') STK.moves.push({ id: 'M' + Date.now(), date: ymd(today), item: m.item, type: '회수', qty: r.qty, where: m.where, due: '', by: stkMe(), memo: '반납 확인' + (r.memo ? ' · ' + r.memo : ''), link: m.id }); else m.due = r.due; } m.req = null; }
+}
 /* 기록하기: 종류 → 교구 → 수량 → 어디(나감 · 회수 · 밖에서 소모/분실) */
 function stkMoveDlg(o, el) {
  let type = STK_REC.includes(o.type) ? o.type : '나감'; const I = stkSort(STK.items.filter(x => stkPjOk(x.pj)));
@@ -5911,9 +6012,9 @@ function stkMoveDlg(o, el) {
   <p class="stk-td" id="stkTd"></p>
   <label>교구<select id="smI">${I.map(x => `<option value="${x.id}" ${x.id === o.item ? 'selected' : ''}>${esc(x.name)} · ${esc(stkPjName(x.pj))}</option>`).join('')}</select></label>
   <div class="stk-have" id="smH" aria-live="polite"></div>
-  <div class="lf2"><label>수량<span class="stk-step"><button type="button" data-d="-1" aria-label="하나 빼기">−</button><input id="smQ" type="number" inputmode="numeric" min="1" value="1"><button type="button" data-d="1" aria-label="하나 더하기">+</button></span></label><label>날짜<input id="smD" type="date" value="${ymd(today)}"></label></div>
+  <div class="lf2"><label>수량<span class="stk-step"><button type="button" data-d="-1" aria-label="하나 빼기">−</button><input id="smQ" type="number" inputmode="numeric" min="1" value="1"><button type="button" data-d="1" aria-label="하나 더하기">+</button></span></label><label><span id="smDt">날짜</span><input id="smD" type="date" value="${ymd(today)}"></label></div>
   <label id="smWl">어디<input id="smW" list="smWs" placeholder="예: 신방초등학교, 김하늘 강사…" autocomplete="off"><datalist id="smWs"></datalist></label>
-  <label id="smDl">회수 예정일<input id="smDu" type="date"></label>
+  <label id="smDl">돌려받을 날<input id="smDu" type="date"><small class="stk-hint">쓰는 기간이 대여 달력에 떠요. 빌린 사람이 반납 · 연장 신청을 할 수 있어요</small></label>
   <label>메모<input id="smM" placeholder="예: 3학년 2반 수업용…" autocomplete="off" maxlength="200"></label>
   <p class="lf-e" role="alert"></p><div class="lf-a"><button type="submit" class="btn p" id="smB">기록 저장</button></div></form>`, { cls: 'stk-dlg' });
  const E = $('.lf-e', md), sel = $('#smI', md);
@@ -5922,7 +6023,7 @@ function stkMoveDlg(o, el) {
   md.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.t === type)));
   $('#stkTd', md).textContent = T.d + (type === '맞춤' ? ' (늘었으면 +, 줄었으면 − 숫자)' : '');
   const places = Object.keys(c.out), whOpts = type === '회수' || ((type === '소모' || type === '분실') && places.length);
-  $('#smWl', md).hidden = !(type === '나감' || whOpts); $('#smDl', md).hidden = !(type === '나감' && x.kind === '반납형');
+  $('#smWl', md).hidden = !(type === '나감' || whOpts); $('#smDl', md).hidden = !(type === '나감' && x.kind === '반납형'); $('#smDt', md).textContent = type === '나감' ? '나가는 날' : '날짜';
   $('#smW', md).placeholder = type === '나감' ? '예: 신방초등학교, 김하늘 강사…' : type === '회수' ? '돌려받는 곳' : '밖에서 사라졌으면 그곳 · 창고면 비워 두세요';
   $('#smWs', md).innerHTML = (type === '나감' ? [...new Set(STK.moves.filter(m => m.where).map(m => m.where))] : places).map(w => `<option value="${esc(w)}">`).join('');
   if (type === '회수' && places.length === 1 && !$('#smW', md).value) $('#smW', md).value = places[0];
@@ -5938,6 +6039,7 @@ function stkMoveDlg(o, el) {
   if (!x.id) { E.textContent = '교구를 먼저 등록해 주세요'; return; }
   if (!qty || (type !== '맞춤' && qty < 0)) { E.textContent = '수량을 적어 주세요'; $('#smQ', md).focus(); return; }
   if (type === '나감' && !w) { E.textContent = '어디로 나가는지 적어 주세요'; $('#smW', md).focus(); return; }
+  if (type === '나감' && x.kind === '반납형') { const du = $('#smDu', md).value; if (!du) { E.textContent = '돌려받을 날을 골라 주세요'; $('#smDu', md).focus(); return; } if (du < date) { E.textContent = '돌려받을 날이 나가는 날보다 앞이에요'; return; } }
   if (type === '나감' && qty > c.wh) { E.textContent = `창고에 ${c.wh}${x.unit}밖에 없어요`; return; }
   if (type === '회수' && !c.out[w]) { E.textContent = w ? `${w}에 나가 있는 ${x.name}이(가) 없어요` : '어디서 돌려받는지 골라 주세요'; return; }
   if (type === '회수' && qty > c.out[w]) { E.textContent = `${w}에는 ${c.out[w]}${x.unit}만 나가 있어요`; return; }
