@@ -4703,7 +4703,7 @@ const PROG_EXT=[[/방학집중형/,'https://hoseoican.github.io/ican-vac-ops/']]
 const progExtSite = name => (PROG_EXT.find(([re])=>re.test(name))||[])[1]||'';
 const PROG_X={};   /* 사업 이름 → {cfg} | {err} | {busy} */
 function progExtCfg(C){ const L=a=>Array.isArray(a)?a.filter(Boolean):[];
- return {fields:PFIELDS.map(n=>({n,c:PFC[n]})),grades:PG_GR0.slice(),ai:true,list:C.map(p=>({no:0,name:String(p.name||''),field:PFIELDS.includes(p.field)?p.field:'창의과학',grade:gradeLabels(p.grade||'',PG_GR0),ses:+p.ses||0,ai:!!p.ai,
+ return {fields:PFIELDS.map(n=>({n,c:PFC[n]})),grades:PG_GR0.slice(),ai:false,list:C.map(p=>({no:0,name:String(p.name||''),field:PFIELDS.includes(p.field)?p.field:'창의과학',grade:gradeLabels(p.grade||'',PG_GR0),ses:+p.ses||0,ai:!!p.ai,
   content:[p.content,p.kind&&('운영 형태: '+p.kind),p.grade&&('대상: '+p.grade+(p.ppl?' · '+p.ppl:'')),p.sesNote&&('수업: '+(p.sesTxt||p.ses)+'차시 · '+p.sesNote),p.mat&&('교구: '+p.mat),p.region&&('지역: '+p.region)].filter(Boolean).join('\n'),
   merit:[p.kw,...L(p.req).map(x=>'운영 조건: '+x)].filter(Boolean).join('\n')}))}; }
 async function progExtLoad(name,force){ const site=progExtSite(name); if(!site) return; const X=PROG_X[name]; if(X&&(X.busy||(X.cfg&&!force))) return; PROG_X[name]={busy:true};
