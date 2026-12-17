@@ -1465,7 +1465,7 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
 .pgd-tg span.ai{background:color-mix(in srgb,#6B5BD6 12%,var(--card));color:#5444C4}
 .pgd-tg span.g{background:var(--card2);color:var(--ink);font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
 .pgd h2{margin:2px 0 0;font-size:clamp(24px,2.4vw,32px);font-weight:900;letter-spacing:-.02em;line-height:1.2;word-break:keep-all}
-.pgd-sm{margin:0;font-size:15.5px;line-height:1.6;word-break:keep-all}
+.pgd-sm{margin:0;font-size:15.5px;line-height:1.6;word-break:keep-all;white-space:pre-line}
 .pgd-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 0}
 .pgd-k div{padding:10px 12px;border-radius:14px;background:var(--card2)}
 .pgd-k dt{font-size:12px;color:var(--mute)}.pgd-k dd{margin:0;font-weight:900;font-size:16px}
@@ -1474,7 +1474,7 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
 .pgd-s h3,.pgd-rh h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15.5px;font-weight:900}
 .pgd-s h3 i,.pgd-rh h3 i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--fc) 14%,var(--card));color:var(--fc)}
 .pgd-s h3 i svg,.pgd-rh h3 i svg{width:16px;height:16px}
-.pgd-s p{margin:0;font-size:15px;line-height:1.65;word-break:keep-all}
+.pgd-s p{margin:0;font-size:15px;line-height:1.65;word-break:keep-all;white-space:pre-line}
 .pgd-r{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 28px 26px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 6%,var(--card2)),var(--card2) 260px);border-left:1px solid var(--line)}
 .pgd-rh{display:flex;align-items:center;gap:10px;padding-right:56px}
 .pgd-rh h3{margin:0;font-size:19px}
@@ -4780,21 +4780,25 @@ let PGD=null;
 function pgBody(p,ls){
  const fc=pfc(p.field), i=ls.findIndex(x=>x.no===p.no), prev=ls[i-1], next=ls[i+1], les=lesPub(LESSONS[p.no]||p.lessons||[]), lock=lesLock(p,les);
  const plan=les.length?les:[['1~10차시'],['11~20차시'],['21~30차시'],['31~40차시']].map(([t])=>({t,title:'',items:[]}));
+ /* 계획서에서 옮긴 프로그램: 소개 글의 「· 진입(2차시): …」 줄을 수업 흐름으로 보여 줌(차시별 수업 내용이 없을 때) */
+ const flow=les.length?[]:String(p.content||'').split('\n').map(x=>x.match(/^·\s*([^:]+?):\s*(.+)$/)).filter(Boolean).map(m=>({t:m[1].trim(),title:m[2].trim()}));
+ const desc=flow.length?String(p.content||'').split('\n').filter(x=>!/^·\s*[^:]+:/.test(x)).join('\n'):String(p.content||'');
  return `<div class="pgd-grab" aria-hidden="true"></div><button type="button" class="pgd-x" aria-label="닫기">${IC.x}</button>
  <div class="pgd-lay" style="--fc:${fc}">
   <div class="pgd-l">
    <div class="pgd-im"><img src="${esc(progImg(p))}" alt="${esc(p.name)} 수업 모습" width="560" height="373"></div>
    <div class="pgd-in pgd-f"><div class="pgd-tg"><span>${esc(p.field)}</span>${p.ai?'<span class="ai">X+AI</span>':''}<span class="g">${esc(p.grade)}</span></div>
-    <h2 id="pgdT">${esc(p.name)}</h2><p class="pgd-sm">${esc(p.content)}</p>
+    <h2 id="pgdT">${esc(p.name)}</h2><p class="pgd-sm">${esc(desc)}</p>
     <dl class="pgd-k"><div><dt>대상</dt><dd>${esc(p.grade)}</dd></div><div><dt>수업</dt><dd>${esc(p.ses)}차시</dd></div><div><dt>사업</dt><dd>${esc(ntPjName(progPj()))}</dd></div></dl></div>
    ${p.merit?`<section class="pgd-s pgd-f"><h3><i>${IC.star}</i>이런 점이 좋아요</h3><p>${esc(p.merit)}</p></section>`:''}
    
    <div class="pgd-nav pgd-f">${prev?`<button type="button" data-to="${prev.no}">${IC.back}${esc(prev.name)}</button>`:'<span></span>'}${next?`<button type="button" data-to="${next.no}">${esc(next.name)}${IC.arr}</button>`:'<span></span>'}</div>
   </div>
-  <aside class="pgd-r" aria-labelledby="pgdPl"><div class="pgd-rh pgd-f"><h3 id="pgdPl"><i>${IC.plan}</i>차시별 수업 내용</h3><span>${esc(p.ses)}차시</span></div>
-   ${les.length?'':`<p class="pgd-soon pgd-f"><svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>차시별 수업 내용을 준비하고 있어요. 곧 올라와요.</p>`}
+  <aside class="pgd-r" aria-labelledby="pgdPl"><div class="pgd-rh pgd-f"><h3 id="pgdPl"><i>${IC.plan}</i>${flow.length?'수업 흐름':'차시별 수업 내용'}</h3><span>${esc(p.ses)}차시</span></div>
+   ${flow.length?`<ol class="pgd-tl full">${flow.map((l,k)=>`<li class="pgd-f"><span class="pgd-dot">${k+1}</span><div><small>${esc(l.t)}</small><b>${esc(l.title)}</b></div></li>`).join('')}</ol>`:''}
+   ${les.length||flow.length?'':`<p class="pgd-soon pgd-f"><svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>차시별 수업 내용을 준비하고 있어요. 곧 올라와요.</p>`}
    ${(PKEYS[p.no]||[]).length?`<div class="pgd-kw pgd-f">${PKEYS[p.no].map(k=>`<span>#${esc(k)}</span>`).join('')}</div>`:''}
-   <ol class="pgd-tl${les.length?' full':''}">${plan.map((l,k)=>`<li class="pgd-f${les.length?'':' sk'}"><span class="pgd-dot">${k+1}</span><div><small>${esc(l.t)}</small>${les.length?`<b>${esc(l.title)}</b>${(l.items||[]).length?`<ul>${l.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`:'<b class="skl"></b><span class="skl"></span><span class="skl s"></span><span class="skl"></span>'}</div></li>`).join('')}${les.length&&lock?`<li class="pgd-f pgd-lk"><span class="pgd-dot">${LES_LOCK}</span><div><small>${esc(lock)}</small><b>이후 차시와 교수·학습 지도안</b><p>강사로 확정되면 전체 차시 구성과 지도안을 보내 드려요.</p></div></li>`:''}</ol>
+   ${flow.length?'':`<ol class="pgd-tl${les.length?' full':''}">${plan.map((l,k)=>`<li class="pgd-f${les.length?'':' sk'}"><span class="pgd-dot">${k+1}</span><div><small>${esc(l.t)}</small>${les.length?`<b>${esc(l.title)}</b>${(l.items||[]).length?`<ul>${l.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`:'<b class="skl"></b><span class="skl"></span><span class="skl s"></span><span class="skl"></span>'}</div></li>`).join('')}${les.length&&lock?`<li class="pgd-f pgd-lk"><span class="pgd-dot">${LES_LOCK}</span><div><small>${esc(lock)}</small><b>이후 차시와 교수·학습 지도안</b><p>강사로 확정되면 전체 차시 구성과 지도안을 보내 드려요.</p></div></li>`:''}</ol>`}
    ${PLAN1[p.no]?(d=>`<details class="pgd-dp pgd-f"><summary><span><b>${esc(d.ses||'대표 차시')} 교수·학습 지도안</b><small>예시 · ${esc(d.topic)}</small></span><i aria-hidden="true">${IC.chev||'▾'}</i></summary>
     <div class="pgd-dpb">${d.goals.length?`<div class="pgd-goal"><h4>학습 목표</h4><ul>${d.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>`:''}
     <ol class="pgd-st">${d.stages.map(st=>`<li><span class="pgd-sn">${esc(st.s)}</span><div><ul>${st.a.map(x=>`<li class="${/^▪/.test(x)?'h':''}">${esc(x.replace(/^[▪\-]\s*/,''))}</li>`).join('')}</ul>${st.n.length?`<p class="pgd-note">${st.n.map(esc).join('<br>')}</p>`:''}</div></li>`).join('')}</ol></div></details>`)(PLAN1[p.no]):''}
