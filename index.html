@@ -2821,6 +2821,93 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .pdl .pd-s{margin:0;padding:12px 14px;border-radius:12px;background:#EEF8F2;color:#11663F;font-size:14.5px;font-weight:700}
 .bc-c.card b{box-shadow:0 0 0 2.5px #2F7FC8;color:#1F5FA8}.bc-c.pay.card b{box-shadow:0 0 0 2.5px #2FA36B,0 0 0 5px #2F7FC8}
 .bc-lg i.o.cd{box-shadow:inset 0 0 0 2.5px #2F7FC8}
+/* 교구대장: 부드러운 카드(살짝 떠 있는 그림자 두 겹) · 자주색 계열 */
+.stk{--sh:10px 10px 28px rgba(137,23,26,.07),-8px -8px 22px rgba(255,255,255,.95);--shi:inset 3px 3px 8px rgba(137,23,26,.08),inset -3px -3px 8px rgba(255,255,255,.9);display:grid;gap:22px;padding-bottom:30px}
+.stk-ld{padding:60px 0;text-align:center;color:var(--mute)}
+.stk-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.stk-h .pt{margin:0}.stk-sub{margin:6px 0 0;font-size:15.5px;color:var(--mute);word-break:keep-all}
+.stk-act{display:flex;gap:10px}.stk-act .btn{min-height:48px;padding:0 22px;font-size:16px;border-radius:16px}
+.stk-tabs{display:flex;gap:10px;flex-wrap:wrap}
+.stk-tab{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--card);box-shadow:var(--sh);font:inherit;font-size:15.5px;font-weight:800;color:var(--mute);cursor:pointer;transition:color .15s ease,box-shadow .2s ease,transform .16s var(--ease-out)}
+.stk-tab i{width:10px;height:10px;border-radius:3px;background:var(--c)}.stk-tab b{font-size:13px;padding:1px 8px;border-radius:999px;background:var(--card2)}
+.stk-tab[aria-selected=true]{color:color-mix(in srgb,var(--c) 80%,#1d1013);box-shadow:var(--shi);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.stk-tab:active{transform:scale(.97)}.stk-tab:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.stk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.stk-k{position:relative;display:grid;gap:4px;padding:22px 22px 20px;border-radius:24px;background:linear-gradient(145deg,#fff,#fbf7f7);box-shadow:var(--sh)}
+.stk-kic{position:absolute;right:18px;top:18px;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--c) 11%,#fff);box-shadow:var(--shi)}
+.stk-kic svg{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stk-kl{font-size:15px;font-weight:800;color:var(--mute)}
+.stk-k b{font-size:clamp(26px,2.6vw,38px);min-width:0;overflow-wrap:anywhere;font-weight:900;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}.stk-k b small{margin-left:4px;font-size:16px;font-weight:700;color:var(--mute)}
+.stk-ks{font-size:14px;font-weight:700;color:color-mix(in srgb,var(--c) 70%,#4a3c40)}.stk-ks em{font-style:normal;color:#C2352F}
+.stk-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
+.stk-card{padding:22px 24px;border-radius:26px;background:linear-gradient(145deg,#fff,#fcf8f8);box-shadow:var(--sh)}
+.stk-card h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:20px;font-weight:900}
+.stk-n{font-size:13.5px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--card2);color:var(--mute)}
+.stk-ch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.stk-ch h2{margin:0}
+.stk-seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--card2);box-shadow:var(--shi)}
+.stk-seg button{min-height:38px;padding:0 14px;border:0;border-radius:11px;background:none;font:inherit;font-size:14.5px;font-weight:800;color:var(--mute);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.stk-seg [aria-checked=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(137,23,26,.1)}.stk-seg button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.stk-q{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:220px;height:44px;padding:0 14px;border-radius:14px;background:var(--card2);box-shadow:var(--shi)}
+.stk-q svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2}.stk-q input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:15px;outline:none}
+.stk-q:focus-within{box-shadow:var(--shi),0 0 0 2px var(--pri)}
+.stk-th,.stk-r{display:grid;grid-template-columns:minmax(0,2.2fr) 76px 92px 76px minmax(150px,1.3fr);gap:12px;align-items:center}
+.stk-th{padding:0 70px 8px 16px;font-size:13.5px;font-weight:800;color:var(--mute)}.stk-th span:not(:first-child){text-align:right}
+.stk-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stk-rows li{position:relative;display:flex;align-items:center;gap:8px}
+.stk-r{flex:1;min-width:0;min-height:66px;padding:10px 16px;border:0;border-radius:18px;background:#fff;box-shadow:0 1px 0 rgba(137,23,26,.05),0 4px 14px rgba(137,23,26,.05);font:inherit;text-align:left;cursor:pointer;transition:transform .16s var(--ease-out),box-shadow .2s ease}
+.stk-r:hover{box-shadow:0 6px 20px rgba(137,23,26,.1)}.stk-r:active{transform:scale(.985)}.stk-r:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.stk-r>.num{text-align:right;font-size:17px;font-weight:800}.stk-r>.num.zero{color:#C2352F}.stk-r>.num.g{color:var(--mute)}
+.stk-nm{display:grid;gap:3px;min-width:0}.stk-nm b{font-size:16.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stk-nm small{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.stk-kd{display:inline-block;padding:1px 8px;border-radius:7px;font-size:12px;font-weight:800;background:#EEF2FB;color:#2F5FAF}.stk-kd.c{background:#FDF1E1;color:#9A5A08}
+.stk-tot{display:grid;gap:6px;justify-items:end}.stk-tot b{font-size:18px;font-weight:900}.stk-tot small{margin-left:3px;font-size:13px;color:var(--mute);font-weight:700}
+.stk-bar{display:flex;width:100%;height:8px;border-radius:99px;background:var(--card2);overflow:hidden;gap:2px}.stk-bar i{height:100%;border-radius:99px}
+.stk-bar .w,.stk-lg .w{background:#2E9E62}.stk-bar .o,.stk-lg .o{background:#4C86DD}.stk-bar .g,.stk-lg .g{background:#E2A1A4}
+.stk-rq{flex:none;width:58px;min-height:44px;border:0;border-radius:14px;background:var(--card2);box-shadow:var(--shi);font:inherit;font-size:14px;font-weight:800;color:var(--pri);cursor:pointer;transition:transform .16s var(--ease-out)}
+.stk-rq:active{transform:scale(.95)}.stk-rq:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.stk-lg{display:flex;gap:16px;justify-content:flex-end;margin:14px 4px 0;font-size:13px;font-weight:700;color:var(--mute)}.stk-lg span{display:inline-flex;align-items:center;gap:6px}.stk-lg i{width:12px;height:8px;border-radius:99px}
+.stk-em{padding:28px;text-align:center;color:var(--mute);font-size:15px;justify-content:center}
+.stk-side{display:grid;gap:22px}
+.stk-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stk-quick button{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:72px;padding:10px 12px;border:0;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(137,23,26,.06);font:inherit;text-align:left;cursor:pointer;transition:transform .16s var(--ease-out),box-shadow .2s ease}
+.stk-quick button:last-child{grid-column:span 2}
+.stk-quick button>span{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.stk-quick b{font-size:16.5px;font-weight:900;color:color-mix(in srgb,var(--c) 85%,#1d1013)}.stk-quick small{font-size:12.5px;color:var(--mute);line-height:1.35}
+.stk-quick button:hover{box-shadow:0 8px 22px rgba(137,23,26,.1)}.stk-quick button:active{transform:scale(.97)}.stk-quick button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.stk-ic{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.stk-pl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stk-pl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px;border-radius:16px;background:var(--card2)}
+.stk-pl b{font-size:15.5px;font-weight:800}.stk-pl small{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stk-pl .num{align-self:center;font-size:16px;font-weight:900}.stk-pl em{grid-column:1/-1;font-style:normal;font-size:13px;font-weight:800;color:#2F6FCF}.stk-pl em.no{color:var(--mute);font-weight:700}
+.stk-pl li.late{background:#FDECEC}.stk-pl li.late em{color:#C2352F}
+.stk-log ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.stk-log li{display:grid;grid-template-columns:40px 56px minmax(0,1.4fr) 96px minmax(0,1fr) 70px 70px;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;font-size:15px}
+.stk-log li:nth-child(odd){background:var(--card2)}
+.stk-lic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.stk-lt{font-weight:900;color:color-mix(in srgb,var(--c) 85%,#1d1013)}.stk-log b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stk-lq{text-align:right;font-weight:900}.stk-lw{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stk-lb,.stk-log time{font-size:13.5px;color:var(--mute);text-align:right}
+/* 기록하기 · 교구 등록 창 */
+.stk-dlg{width:min(640px,calc(100vw - 16px))}.stk-dlg.wide{width:min(820px,calc(100vw - 16px))}
+.stk-types{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.stk-types button{display:grid;justify-items:center;gap:6px;min-height:76px;padding:10px 4px;border:0;border-radius:16px;background:var(--card2);font:inherit;cursor:pointer;transition:background-color .15s ease,box-shadow .15s ease,transform .16s var(--ease-out)}
+.stk-types b{font-size:15px;font-weight:900;color:var(--mute)}.stk-types .stk-ic{width:24px;height:24px}
+.stk-types [aria-checked=true]{background:color-mix(in srgb,var(--c) 12%,#fff);box-shadow:inset 0 0 0 2px var(--c)}.stk-types [aria-checked=true] b{color:color-mix(in srgb,var(--c) 85%,#1d1013)}
+.stk-types button:active{transform:scale(.96)}.stk-types button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.stk-td{margin:-2px 0 0;font-size:14.5px;font-weight:700;color:var(--mute)}
+.stk-have{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:10px 14px;border-radius:14px;background:var(--card2);font-size:14.5px;color:var(--mute)}.stk-have b{color:var(--ink);font-size:16px}.stk-have small{flex-basis:100%;font-size:13px}
+.stk-step{display:flex;align-items:center;gap:6px}.stk-step input{text-align:center;font-size:18px;font-weight:800}
+.stk-step button{flex:none;width:46px;height:46px;border:0;border-radius:14px;background:var(--card2);font-size:22px;font-weight:700;cursor:pointer}.stk-step button:active{transform:scale(.94)}
+.stk-kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stk-kinds button{display:grid;gap:4px;padding:14px 16px;border:0;border-radius:16px;background:var(--card2);font:inherit;text-align:left;cursor:pointer}.stk-kinds b{font-size:16px}.stk-kinds small{font-size:13px;color:var(--mute)}
+.stk-kinds [aria-checked=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--pri)}
+.stk-dt h3{margin:20px 0 10px;font-size:17px;display:flex;gap:8px;align-items:center}.stk-dm{display:flex;gap:8px;align-items:center;margin:0 0 14px;color:var(--mute);font-size:15px}
+.stk-dk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stk-dk div{padding:14px 16px;border-radius:16px;background:var(--card2)}.stk-dk span{display:block;font-size:13.5px;font-weight:800;color:var(--mute)}.stk-dk b{font-size:26px;font-weight:900}.stk-dk small{font-size:13px;margin-left:3px;color:var(--mute)}
+.stk-dk .w b{color:#1E8A55}.stk-dk .o b{color:#2F6FCF}.stk-dk .g b{color:#C2352F}
+.stk-hist{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:320px;overflow:auto;overscroll-behavior:contain}
+.stk-hist li{display:grid;grid-template-columns:64px 48px 70px minmax(0,1fr) 60px;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;font-size:14.5px;box-shadow:inset 3px 0 0 var(--c)}
+.stk-hist li:nth-child(odd){background:var(--card2)}.stk-hist time,.stk-hist small{color:var(--mute);font-size:13px}.stk-hist .num{text-align:right;font-weight:900}
+@media (max-width:1180px){.stk-main{grid-template-columns:1fr}.stk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.stk-kpis{grid-template-columns:1fr}.stk-k b{font-size:30px}}
+@media (max-width:720px){.stk-th{display:none}.stk-r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n t" "a b"}.stk-r>.num{display:none}.stk-log li{grid-template-columns:40px minmax(0,1fr) auto}.stk-log li>:nth-child(n+5){display:none}.stk-types{grid-template-columns:repeat(3,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const s of document.querySelectorAll('svg.i:not([aria-hidden]),.ill svg:not([aria-hidden])'))s.setAttribute('aria-hidden','true');for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#C8303D"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -2852,7 +2939,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
  <symbol id="i-badge" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></symbol>
- <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-7 8-7s7.2 2.8 8 7"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.6-3.6 3.2-6 6.5-6 1.4 0 2.6.4 3.6 1.1"/><path d="M18 14v6M15 17h6"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-7 8-7s7.2 2.8 8 7"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.6-3.6 3.2-6 6.5-6 1.4 0 2.6.4 3.6 1.1"/><path d="M18 14v6M15 17h6"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></symbol>
  <symbol id="gbell" viewBox="0 0 48 48"><defs><linearGradient id="gb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#FFC93C"/><stop offset="1" stop-color="#E09A00"/></linearGradient></defs>
   <circle cx="24" cy="7" r="3.2" fill="#E09A00" stroke="#B87800" stroke-width="1.2"/><path d="M24 9c-8 0-12.5 6.2-12.5 14v7.5L7.5 35.5h33l-4-5V23C36.5 15.2 32 9 24 9z" fill="url(#gb1)" stroke="#B87800" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 35.5h33" stroke="#B87800" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="18" cy="19" rx="4" ry="6.5" fill="#fff" opacity=".45" transform="rotate(18 18 19)"/><circle cx="24" cy="40" r="3.6" fill="#C8303D" stroke="#8f1d27" stroke-width="1.2"/></symbol>
  <!-- 서류 친구 캐릭터 (자체 제작) -->
@@ -3133,6 +3220,7 @@ const ROUTES = [
  {id:'kit',label:'교구비',icon:'i-folder',c:'#3AAE6A',auth:true,grp:'acc'},
  {id:'report',label:'월별 결과보고',icon:'i-file',c:'#5B6CD6',auth:true,grp:'acc'},
  {id:'ops',label:'운영 현황',icon:'i-check',c:'#1F8F95',auth:true},
+ {id:'stock',label:'교구대장',icon:'i-box',c:'#7B4FA8',auth:true},
  {id:'overview',label:'센터 전체',icon:'i-folder',c:'#5B6CD6',auth:true},
  {id:'programs',label:'프로그램',icon:'i-grid',c:'#3AAE6A',auth:true},
  {id:'past',label:'지난 사업',icon:'i-file',c:'#8A93A6',auth:true},
@@ -3151,7 +3239,7 @@ const myAll=()=>!myPjs().length;
 function isAll(){ return canSee()&&myPjs().length!==1; }
 /* 교수 계정(연구원 탭 직위에 「교수」): 예산 · 운영 · 직원 요청 메뉴는 아예 보이지 않고(주소로 들어오면 안내), 홈의 예산 카드 · 공지 · 직원 요청도 보이지 않음 */
 const isProf=()=>canSee()&&/교수/.test((AUTH.u||{}).role||'');
-const PROF_LOCK=new Set(['budget','spend','close','vouch','ipay','kit','report','ops','overview','past','reqs']);
+const PROF_LOCK=new Set(['budget','spend','close','vouch','ipay','kit','report','ops','overview','past','reqs','stock']);
 const profLocked=id=>isProf()&&PROF_LOCK.has(id);
 function profGate(el,R){ el.innerHTML=`<div class="pf-gate"><span class="pf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h1>교수님 계정에서는 볼 수 없는 메뉴예요</h1><p>${esc(R.label||'이 메뉴')} 같은 예산 · 운영 현황은 센터 연구원만 볼 수 있어요. 필요하시면 센터 담당자에게 문의해 주세요.</p><button type="button" class="btn p" data-home>홈으로</button></div>`; el.querySelector('[data-home]').onclick=()=>go('home'); }
 function drawNav(){ const li=canSee(); const fo=document.querySelector('.fl [data-go="overview"]'); if(fo) fo.hidden=!isAll(); document.querySelectorAll('.fl [data-go]').forEach(a=>{ if(profLocked(a.dataset.go)) a.hidden=true; else if(a!==fo) a.hidden=false; }); let gi=0, html='<span class="ind" id="navInd" aria-hidden="true"></span>', done={};
@@ -5621,6 +5709,211 @@ function labDlg(title,body,{wide,cls}={}){ const w=document.createElement('div')
  const md=$('.lg-md',w), close=()=>{ md.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.97)'}],{duration:160,fill:'forwards'}); $('.lg-bg',w).animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>w.remove(); };
  md.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],{...spring(260,22)}); $('.lg-bg',w).onclick=close; $('.lg-x',w).onclick=close; const esc_=e=>{ if(e.key==='Escape'&&w.isConnected&&document.querySelector('.lg-mw:last-of-type')===w){ e.stopPropagation(); close(); document.removeEventListener('keydown',esc_,true); } }; document.addEventListener('keydown',esc_,true);
  setTimeout(()=>{ const f=md.querySelector('input:not([type=hidden]),select,textarea'); f&&f.focus(); },80); return {w,md,close}; }
+
+/* ───────── 교구대장: 사업단 교구가 지금 어디 있는지(창고 · 밖에 나감 · 사라짐) 수량으로 기록 ─────────
+   품목(STK.items): {id, pj, name, kind:'반납형'|'소모형', unit, memo}
+   기록(STK.moves): {id, date, item, type:'들어옴'|'나감'|'회수'|'소모'|'분실'|'맞춤', qty, where, due, by, memo}
+   창고 = 들어옴 − 나감 + 회수 − 창고에서 소모·분실 ± 맞춤 / 밖(곳마다) = 나감 − 회수 − 그곳에서 소모·분실 */
+const STK = { items: null, moves: null, pj: 'all', q: '', f: 'all' };
+const STK_T = {
+ '들어옴': { c: '#1E8A55', s: '+', d: '새로 사거나 받은 교구' },
+ '나감': { c: '#2F6FCF', s: '−', d: '학교 · 강사에게 보냄' },
+ '회수': { c: '#7B4FA8', s: '+', d: '나갔던 교구가 돌아옴' },
+ '소모': { c: '#C77A12', s: '−', d: '쓰고 없어지는 교구' },
+ '분실': { c: '#C2352F', s: '−', d: '잃어버리거나 고장 나 버림' },
+ '맞춤': { c: '#6E6368', s: '±', d: '실제 센 수량으로 맞춤' }
+};
+const STK_ICON = {
+ '들어옴': '<path d="M12 4v12M6 10l6 6 6-6"/><path d="M4 20h16"/>',
+ '나감': '<path d="M12 20V8M6 14l6-6 6 6"/><path d="M4 4h16"/>',
+ '회수': '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
+ '소모': '<path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10z"/>',
+ '분실': '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5"/>',
+ '맞춤': '<path d="M4 7h10M4 17h6M18 4v6M15 7h6M14 17h6"/>'
+};
+const stkIc = (t, cls = '') => `<svg class="stk-ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${STK_ICON[t] || ''}</svg>`;
+function stkDemo() {
+ const P = projects().filter(p => p.go === 'here').map(p => p.name), pj = i => P[i % Math.max(1, P.length)] || '';
+ const items = [
+  ['레고 스파이크 프라임', 0, '반납형', '세트'], ['코드위즈 베이직 키트', 0, '반납형', '세트'], ['태블릿 PC', 1, '반납형', '대'],
+  ['큐로AI 멀티허브', 2, '반납형', '세트'], ['메이킹 재료 꾸러미', 0, '소모형', '개'], ['색종이 · 공작 재료', 1, '소모형', '박스'],
+  ['AI 스피커', 2, '반납형', '대'], ['위즈브릭카', 2, '반납형', '대'], ['활동지 묶음', 3, '소모형', '권'], ['노트북', 3, '반납형', '대']
+ ].map((x, i) => ({ id: 'K' + (i + 1), name: x[0], pj: pj(x[1]), kind: x[2], unit: x[3], memo: '' }));
+ const d = n => ymd(addDays(today, n)), M = [];
+ const mv = (day, item, type, qty, where = '', due = '', by = '최수지') => M.push({ id: 'M' + (M.length + 1), date: d(day), item, type, qty, where, due, by, memo: '' });
+ mv(-60, 'K1', '들어옴', 30); mv(-60, 'K2', '들어옴', 40); mv(-55, 'K3', '들어옴', 24); mv(-50, 'K4', '들어옴', 20); mv(-50, 'K5', '들어옴', 300);
+ mv(-48, 'K6', '들어옴', 25); mv(-45, 'K7', '들어옴', 16); mv(-45, 'K8', '들어옴', 18); mv(-40, 'K9', '들어옴', 500); mv(-40, 'K10', '들어옴', 12);
+ mv(-30, 'K1', '나감', 12, '신방초등학교', d(-2)); mv(-28, 'K2', '나감', 15, '아산배방초등학교', d(10)); mv(-26, 'K3', '나감', 10, '천안용곡초등학교', d(20), '한이슬');
+ mv(-20, 'K5', '나감', 120, '신방초등학교'); mv(-18, 'K5', '소모', 120, '신방초등학교'); mv(-15, 'K4', '나감', 8, '당진초등학교', d(5), '강민규');
+ mv(-12, 'K1', '회수', 10, '신방초등학교'); mv(-12, 'K1', '분실', 1, '신방초등학교'); mv(-10, 'K6', '소모', 9); mv(-8, 'K9', '나감', 180, '김하늘 강사');
+ mv(-6, 'K7', '나감', 6, '홍성초등학교', d(14)); mv(-5, 'K3', '분실', 1); mv(-3, 'K2', '회수', 5, '아산배방초등학교'); mv(-2, 'K8', '나감', 10, '대전갈마초등학교', d(-1), '용미지');
+ mv(-1, 'K10', '나감', 4, '김하늘 강사', d(30)); mv(0, 'K5', '들어옴', 100);
+ return { items, moves: M };
+}
+async function stkLoad(force) { if (STK.items && !force) return; if (!HUB.api) { const d = stkDemo(); STK.items = d.items; STK.moves = d.moves; return; }
+ const j = await stkApi('stkList', {}); if (j) stkSet(j.data); else { STK.items = STK.items || []; STK.moves = STK.moves || []; } }
+const stkSet = d => { STK.items = (d && d.items) || []; STK.moves = (d && d.moves) || []; };
+/* 시트 저장(시트가 없으면 미리보기라 화면에서만). 실패하면 null + 안내 */
+async function stkApi(action, item) { try { const j = await apiPost({ action, token: (AUTH.u || {}).token || '', pj: '', item }, HUB.api); if (j && j.ok) return j;
+  toast(j && j.error === 'NEED_LOGIN' ? '로그인이 끝났어요. 다시 로그인해 주세요' : j && j.error === '알 수 없는 요청' ? '시트 코드를 새 버전으로 배포해야 교구대장을 쓸 수 있어요' : (j && j.error) || '저장하지 못했어요'); }
+ catch (e) { toast('시트 서버에 연결하지 못했어요'); } return null; }
+/* 품목별 수량: wh 창고, out {곳: 수}, gone 사라짐(소모+분실), total 보유(창고+밖) */
+function stkCalc(id) {
+ let wh = 0, gone = 0; const out = {}, due = {};
+ STK.moves.filter(m => m.item === id).sort((a, b) => String(a.date).localeCompare(b.date)).forEach(m => {
+  const q = +m.qty || 0, w = m.where || '';
+  if (m.type === '들어옴') wh += q;
+  else if (m.type === '나감') { wh -= q; out[w] = (out[w] || 0) + q; if (m.due) due[w] = m.due; }
+  else if (m.type === '회수') { wh += q; out[w] = (out[w] || 0) - q; }
+  else if (m.type === '소모' || m.type === '분실') { gone += q; if (w && out[w] != null) out[w] -= q; else wh -= q; }
+  else if (m.type === '맞춤') wh += q;
+ });
+ Object.keys(out).forEach(k => { if (out[k] <= 0) { delete out[k]; delete due[k]; } });
+ const outN = Object.values(out).reduce((s, v) => s + v, 0);
+ return { wh, out, due, outN, gone, total: wh + outN };
+}
+const stkItem = id => STK.items.find(x => x.id === id) || {};
+const stkPjOk = p => STK.pj === 'all' || p === STK.pj;
+const stkPjName = n => n ? ((String(n).match(/\(([^)]+)\)\s*$/) || [])[1] || pjShort(n)) : '센터 공통';
+const stkNum = n => (+n || 0).toLocaleString('ko-KR');
+
+VIEWS.stock = async el => {
+ if (!STK.items) el.innerHTML = '<div class="stk"><p class="stk-ld">교구대장을 불러오는 중…</p></div>'; await stkLoad(!!HUB.api && !STK.fresh); STK.fresh = true; setTimeout(() => { STK.fresh = false; }, 60000); if (!el.isConnected || !(location.hash || '').startsWith('#stock')) return;
+ const P = projects().filter(p => p.go === 'here'), I = STK.items.filter(x => stkPjOk(x.pj)), C = Object.fromEntries(I.map(x => [x.id, stkCalc(x.id)]));
+ const sum = k => I.reduce((s, x) => s + C[x.id][k], 0), month = ymd(today).slice(0, 7);
+ const goneM = STK.moves.filter(m => (m.type === '소모' || m.type === '분실') && String(m.date).startsWith(month) && stkPjOk(stkItem(m.item).pj)).reduce((s, m) => s + (+m.qty || 0), 0);
+ const places = {}; I.forEach(x => Object.entries(C[x.id].out).forEach(([w, n]) => { const p = places[w] = places[w] || { n: 0, items: [], due: '' }; p.n += n; p.items.push({ x, n }); const du = C[x.id].due[w]; if (du && (!p.due || du < p.due)) p.due = du; }));
+ const PL = Object.entries(places).sort((a, b) => (a[1].due || '9').localeCompare(b[1].due || '9'));
+ const late = PL.filter(([, p]) => p.due && p.due < ymd(today)).length;
+ const q = STK.q.trim(), list = I.filter(x => (!q || (x.name + x.memo + stkPjName(x.pj)).includes(q)) && (STK.f === 'all' || (STK.f === 'low' ? C[x.id].wh <= 0 : x.kind === STK.f)));
+ const kpi = (k, n, unit, sub, c, ic) => `<div class="stk-k" style="--c:${c}"><span class="stk-kic">${ic}</span><span class="stk-kl">${k}</span><b class="num">${stkNum(n)}<small>${unit}</small></b><span class="stk-ks">${sub}</span></div>`;
+ const bar = c => { const t = Math.max(1, c.wh + c.outN + c.gone); return `<span class="stk-bar" aria-hidden="true"><i class="w" style="width:${c.wh / t * 100}%"></i><i class="o" style="width:${c.outN / t * 100}%"></i><i class="g" style="width:${c.gone / t * 100}%"></i></span>`; };
+ const log = STK.moves.filter(m => stkPjOk(stkItem(m.item).pj)).sort((a, b) => String(b.date).localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, 8);
+ el.innerHTML = `<div class="stk">
+  <header class="stk-h"><div><h1 class="pt">교구대장</h1><p class="stk-sub">교구가 지금 창고에 있는지, 어디에 나가 있는지, 얼마나 사라졌는지</p></div>
+   <div class="stk-act"><button type="button" class="btn" id="stkAdd">교구 등록</button><button type="button" class="btn p" id="stkMv">기록하기</button></div></header>
+  <div class="stk-tabs" role="tablist" aria-label="사업단">${[{ name: 'all', c: '#8E1B3A' }, ...P].map(p => { const n = p.name === 'all' ? STK.items.length : STK.items.filter(x => x.pj === p.name).length; return `<button type="button" role="tab" class="stk-tab" data-pj="${esc(p.name)}" style="--c:${p.c}" aria-selected="${STK.pj === p.name}"><i aria-hidden="true"></i>${p.name === 'all' ? '전체' : esc(stkPjName(p.name))}<b class="num">${n}</b></button>`; }).join('')}</div>
+  <section class="stk-kpis" aria-label="요약">
+   ${kpi('보유', sum('total'), '개', `품목 ${I.length}종`, '#8E1B3A', '<svg viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></svg>')}
+   ${kpi('창고에 있음', sum('wh'), '개', '지금 바로 쓸 수 있어요', '#1E8A55', '<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M8 20v-6h8v6"/></svg>')}
+   ${kpi('밖에 나가 있음', sum('outN'), '개', `${PL.length}곳${late ? ` · <em>회수 늦음 ${late}곳</em>` : ''}`, '#2F6FCF', '<svg viewBox="0 0 24 24"><path d="M5 12h12M13 6l6 6-6 6"/></svg>')}
+   ${kpi('이번 달 사라짐', goneM, '개', `누적 ${stkNum(sum('gone'))}개 (소모 · 분실)`, '#C2352F', '<svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4.5h6V7M7 7l1 13h8l1-13"/></svg>')}
+  </section>
+  <div class="stk-main">
+   <section class="stk-card stk-list" aria-labelledby="stkLt">
+    <div class="stk-ch"><h2 id="stkLt">교구 목록</h2><span class="stk-n num">${list.length}종</span>
+     <div class="stk-seg" role="radiogroup" aria-label="보기">${[['all', '전체'], ['반납형', '반납형'], ['소모형', '소모형'], ['low', '창고 0']].map(([k, l]) => `<button type="button" role="radio" data-f="${k}" aria-checked="${STK.f === k}">${l}</button>`).join('')}</div>
+     <label class="stk-q"><span class="sr">교구 찾기</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="stkQ" type="search" placeholder="교구 이름 찾기…" value="${esc(STK.q)}" autocomplete="off"></label></div>
+    <div class="stk-th" aria-hidden="true"><span>교구</span><span>창고</span><span>나가 있음</span><span>사라짐</span><span>보유</span><span></span></div>
+    <ul class="stk-rows">${list.map(x => { const c = C[x.id]; return `<li><button type="button" class="stk-r" data-id="${x.id}" aria-label="${esc(x.name)} 자세히">
+      <span class="stk-nm"><b>${esc(x.name)}</b><small><span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>${STK.pj === 'all' ? esc(stkPjName(x.pj)) : ''}</small></span>
+      <span class="num ${c.wh <= 0 ? 'zero' : ''}">${stkNum(c.wh)}</span><span class="num">${c.outN ? stkNum(c.outN) : '—'}</span><span class="num g">${c.gone ? stkNum(c.gone) : '—'}</span>
+      <span class="stk-tot"><b class="num">${stkNum(c.total)}<small>${esc(x.unit)}</small></b>${bar(c)}</span></button>
+      <button type="button" class="stk-rq" data-mv="${x.id}" aria-label="${esc(x.name)} 기록하기">기록</button></li>`; }).join('') || `<li class="stk-em">${STK.items.length ? '조건에 맞는 교구가 없어요' : '아직 등록된 교구가 없어요. 오른쪽 위 「교구 등록」으로 시작해 보세요'}</li>`}</ul>
+    <p class="stk-lg" aria-hidden="true"><span><i class="w"></i>창고</span><span><i class="o"></i>나가 있음</span><span><i class="g"></i>사라짐</span></p>
+   </section>
+   <aside class="stk-side">
+    <section class="stk-card" aria-labelledby="stkQt"><h2 id="stkQt">빠른 기록</h2>
+     <div class="stk-quick">${Object.keys(STK_T).filter(t => t !== '맞춤').map(t => `<button type="button" data-qt="${t}" style="--c:${STK_T[t].c}"><span>${stkIc(t)}</span><b>${t}</b><small>${STK_T[t].d}</small></button>`).join('')}</div></section>
+    <section class="stk-card" aria-labelledby="stkOt"><h2 id="stkOt">밖에 나가 있는 곳<span class="stk-n num">${PL.length}곳</span></h2>
+     <ul class="stk-pl">${PL.map(([w, p]) => { const lt = p.due && p.due < ymd(today); return `<li class="${lt ? 'late' : ''}"><div><b>${esc(w)}</b><small>${p.items.map(y => `${esc(y.x.name)} ${y.n}`).join(' · ')}</small></div><span class="num">${stkNum(p.n)}개</span>${p.due ? `<em>${lt ? '회수 늦음 · ' : '회수 '}${esc(fmtDate(p.due))}</em>` : '<em class="no">회수 없음</em>'}</li>`; }).join('') || '<li class="stk-em">밖에 나가 있는 교구가 없어요</li>'}</ul></section>
+   </aside>
+  </div>
+  <section class="stk-card stk-log" aria-labelledby="stkGt"><h2 id="stkGt">최근 기록</h2>
+   <ol>${log.map(m => { const x = stkItem(m.item), t = STK_T[m.type] || {}; return `<li style="--c:${t.c}"><span class="stk-lic">${stkIc(m.type)}</span><span class="stk-lt">${esc(m.type)}</span><b>${esc(x.name || '')}</b><span class="num stk-lq">${t.s === '±' ? (m.qty > 0 ? '+' : '') : t.s}${stkNum(Math.abs(m.qty))}${esc(x.unit || '')}</span><span class="stk-lw">${esc(m.where || '창고')}</span><span class="stk-lb">${esc(m.by || '')}</span><time>${esc(fmtDate(m.date))}</time></li>`; }).join('') || '<li class="stk-em">아직 기록이 없어요</li>'}</ol></section>
+ </div>`;
+ el.querySelectorAll('.stk-tab').forEach(b => b.onclick = () => { STK.pj = b.dataset.pj; VIEWS.stock(el); });
+ el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { STK.f = b.dataset.f; VIEWS.stock(el); });
+ const Q = $('#stkQ', el); Q.oninput = () => { STK.q = Q.value; const k = Q.value.trim(); el.querySelectorAll('.stk-rows li').forEach(li => { const r = li.querySelector('.stk-r'); if (r) li.hidden = !!k && !li.textContent.includes(k); }); };
+ el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => stkMoveDlg({ item: b.dataset.mv }, el));
+ el.querySelectorAll('[data-qt]').forEach(b => b.onclick = () => stkMoveDlg({ type: b.dataset.qt }, el));
+ el.querySelectorAll('.stk-r').forEach(b => b.onclick = () => stkDetail(b.dataset.id, el));
+ $('#stkMv', el).onclick = () => stkMoveDlg({}, el); $('#stkAdd', el).onclick = () => stkItemDlg(null, el);
+};
+/* 기록하기: 종류 → 교구 → 수량 → 어디(나감 · 회수 · 밖에서 소모/분실) */
+function stkMoveDlg(o, el) {
+ let type = o.type || '나감'; const I = STK.items.filter(x => stkPjOk(x.pj));
+ const { md, close } = labDlg('기록하기', `<form class="lf stk-f" novalidate>
+  <div class="stk-types" role="radiogroup" aria-label="종류">${Object.keys(STK_T).map(t => `<button type="button" role="radio" data-t="${t}" style="--c:${STK_T[t].c}" aria-checked="${t === type}">${stkIc(t)}<b>${t}</b></button>`).join('')}</div>
+  <p class="stk-td" id="stkTd"></p>
+  <label>교구<select id="smI">${I.map(x => `<option value="${x.id}" ${x.id === o.item ? 'selected' : ''}>${esc(x.name)} · ${esc(stkPjName(x.pj))}</option>`).join('')}</select></label>
+  <div class="stk-have" id="smH" aria-live="polite"></div>
+  <div class="lf2"><label>수량<span class="stk-step"><button type="button" data-d="-1" aria-label="하나 빼기">−</button><input id="smQ" type="number" inputmode="numeric" min="1" value="1"><button type="button" data-d="1" aria-label="하나 더하기">+</button></span></label><label>날짜<input id="smD" type="date" value="${ymd(today)}"></label></div>
+  <label id="smWl">어디<input id="smW" list="smWs" placeholder="예: 신방초등학교, 김하늘 강사…" autocomplete="off"><datalist id="smWs"></datalist></label>
+  <label id="smDl">회수 예정일<input id="smDu" type="date"></label>
+  <label>메모<input id="smM" placeholder="예: 3학년 2반 수업용…" autocomplete="off" maxlength="200"></label>
+  <p class="lf-e" role="alert"></p><div class="lf-a"><button type="submit" class="btn p" id="smB">기록 저장</button></div></form>`, { cls: 'stk-dlg' });
+ const E = $('.lf-e', md), sel = $('#smI', md);
+ const sync = () => {
+  const x = stkItem(sel.value), c = stkCalc(x.id), T = STK_T[type];
+  md.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.t === type)));
+  $('#stkTd', md).textContent = T.d + (type === '맞춤' ? ' (늘었으면 +, 줄었으면 − 숫자)' : '');
+  const places = Object.keys(c.out), whOpts = type === '회수' || ((type === '소모' || type === '분실') && places.length);
+  $('#smWl', md).hidden = !(type === '나감' || whOpts); $('#smDl', md).hidden = !(type === '나감' && x.kind === '반납형');
+  $('#smW', md).placeholder = type === '나감' ? '예: 신방초등학교, 김하늘 강사…' : type === '회수' ? '돌려받는 곳' : '밖에서 사라졌으면 그곳 · 창고면 비워 두세요';
+  $('#smWs', md).innerHTML = (type === '나감' ? [...new Set(STK.moves.filter(m => m.where).map(m => m.where))] : places).map(w => `<option value="${esc(w)}">`).join('');
+  if (type === '회수' && places.length === 1 && !$('#smW', md).value) $('#smW', md).value = places[0];
+  $('#smQ', md).min = type === '맞춤' ? '' : '1';
+  $('#smH', md).innerHTML = `<span>창고 <b class="num">${stkNum(c.wh)}</b></span><span>나가 있음 <b class="num">${stkNum(c.outN)}</b></span>${places.length ? `<small>${places.map(w => `${esc(w)} ${c.out[w]}`).join(' · ')}</small>` : ''}`;
+  E.textContent = '';
+ };
+ md.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { type = b.dataset.t; sync(); });
+ md.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const i = $('#smQ', md); i.value = Math.max(type === '맞춤' ? -9999 : 1, (+i.value || 0) + +b.dataset.d); });
+ sel.onchange = () => { $('#smW', md).value = ''; sync(); }; sync();
+ $('form', md).onsubmit = async ev => { ev.preventDefault();
+  const x = stkItem(sel.value), c = stkCalc(x.id), qty = Math.round(+$('#smQ', md).value || 0), w = $('#smW', md).value.trim(), date = $('#smD', md).value;
+  if (!x.id) { E.textContent = '교구를 먼저 등록해 주세요'; return; }
+  if (!qty || (type !== '맞춤' && qty < 0)) { E.textContent = '수량을 적어 주세요'; $('#smQ', md).focus(); return; }
+  if (type === '나감' && !w) { E.textContent = '어디로 나가는지 적어 주세요'; $('#smW', md).focus(); return; }
+  if (type === '나감' && qty > c.wh) { E.textContent = `창고에 ${c.wh}${x.unit}밖에 없어요`; return; }
+  if (type === '회수' && !c.out[w]) { E.textContent = w ? `${w}에 나가 있는 ${x.name}이(가) 없어요` : '어디서 돌려받는지 골라 주세요'; return; }
+  if (type === '회수' && qty > c.out[w]) { E.textContent = `${w}에는 ${c.out[w]}${x.unit}만 나가 있어요`; return; }
+  if ((type === '소모' || type === '분실') && (w ? qty > (c.out[w] || 0) : qty > c.wh)) { E.textContent = w ? `${w}에는 ${c.out[w] || 0}${x.unit}만 있어요` : `창고에 ${c.wh}${x.unit}밖에 없어요`; return; }
+  const B = $('#smB', md); B.disabled = true; B.textContent = '저장 중…';
+  const mv = { date, item: x.id, type, qty, where: (type === '들어옴' || type === '맞춤') ? '' : w, due: type === '나감' ? $('#smDu', md).value : '', memo: $('#smM', md).value.trim() };
+  if (HUB.api) { const j = await stkApi('stkMove', mv); if (!j) { B.disabled = false; B.textContent = '기록 저장'; return; } stkSet(j.data); }
+  else STK.moves.push({ id: 'M' + Date.now(), by: (AUTH.u || {}).name || '', ...mv });
+  close(); toast(`${x.name} ${type} ${Math.abs(qty)}${x.unit}를 기록했어요`); VIEWS.stock(el); };
+}
+/* 교구 등록 · 고치기 */
+function stkItemDlg(x, el) {
+ const P = projects().filter(p => p.go === 'here'), isNew = !x; x = x || { pj: STK.pj === 'all' ? (P[0] || {}).name : STK.pj, kind: '반납형', unit: '개' };
+ const { md, close } = labDlg(isNew ? '교구 등록' : '교구 고치기', `<form class="lf stk-f" novalidate>
+  <label>교구 이름<input id="siN" value="${esc(x.name || '')}" placeholder="예: 레고 스파이크 프라임…" autocomplete="off" maxlength="60" required></label>
+  <div class="lf2"><label>사업단<select id="siP">${P.map(p => `<option value="${esc(p.name)}" ${p.name === x.pj ? 'selected' : ''}>${esc(stkPjName(p.name))}</option>`).join('')}<option value="" ${!x.pj ? 'selected' : ''}>센터 공통</option></select></label>
+   <label>단위<input id="siU" value="${esc(x.unit || '개')}" list="siUs" maxlength="6"><datalist id="siUs"><option value="개"><option value="세트"><option value="대"><option value="박스"><option value="권"></datalist></label></div>
+  <div class="stk-kinds" role="radiogroup" aria-label="종류">${[['반납형', '쓰고 돌려받는 교구 (예: 로봇 · 태블릿)'], ['소모형', '쓰면 없어지는 교구 (예: 재료 · 활동지)']].map(([k, d]) => `<button type="button" role="radio" data-k="${k}" aria-checked="${x.kind === k}"><b>${k}</b><small>${d}</small></button>`).join('')}</div>
+  ${isNew ? '<label>처음 수량<input id="siQ" type="number" inputmode="numeric" min="0" value="0"></label>' : ''}
+  <label>메모<input id="siM" value="${esc(x.memo || '')}" placeholder="예: 보관 위치 404호 캐비닛…" autocomplete="off" maxlength="200"></label>
+  <p class="lf-e" role="alert"></p><div class="lf-a">${isNew ? '' : '<button type="button" class="btn" id="siX">교구 삭제</button>'}<button type="submit" class="btn p" id="siB">${isNew ? '등록' : '저장'}</button></div></form>`, { cls: 'stk-dlg' });
+ let kind = x.kind; md.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { kind = b.dataset.k; md.querySelectorAll('[data-k]').forEach(y => y.setAttribute('aria-checked', String(y === b))); });
+ $('form', md).onsubmit = async ev => { ev.preventDefault(); const n = $('#siN', md).value.trim(), E = $('.lf-e', md); if (!n) { E.textContent = '교구 이름을 적어 주세요'; $('#siN', md).focus(); return; }
+  if (STK.items.some(y => y !== x && y.name === n && y.pj === $('#siP', md).value)) { E.textContent = '같은 사업단에 같은 이름의 교구가 있어요'; return; }
+  const B = $('#siB', md); B.disabled = true; B.textContent = '저장 중…';
+  const v = { name: n, pj: $('#siP', md).value, unit: $('#siU', md).value.trim() || '개', kind, memo: $('#siM', md).value.trim() };
+  if (HUB.api) { const j = await stkApi('stkItemSave', { ...v, id: isNew ? '' : x.id, qty: isNew ? Math.round(+$('#siQ', md).value || 0) : 0 }); if (!j) { B.disabled = false; B.textContent = isNew ? '등록' : '저장'; return; } stkSet(j.data); }
+  else if (isNew) { const id = 'K' + Date.now(); STK.items.push({ id, ...v }); const q = Math.round(+$('#siQ', md).value || 0); if (q > 0) STK.moves.push({ id: 'M' + Date.now(), date: ymd(today), item: id, type: '들어옴', qty: q, where: '', due: '', by: (AUTH.u || {}).name || '', memo: '처음 등록' }); }
+  else Object.assign(x, v);
+  close(); toast(isNew ? `${n}을(를) 등록했어요` : `${n}을(를) 고쳤어요`); VIEWS.stock(el); };
+ const X = $('#siX', md); if (X) X.onclick = async () => { if (X.dataset.sure !== '1') { X.dataset.sure = '1'; X.classList.add('sure'); X.textContent = '기록까지 모두 지워져요. 한 번 더 누르면 삭제'; return; }
+  X.disabled = true; X.textContent = '삭제 중…';
+  if (HUB.api) { const j = await stkApi('stkItemDel', { id: x.id }); if (!j) { X.disabled = false; X.dataset.sure = ''; X.classList.remove('sure'); X.textContent = '교구 삭제'; return; } stkSet(j.data); }
+  else { STK.items = STK.items.filter(y => y !== x); STK.moves = STK.moves.filter(m => m.item !== x.id); }
+  close(); toast(`${x.name}을(를) 삭제했어요`); VIEWS.stock(el); };
+}
+/* 교구 한 줄 자세히: 지금 어디에 몇 개 + 지나온 기록 */
+function stkDetail(id, el) {
+ const x = stkItem(id), c = stkCalc(id), L = STK.moves.filter(m => m.item === id).sort((a, b) => String(b.date).localeCompare(a.date));
+ const { md, close } = labDlg(x.name, `<div class="stk-dt">
+  <p class="stk-dm"><span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>${esc(stkPjName(x.pj))}${x.memo ? ` · ${esc(x.memo)}` : ''}</p>
+  <div class="stk-dk"><div><span>보유</span><b class="num">${stkNum(c.total)}<small>${esc(x.unit)}</small></b></div><div class="w"><span>창고</span><b class="num">${stkNum(c.wh)}</b></div><div class="o"><span>나가 있음</span><b class="num">${stkNum(c.outN)}</b></div><div class="g"><span>사라짐</span><b class="num">${stkNum(c.gone)}</b></div></div>
+  ${Object.keys(c.out).length ? `<h3>나가 있는 곳</h3><ul class="stk-pl">${Object.entries(c.out).map(([w, n]) => `<li class="${c.due[w] && c.due[w] < ymd(today) ? 'late' : ''}"><div><b>${esc(w)}</b></div><span class="num">${n}${esc(x.unit)}</span>${c.due[w] ? `<em>회수 ${esc(fmtDate(c.due[w]))}</em>` : ''}</li>`).join('')}</ul>` : ''}
+  <h3>지나온 기록 <span class="stk-n num">${L.length}건</span></h3>
+  <ol class="stk-hist">${L.map(m => { const t = STK_T[m.type] || {}; return `<li style="--c:${t.c}"><time>${esc(fmtDate(m.date))}</time><span class="stk-lt">${esc(m.type)}</span><span class="num">${t.s === '±' ? (m.qty > 0 ? '+' : '') : t.s}${stkNum(Math.abs(m.qty))}</span><span>${esc(m.where || '창고')}${m.memo ? ` · ${esc(m.memo)}` : ''}</span><small>${esc(m.by || '')}</small></li>`; }).join('')}</ol>
+  <div class="lf-a"><button type="button" class="btn" data-ed>교구 고치기</button><button type="button" class="btn p" data-mv>기록하기</button></div></div>`, { wide: true, cls: 'stk-dlg' });
+ md.querySelector('[data-ed]').onclick = () => { close(); stkItemDlg(x, el); };
+ md.querySelector('[data-mv]').onclick = () => { close(); stkMoveDlg({ item: id }, el); };
+}
 
 /* ── 지출 등록 · 수정 (운영센터와 같은 항목) ── */
 const METHODS=['법인카드','계좌이체','세금계산서','인건비(원천징수)','현금'];
