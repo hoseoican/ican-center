@@ -1417,6 +1417,9 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
 .pgt-b i{width:10px;height:10px;border-radius:3px;background:var(--c)}.pgt-b b{font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--bg,#F3EEEF)}
 .pgt-b[aria-selected=true]{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff);color:color-mix(in srgb,var(--c) 75%,#1D2B53)}
 .iv-mb{margin-right:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute)}.iv-mb i{width:8px;height:8px;border-radius:50%;background:#C9BEC3}.iv-mb.on{color:#1C7A4A}.iv-mb.on i{background:#22A15F}
+.sv-pill{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:120;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(40,30,35,.16);font-size:14.5px;font-weight:800;color:var(--ink)}.sv-pill[hidden]{display:none}
+.sv-pill i{width:9px;height:9px;border-radius:50%;background:#C9BEC3}.sv-pill.busy i{background:#E9A23B;animation:svP 1s ease-in-out infinite}.sv-pill.ok i{background:#22A15F}.sv-pill.bad{color:#B4372F}.sv-pill.bad i{background:#D9534A}
+@keyframes svP{50%{opacity:.35}}
 .iv-mb.off{color:#B4372F}.iv-mb.off i{background:#D9534A}
 .iv-gm{margin-left:6px}
 .snt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px 4px;gap:8px}
@@ -3552,11 +3555,36 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
  $('#bcGc',box).onclick=gcalDialog;
  $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today),pj:BC_PJ&&BC_PJ!=='-'?BC_PJ:''});
  drawAll(); }
+/* 일정 저장: 화면에 먼저 반영하고, 시트 저장은 뒤에서 차례로(줄 번호가 꼬이지 않게 한 줄로 세움). 실패하면 그 건만 되돌림 */
+const SAVEQ={p:Promise.resolve(),n:0,objs:new Set()};
+function savePill(st,msg){ let el=$('#svPill'); if(!el){ el=document.createElement('div'); el.id='svPill'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
+ clearTimeout(el._t); el.className='sv-pill '+st; el.innerHTML=`<i aria-hidden="true"></i>${esc(msg)}`; el.hidden=false; if(st!=='busy') el._t=setTimeout(()=>{ el.hidden=true; },st==='ok'?1800:5000); }
 async function schedSave(action,item){ if(!canSee()){ landing(true); return null; }
  const pick=({date,end,title,type,rep,pj,place,who,memo})=>({date,end,title,type,rep,pj,place:place||'',who:who||'',memo:memo||''});
  if(!CONFIG.API_URL){ let L=[...D.schedule]; if(action==='schedDel') L=L.filter(s=>s!==item.ref); else if(item.ref) L=L.map(s=>s===item.ref?{...s,...pick(item)}:s); else L.push(pick(item)); D={...D,schedule:L}; return {ok:true}; }
- const u=AUTH.u||{}; try{ const j=await apiPost({action,token:u.token||'',pj:pjCur().p.name,item:{row:item.row||'',old:item.old||'',...pick(item)}});
-  if(j&&j.ok){ await loadContent(); return j; } toast(j&&j.error==='NEED_LOGIN'?'로그인이 끝났어요. 다시 로그인해 주세요':j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 일정을 고칠 수 있어요':'저장하지 못했어요: '+((j&&j.error)||'')); }catch(e){ toast('시트 서버에 연결하지 못했어요'); } return null; }
+ const ref=item.ref; if(ref&&ref._p){ toast('방금 저장한 일정이 아직 올라가는 중이에요. 잠시 뒤 다시 눌러 주세요'); return null; }
+ /* 1) 화면에 먼저 */
+ let obj, undo;
+ if(action==='schedDel'){ obj=ref; const i=D.schedule.indexOf(ref); D={...D,schedule:D.schedule.filter(x=>x!==ref)}; undo=()=>{ const L=[...D.schedule]; L.splice(i<0?L.length:Math.min(i,L.length),0,ref); D={...D,schedule:L}; }; }
+ else if(ref){ obj=ref; const was={...ref}; Object.assign(ref,pick(item)); D={...D,schedule:[...D.schedule]}; undo=()=>{ const row=ref.row; Object.keys(ref).forEach(k=>delete ref[k]); Object.assign(ref,was,{row}); D={...D,schedule:[...D.schedule]}; }; }
+ else { obj=pick(item); D={...D,schedule:[...D.schedule,obj]}; undo=()=>{ D={...D,schedule:D.schedule.filter(x=>x!==obj)}; }; }
+ obj._p=true; SAVEQ.objs.add(obj); SAVEQ.n++; savePill('busy','저장 중…');
+ /* 2) 시트에는 뒤에서 차례로 */
+ const old=item.old||'', u=AUTH.u||{};
+ SAVEQ.p=SAVEQ.p.then(async()=>{ let ok=false, err='';
+  try{ const j=await apiPost({action,token:u.token||'',pj:pjCur().p.name,item:{row:obj.row||'',old,...pick(action==='schedDel'?obj:item)}});
+   if(j&&j.ok){ ok=true; const row=+obj.row||0;
+    if(action==='schedDel'&&row) [...D.schedule,...SAVEQ.objs].forEach(x=>{ if(x!==obj&&+x.row>row) x.row=+x.row-1; });   // 지운 줄 아래는 한 칸씩 올라감
+    else if(!ref&&j.data&&j.data.row) obj.row=j.data.row; }
+   else err=j&&j.error==='NEED_LOGIN'?'로그인이 끝났어요. 다시 로그인해 주세요':j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 일정을 고칠 수 있어요':(j&&j.error)||''; }
+  catch(e){ err='시트 서버에 연결하지 못했어요'; }
+  delete obj._p; SAVEQ.objs.delete(obj); SAVEQ.n--;
+  if(!ok){ undo(); savePill('bad','저장하지 못했어요'); toast(`「${item.title||obj.title||'일정'}」 ${action==='schedDel'?'삭제':'저장'}를 되돌렸어요${err?': '+err:''}`); schedRedraw(); }
+  if(!SAVEQ.n){ if(ok) savePill('ok','저장됨'); loadContent().then(()=>{ if(!SAVEQ.n) schedRedraw(); }); }   // 다 올라가면 조용히 맞춰 봄
+ });
+ return {ok:true}; }
+/* 열린 창이 없을 때만 달력을 다시 그림(쓰는 중인 화면을 건드리지 않게) */
+function schedRedraw(){ if(document.querySelector('.lg-mw,.dcv')) return; try{ initBigCal(); }catch(e){} }
 /* ═════════ 날짜 카드: 날짜를 누르면 그 칸이 뒤집히며 가운데로 커지고, 뒷면에 그날 일정 · 장소 · 참석자 · 내용 ═════════ */
 let DC=null;
 function dayCardClose(now){ if(!DC) return; const {w,src,fl,place}=DC; DC=null; document.removeEventListener('keydown',dayCardKey);
