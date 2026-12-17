@@ -2595,6 +2595,23 @@ body.rv-on{overflow:hidden}
 .sd-big .sc-who{min-height:52px}.sd-big .lf-a .btn{height:50px;padding:0 28px;font-size:16px;font-weight:800;border-radius:14px}
 .iv-g{display:grid;gap:18px}.iv-c{display:grid;gap:18px;align-content:start;min-width:0}.iv-due{width:200px;max-width:100%}
 @media (min-width:1000px){.iv-g{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 40px}.iv-to{padding-left:40px;margin-left:-40px;border-left:1px solid #F0E8EB}.iv-to .sm-row{grid-template-columns:1fr;gap:10px}.iv-to .sm-row.top .sm-l{padding-top:0}.iv-to .pk-l{max-height:min(420px,46vh)}}
+.iv-big input[type=date],.iv-big input[type=time],.sd-big input[type=date]{height:54px;min-height:54px;font-size:17.5px;font-weight:700;padding:0 14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.iv-big .sm-dt input[type=date]{width:200px}.iv-big .sm-dt input[type=time]{width:160px}.iv-big .iv-due{width:220px}
+.iv-big input[type=date]::-webkit-calendar-picker-indicator,.iv-big input[type=time]::-webkit-calendar-picker-indicator,.sd-big input[type=date]::-webkit-calendar-picker-indicator{width:22px;height:22px;cursor:pointer;opacity:.75}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer}
+.bp{position:fixed;z-index:10050;width:360px;padding:16px;border-radius:20px;background:#fff;border:1px solid #EFE6EA;box-shadow:0 24px 60px rgba(60,20,35,.22);font-family:inherit}
+.bp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.bp-h b{font-size:18px;font-weight:900}
+.bp-n{width:40px;height:40px;border:0;border-radius:12px;background:#F6F1F3;font-size:22px;line-height:1;color:#4A4046;cursor:pointer;transition:background-color .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}.bp-n:hover{background:#EEE5E9}.bp-n:active{transform:scale(.95)}
+.bp-w{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}.bp-w span{text-align:center;font-size:13.5px;font-weight:800;color:#8A7F84;padding:4px 0}.bp-w .su{color:#C8303D}.bp-w .sa{color:#3B6FD8}
+.bp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.bp-g button{height:44px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:16.5px;font-weight:700;color:#2A2226;cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .15s ease,color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.bp-g button:hover{background:#F6EEF1}.bp-g button:active{transform:scale(.94)}.bp-g .su{color:#C8303D}.bp-g .sa{color:#3B6FD8}.bp-g .o{color:#C9BEC3!important}.bp-g .t{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pri) 45%,#fff)}.bp-g .s{background:var(--pri)!important;color:#fff!important;box-shadow:none}
+.bp button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.bp-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #F2ECEE}.bp-f button{height:40px;padding:0 16px;border:0;border-radius:12px;background:#F6F1F3;font:inherit;font-size:15px;font-weight:800;color:#4A4046;cursor:pointer}.bp-f button:hover{background:#EEE5E9}
+.bp.tm{width:380px}.bp-ap{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;background:#F6F1F3}.bp-ap button{height:44px;border:0;border-radius:11px;background:transparent;font:inherit;font-size:16px;font-weight:800;color:#5E5359;cursor:pointer}.bp-ap button[aria-checked=true]{background:#fff;color:var(--pri);box-shadow:0 1px 4px rgba(40,30,35,.12)}
+.bp-l{margin:12px 0 6px;font-size:13.5px;font-weight:800;color:#8A7F84}.bp-hr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.bp-mn{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.bp-hr button,.bp-mn button{height:46px;border:1.5px solid #EFE6EA;border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:#2A2226;cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .15s ease,border-color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}.bp-hr button:active,.bp-mn button:active{transform:scale(.94)}.bp-hr .s,.bp-mn .s{background:var(--pri);border-color:var(--pri);color:#fff}
+.bp-v{font-size:15px;font-weight:800;color:var(--pri)}.bp-f .bp-ok{background:var(--pri);color:#fff}.bp-f .bp-ok:hover{background:#8E1B3A}
 .sm-xq{display:contents}.lf .sm-xc,.sm-xc{display:inline-flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:4px 4px 4px 10px;border-radius:99px;background:color-mix(in srgb,var(--pri) 7%,#fff);border:1.5px solid color-mix(in srgb,var(--pri) 30%,#EAE3E5);font-size:14.5px;font-weight:700;color:#2A2226;cursor:pointer}
 .sm-xc input{width:18px;height:18px;accent-color:var(--pri);margin:0}.sm-xc button{border:0;background:transparent;width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1;color:#7A6B72;cursor:pointer}.sm-xc button:hover{background:#F1E9EC}
 .sm-xa{display:inline-flex;align-items:center;gap:6px}.sm-xa[hidden]{display:none}.sm-xa input{width:130px;height:36px}.sm-xa .btn{height:36px;font-weight:800}
@@ -3623,6 +3640,44 @@ function gcalDialog(){ if(!canSee()){ landing(true); return; }
   B.disabled=false; B.dataset.sure=''; B.classList.remove('sure'); B.textContent=lab; }; };
  act($('#gcAll',md),'모든 일정 다시 보내기','한 번 더 누르면 모두 다시 보내요',{all:true},d=>`구글 캘린더로 일정 ${d.sent}건을 다시 보냈어요`);
  act($('#gcSh',md),'공유 맞추기','한 번 더 누르면 시트대로 공유해요',{share:true},d=>{ const s=d.share||{}; return `공유 ${s.add||0}건 추가 · ${s.del||0}건 해제${(s.fail||[]).length?` · 실패 ${s.fail.length}명(${s.fail.slice(0,3).join(', ')}${s.fail.length>3?' 외':''})`:''}`; }); }
+/* ── 큰 달력 · 시계: 날짜 · 시간 칸을 누르면 브라우저 기본 창 대신 크게 열림. 칸에 직접 입력도 그대로 됨. Esc · 바깥 누르기로 닫음 ── */
+const BigPick=(()=>{ let el=null, inp=null, view=null;
+ const pad=n=>String(n).padStart(2,'0'), kOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+ const fire=v=>{ inp.value=v; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.dispatchEvent(new Event('change',{bubbles:true})); };
+ const close=()=>{ if(!el) return; const e=el; el=null; document.removeEventListener('pointerdown',out,true); document.removeEventListener('keydown',key,true); e.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.97)'}],{duration:120,easing:'ease-in'}).onfinish=()=>e.remove(); const i=inp; inp=null; i&&i.focus({preventScroll:true}); };
+ const out=e=>{ if(el&&!el.contains(e.target)&&e.target!==inp) close(); };
+ const key=e=>{ if(e.key==='Escape'){ e.stopPropagation(); e.preventDefault(); close(); } };
+ const place=()=>{ if(!el||!inp) return; const r=inp.getBoundingClientRect(), w=el.offsetWidth, h=el.offsetHeight; let top=r.bottom+8, left=Math.min(Math.max(8,r.left),innerWidth-w-8);
+  if(top+h>innerHeight-8) top=Math.max(8,r.top-h-8); el.style.left=left+'px'; el.style.top=top+'px'; el.style.transformOrigin=top<r.top?'50% 100%':'50% 0'; };
+ const drawDate=()=>{ const sel=inp.value, y=view.getFullYear(), m=view.getMonth(), first=new Date(y,m,1), st=new Date(y,m,1-first.getDay()), tk=kOf(new Date());
+  let cells=''; for(let i=0;i<42;i++){ const d=new Date(st); d.setDate(st.getDate()+i); const k=kOf(d); cells+=`<button type="button" data-k="${k}" class="${d.getMonth()!==m?'o':''} ${k===tk?'t':''} ${k===sel?'s':''} ${d.getDay()===0?'su':d.getDay()===6?'sa':''}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일"${k===sel?' aria-pressed="true"':''}>${d.getDate()}</button>`; }
+  el.innerHTML=`<div class="bp-h"><button type="button" class="bp-n" data-mv="-1" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button type="button" class="bp-n" data-mv="1" aria-label="다음 달">›</button></div>
+   <div class="bp-w"><span class="su">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sa">토</span></div><div class="bp-g">${cells}</div>
+   <div class="bp-f"><button type="button" data-k="${tk}">오늘</button>${inp.required?'':'<button type="button" data-clear>지우기</button>'}</div>`;
+  el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{ view=new Date(y,m+(+b.dataset.mv),1); drawDate(); });
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ fire(b.dataset.k); close(); });
+  const c=el.querySelector('[data-clear]'); if(c) c.onclick=()=>{ fire(''); close(); };
+  (el.querySelector('.bp-g .s')||el.querySelector('.bp-g .t')||el.querySelector('.bp-g button')).focus({preventScroll:true}); };
+ const drawTime=()=>{ const v=/^(\d{2}):(\d{2})/.exec(inp.value||'')||[0,'09','00']; let H=+v[1], M=+v[2]; const pm=H>=12, h12=H%12||12;
+  const hs=[...Array(12)].map((_,i)=>i+1), ms=[0,10,20,30,40,50];
+  el.innerHTML=`<div class="bp-h"><b>시간 고르기</b></div><div class="bp-ap" role="radiogroup" aria-label="오전 오후"><button type="button" data-ap="0" aria-checked="${!pm}" role="radio">오전</button><button type="button" data-ap="1" aria-checked="${pm}" role="radio">오후</button></div>
+   <p class="bp-l">시</p><div class="bp-hr">${hs.map(h=>`<button type="button" data-h="${h}" class="${h===h12?'s':''}">${h}</button>`).join('')}</div>
+   <p class="bp-l">분</p><div class="bp-mn">${ms.map(n=>`<button type="button" data-m="${n}" class="${n===M?'s':''}">${pad(n)}</button>`).join('')}</div>
+   <div class="bp-f"><span class="bp-v"></span><button type="button" class="bp-ok">확인</button></div>`;
+  let ap=pm?1:0, hh=h12, mm=ms.includes(M)?M:0; const show=()=>{ el.querySelector('.bp-v').textContent=`${ap?'오후':'오전'} ${hh}시 ${pad(mm)}분`; };
+  const val=()=>`${pad((hh%12)+(ap?12:0))}:${pad(mm)}`;
+  el.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{ ap=+b.dataset.ap; el.querySelectorAll('[data-ap]').forEach(x=>x.setAttribute('aria-checked',String(x===b))); show(); });
+  el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{ hh=+b.dataset.h; el.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('s',x===b)); show(); });
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ mm=+b.dataset.m; el.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('s',x===b)); show(); fire(val()); close(); });
+  el.querySelector('.bp-ok').onclick=()=>{ fire(val()); close(); }; show(); el.querySelector('.bp-hr .s').focus({preventScroll:true}); };
+ const open=i=>{ if(el&&inp===i) return; if(el) close(); inp=i; el=document.createElement('div'); el.className='bp'+(i.type==='time'?' tm':''); el.setAttribute('role','dialog'); el.setAttribute('aria-label',i.type==='time'?'시간 고르기':'날짜 고르기'); document.body.appendChild(el);
+  if(i.type==='date'){ const d=i.value?new Date(i.value+'T00:00:00'):new Date(); view=new Date(d.getFullYear(),d.getMonth(),1); drawDate(); } else drawTime();
+  place(); el.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:170,easing:'cubic-bezier(.23,1,.32,1)'});
+  setTimeout(()=>{ document.addEventListener('pointerdown',out,true); document.addEventListener('keydown',key,true); },0); };
+ addEventListener('resize',place); addEventListener('scroll',place,true);
+ document.addEventListener('click',e=>{ const t=e.target; if(t&&t.tagName==='INPUT'&&(t.type==='date'||t.type==='time')&&!t.disabled&&!t.readOnly){ e.preventDefault(); open(t); } });
+ document.addEventListener('keydown',e=>{ const t=e.target; if(t&&t.tagName==='INPUT'&&(t.type==='date'||t.type==='time')&&(e.key==='Enter'||(e.altKey&&e.key==='ArrowDown'))){ e.preventDefault(); open(t); } });
+ return {open,close}; })();
 function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
  const P=projects().filter(p=>p.go==='here'), t0=ymd(today);
  const pjOpts=v=>`<option value="">센터 공통</option>${P.map(p=>`<option value="${esc(p.name)}" ${p.name===v?'selected':''}>${esc(pjTag(p))}</option>`).join('')}`;
