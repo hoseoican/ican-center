@@ -3115,7 +3115,7 @@ const ROUTES = [
 ];
 const NAVG={bud:{label:'예산 현황',icon:'i-won',c:'#E9792A'},acc:{label:'회계',icon:'i-calc',c:'#8A5CC7'},sub:{label:'서류 제출',icon:'i-up',c:'#5B6CD6'},guide:{label:'안내·자료',icon:'i-folder',c:'#26A0A6'}};
 const AUTH={get u(){ try{ return JSON.parse(sessionStorage.getItem('ican-inst')||'null'); }catch(e){ return null; } }, set(u){ try{ u?sessionStorage.setItem('ican-inst',JSON.stringify(u)):sessionStorage.removeItem('ican-inst'); }catch(e){} }};
-const NAVOPEN={bud:true,acc:true,sub:true,guide:false};
+const NAVOPEN={bud:false,acc:true,sub:true,guide:false};
 /* 관리자 미리보기: 서버 연결 전(미리보기)에서만. 실제 운영 주소에서는 꺼짐 */
 const ADMIN={get on(){ if(CONFIG.API_URL) return false; const v=store.get('ican-admin'); return v===null||v===undefined?true:!!v; }, set(v){ if(!CONFIG.API_URL) store.set('ican-admin',!!v); }};
 const canSee=()=>!!AUTH.u||ADMIN.on;
