@@ -1433,7 +1433,7 @@ li.shut .cd-gb>ul{padding-top:0;padding-bottom:0;visibility:hidden;transition:vi
 .pop-b h2{white-space:pre-line}.pop-b .ul{font-weight:inherit;background:linear-gradient(transparent 58%,#F7C9D2 58%);text-decoration:none}.pop-b .bl{font-weight:inherit;color:#8E1B3A}
 .pop-b h2 mark,.pop-b h2 .hl{background:linear-gradient(transparent 58%,#F7C9D2 58%);color:inherit;padding:0 2px}
 .pop-b p{margin:0 0 22px;font-size:17.5px;line-height:1.7;white-space:pre-line;color:#4A3E43;word-break:keep-all}
-.pop-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:62px;border-radius:16px;background:linear-gradient(160deg,#C8303D,#8E1B3A);color:#fff;font-size:18px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(142,27,58,.28);transition:transform .16s var(--ease-out)}
+.pop-go{border:0;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:62px;border-radius:16px;background:linear-gradient(160deg,#C8303D,#8E1B3A);color:#fff;font-size:18px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(142,27,58,.28);transition:transform .16s var(--ease-out)}
 .pop-go svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}.pop-go:active{transform:scale(.98)}.pop-go:focus-visible{outline:3px solid #F7C9D2;outline-offset:2px}
 .pop-dots{display:flex;gap:6px;margin-top:16px}.pop-dots i{width:8px;height:8px;border-radius:99px;background:#E7D7DC}.pop-dots i.on{width:22px;background:#8E1B3A}
 .pop-c footer{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0E4E7;background:#fff}
@@ -2907,6 +2907,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-ct td.up .num{font-weight:800;color:var(--ink)}.stk-ct td .num{font-size:20px;color:var(--mute)}.stk-ct td small{display:block;font-size:14.5px;color:var(--mute);margin-top:2px}
 .stk-cn{margin:6px 0 0;font-size:14.5px;color:var(--mute);text-align:right}
 .stk-pf select{height:44px;padding:0 34px 0 14px;border:0;border-radius:14px;background:var(--card2);box-shadow:var(--shi);font:inherit;font-size:16px;font-weight:700;color:var(--ink)}.stk-pf select:focus-visible{outline:2px solid var(--pri)}
+.stk-r.cm{background:linear-gradient(90deg,#FBF3E1 0,#FBF3E1 calc(var(--nmw,40%)),#fff calc(var(--nmw,40%) + 60px));box-shadow:inset 4px 0 0 #E2B23F,0 4px 14px rgba(137,23,26,.05)}
 .stk-cm{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:999px;background:#3E3438;color:#fff;font-size:12.5px;font-weight:700}.stk-cm::before{content:"";width:6px;height:6px;border-radius:50%;background:#F2C14E}
 .stk-fd{display:inline-block;padding:0 8px;border-radius:6px;font-size:13.5px;font-weight:700;background:color-mix(in srgb,var(--fc) 12%,#fff);color:color-mix(in srgb,var(--fc) 80%,#1d1013)}
 .stk-kd{display:inline-block;padding:0 7px;border:1px solid #DCCFD3;border-radius:6px;font-size:13.5px;font-weight:600;color:#6B5A60;background:#fff}.stk-kd.c{border-style:dashed}
@@ -4013,15 +4014,17 @@ function popShow(next) {
  if (!L.length) return done(); let i = 0;
  const w = document.createElement('div'); w.className = 'lg-mw pop-w'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '알림');
  const draw = () => { const p = L[i], img = popImg(p.img), lk = /^https?:\/\//.test(p.link) ? p.link : '';
+  const inner = /^#[\w-]+$/.test(String(p.link || '').trim()) ? p.link.trim() : '', btn = (p.btn || '').trim() || (lk || inner ? '자세히 보기' : '');
   w.innerHTML = `<div class="lg-bg"></div><section class="pop-c ${img ? 'has-img' : ''}"><button type="button" class="pop-x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
    ${img ? `<img src="${esc(img)}" alt="${esc(p.title)}">` : ''}
    <div class="pop-b"><span class="pop-tag">${esc(p.tag || 'AI·SW교육센터 안내')}</span><h2>${markText(p.title)}</h2>${p.body ? `<p>${markText(p.body)}</p>` : ''}
-    ${lk ? `<a class="pop-go" href="${esc(lk)}" target="_blank" rel="noopener">${esc(p.btn || '자세히 보기')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>` : ''}
+    ${btn ? (lk ? `<a class="pop-go" href="${esc(lk)}" target="_blank" rel="noopener">` : `<button type="button" class="pop-go" data-go="${esc(inner)}">`) + `${esc(btn)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>${lk ? '</a>' : '</button>'}` : ''}
     ${L.length > 1 ? `<div class="pop-dots" aria-label="${i + 1} / ${L.length}">${L.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>
    <footer><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-next>${i < L.length - 1 ? '다음 안내' : '닫기'}</button></footer></section>`;
   const close = () => { w.querySelector('.pop-c').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 160, fill: 'forwards' }).onfinish = () => { w.remove(); done(); }; };
   w.querySelector('[data-next]').onclick = () => { if (i < L.length - 1) { i++; draw(); } else close(); };
   w.querySelector('.pop-x').onclick = close;
+  { const g = w.querySelector('button.pop-go'); if (g) g.onclick = () => { const r = g.dataset.go; close(); if (r) go(r.slice(1)); }; }
   w.querySelector('[data-today]').onclick = () => { try { L.forEach(p => localStorage.setItem('ican-pop-' + p.id, t)); } catch (e) {} close(); };
   w.querySelector('.lg-bg').onclick = close; w.querySelector('.pop-c').animate([{ opacity: 0, transform: 'translateY(16px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.23,1,.32,1)' }); w.querySelector('[data-next]').focus(); };
  document.body.appendChild(w); draw(); w.addEventListener('keydown', e => { if (e.key === 'Escape') w.querySelector('[data-next]') && w.remove(); });
@@ -5944,7 +5947,7 @@ VIEWS.stock = async el => {
      <label class="stk-pf"><span class="sr">보관 장소</span><select id="stkPl"><option value="">보관 장소 전체</option>${stkPlaces().map(p => `<option ${STK.place === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></label>
      <label class="stk-q"><span class="sr">교구 찾기</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="stkQ" type="search" placeholder="교구 이름 찾기…" value="${esc(STK.q)}" autocomplete="off"></label></div>
     ${STK.by === 'prog' ? stkProgView(list, C) : `<div class="stk-th" aria-hidden="true"><span>교구</span><span class="w"><i></i>창고</span><span class="o"><i></i>나가 있음</span><span>사라짐</span><span>보유</span><span></span></div>
-    <ul class="stk-rows">${list.map(x => { const c = C[x.id]; return `<li><button type="button" class="stk-r" data-id="${x.id}" aria-label="${esc(x.name)} 자세히"${(f => f ? ` style="--fc:${PFC[f] || '#8A6D72'}" data-fd="${esc(f)}"` : '')(stkField(x))}>
+    <ul class="stk-rows">${list.map(x => { const c = C[x.id]; return `<li><button type="button" class="stk-r${x.pj ? '' : ' cm'}" data-id="${x.id}" aria-label="${esc(x.name)} 자세히"${(f => f ? ` style="--fc:${PFC[f] || '#8A6D72'}" data-fd="${esc(f)}"` : '')(stkField(x))}>
       <span class="stk-nm"><b>${esc(x.name)}</b><small>${(f => f ? `<span class="stk-fd" style="--fc:${PFC[f] || '#8A6D72'}">${esc(f)}</span>` : '')(stkField(x))}${stkNeul(x.pj) ? '' : `<span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>`}${x.place ? `<span class="stk-pc">${esc(x.place)}</span>` : ''}${x.pj ? (STK.pj === 'all' ? esc(stkPjName(x.pj)) : '') : '<span class="stk-cm">공통 교구</span>'}</small>${(x.progs || []).length ? `<small class="stk-pg">${x.progs.map(n => esc(n.replace(/\s*\[.*$/, ''))).join(' · ')}</small>` : ''}</span>
       <span class="num w ${c.wh <= 0 ? 'zero' : ''}">${stkNum(c.wh)}</span><span class="num o">${c.outN ? stkNum(c.outN) : '—'}</span><span class="num g">${c.gone ? stkNum(c.gone) : '—'}</span>
       <span class="stk-tot"><b class="num">${stkNum(c.total)}<small>${esc(x.unit)}</small></b>${bar(c)}</span></button>
