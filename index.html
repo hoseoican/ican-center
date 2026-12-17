@@ -2600,7 +2600,7 @@ body.rv-on{overflow:hidden}
 .iv-big input[type=date]::-webkit-calendar-picker-indicator,.iv-big input[type=time]::-webkit-calendar-picker-indicator,.sd-big input[type=date]::-webkit-calendar-picker-indicator{width:22px;height:22px;cursor:pointer;opacity:.75}
 input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer}
 .bp{position:fixed;z-index:10050;width:360px;padding:16px;border-radius:20px;background:#fff;border:1px solid #EFE6EA;box-shadow:0 24px 60px rgba(60,20,35,.22);font-family:inherit}
-.bp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.bp-h b{font-size:18px;font-weight:900}
+.bp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.bp-h b{font-size:18px;font-weight:900}
 .bp-n{width:40px;height:40px;border:0;border-radius:12px;background:#F6F1F3;font-size:22px;line-height:1;color:#4A4046;cursor:pointer;transition:background-color .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}.bp-n:hover{background:#EEE5E9}.bp-n:active{transform:scale(.95)}
 .bp-w{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}.bp-w span{text-align:center;font-size:13.5px;font-weight:800;color:#8A7F84;padding:4px 0}.bp-w .su{color:#C8303D}.bp-w .sa{color:#3B6FD8}
 .bp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
@@ -2608,9 +2608,8 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .bp-g button:hover{background:#F6EEF1}.bp-g button:active{transform:scale(.94)}.bp-g .su{color:#C8303D}.bp-g .sa{color:#3B6FD8}.bp-g .o{color:#C9BEC3!important}.bp-g .t{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pri) 45%,#fff)}.bp-g .s{background:var(--pri)!important;color:#fff!important;box-shadow:none}
 .bp button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .bp-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #F2ECEE}.bp-f button{height:40px;padding:0 16px;border:0;border-radius:12px;background:#F6F1F3;font:inherit;font-size:15px;font-weight:800;color:#4A4046;cursor:pointer}.bp-f button:hover{background:#EEE5E9}
-.bp.tm{width:380px}.bp-ap{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;background:#F6F1F3}.bp-ap button{height:44px;border:0;border-radius:11px;background:transparent;font:inherit;font-size:16px;font-weight:800;color:#5E5359;cursor:pointer}.bp-ap button[aria-checked=true]{background:#fff;color:var(--pri);box-shadow:0 1px 4px rgba(40,30,35,.12)}
-.bp-l{margin:12px 0 6px;font-size:13.5px;font-weight:800;color:#8A7F84}.bp-hr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.bp-mn{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.bp-hr button,.bp-mn button{height:46px;border:1.5px solid #EFE6EA;border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:#2A2226;cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .15s ease,border-color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}.bp-hr button:active,.bp-mn button:active{transform:scale(.94)}.bp-hr .s,.bp-mn .s{background:var(--pri);border-color:var(--pri);color:#fff}
+.bp-l{margin:10px 0 6px;font-size:13.5px;font-weight:800;color:#8A7F84}.bp.tm{width:420px}.bp-ts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bp-ts button{height:46px;border:1.5px solid #EFE6EA;border-radius:12px;background:#fff;font:inherit;font-size:16.5px;font-weight:800;color:#2A2226;cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .15s ease,border-color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}.bp-ts button:hover{background:#F6EEF1}.bp-ts button:active{transform:scale(.94)}.bp-ts .s{background:var(--pri);border-color:var(--pri);color:#fff}
 .bp-v{font-size:15px;font-weight:800;color:var(--pri)}.bp-f .bp-ok{background:var(--pri);color:#fff}.bp-f .bp-ok:hover{background:#8E1B3A}
 .sm-xq{display:contents}.lf .sm-xc,.sm-xc{display:inline-flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:4px 4px 4px 10px;border-radius:99px;background:color-mix(in srgb,var(--pri) 7%,#fff);border:1.5px solid color-mix(in srgb,var(--pri) 30%,#EAE3E5);font-size:14.5px;font-weight:700;color:#2A2226;cursor:pointer}
 .sm-xc input{width:18px;height:18px;accent-color:var(--pri);margin:0}.sm-xc button{border:0;background:transparent;width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1;color:#7A6B72;cursor:pointer}.sm-xc button:hover{background:#F1E9EC}
@@ -3658,18 +3657,13 @@ const BigPick=(()=>{ let el=null, inp=null, view=null;
   el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ fire(b.dataset.k); close(); });
   const c=el.querySelector('[data-clear]'); if(c) c.onclick=()=>{ fire(''); close(); };
   (el.querySelector('.bp-g .s')||el.querySelector('.bp-g .t')||el.querySelector('.bp-g button')).focus({preventScroll:true}); };
- const drawTime=()=>{ const v=/^(\d{2}):(\d{2})/.exec(inp.value||'')||[0,'09','00']; let H=+v[1], M=+v[2]; const pm=H>=12, h12=H%12||12;
-  const hs=[...Array(12)].map((_,i)=>i+1), ms=[0,10,20,30,40,50];
-  el.innerHTML=`<div class="bp-h"><b>시간 고르기</b></div><div class="bp-ap" role="radiogroup" aria-label="오전 오후"><button type="button" data-ap="0" aria-checked="${!pm}" role="radio">오전</button><button type="button" data-ap="1" aria-checked="${pm}" role="radio">오후</button></div>
-   <p class="bp-l">시</p><div class="bp-hr">${hs.map(h=>`<button type="button" data-h="${h}" class="${h===h12?'s':''}">${h}</button>`).join('')}</div>
-   <p class="bp-l">분</p><div class="bp-mn">${ms.map(n=>`<button type="button" data-m="${n}" class="${n===M?'s':''}">${pad(n)}</button>`).join('')}</div>
-   <div class="bp-f"><span class="bp-v"></span><button type="button" class="bp-ok">확인</button></div>`;
-  let ap=pm?1:0, hh=h12, mm=ms.includes(M)?M:0; const show=()=>{ el.querySelector('.bp-v').textContent=`${ap?'오후':'오전'} ${hh}시 ${pad(mm)}분`; };
-  const val=()=>`${pad((hh%12)+(ap?12:0))}:${pad(mm)}`;
-  el.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{ ap=+b.dataset.ap; el.querySelectorAll('[data-ap]').forEach(x=>x.setAttribute('aria-checked',String(x===b))); show(); });
-  el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{ hh=+b.dataset.h; el.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('s',x===b)); show(); });
-  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ mm=+b.dataset.m; el.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('s',x===b)); show(); fire(val()); close(); });
-  el.querySelector('.bp-ok').onclick=()=>{ fire(val()); close(); }; show(); el.querySelector('.bp-hr .s').focus({preventScroll:true}); };
+ /* 시계: 30분 간격 시간을 한 번에 보여 주고 누르면 바로 들어감(오전 7시 ~ 오후 10시). 다른 시각은 칸에 직접 입력 */
+ const drawTime=()=>{ const cur=(inp.value||'').slice(0,5), slots=[]; for(let h=7;h<=22;h++) for(const m of [0,30]){ if(h===22&&m) continue; slots.push(`${pad(h)}:${pad(m)}`); }
+  const lab=v=>{ const h=+v.slice(0,2), m=v.slice(3); return `${h%12||12}:${m}`; };
+  const grp=(t,L)=>`<p class="bp-l">${t}</p><div class="bp-ts">${L.map(v=>`<button type="button" data-t="${v}" class="${v===cur?'s':''}"${v===cur?' aria-pressed="true"':''}>${lab(v)}</button>`).join('')}</div>`;
+  el.innerHTML=`<div class="bp-h"><b>시간 고르기</b>${cur?`<span class="bp-v">${+cur.slice(0,2)<12?'오전':'오후'} ${lab(cur)}</span>`:''}</div>${grp('오전',slots.filter(v=>+v.slice(0,2)<12))}${grp('오후',slots.filter(v=>+v.slice(0,2)>=12))}`;
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ fire(b.dataset.t); close(); });
+  (el.querySelector('.bp-ts .s')||el.querySelector('[data-t="09:00"]')).focus({preventScroll:true}); };
  const open=i=>{ if(el&&inp===i) return; if(el) close(); inp=i; el=document.createElement('div'); el.className='bp'+(i.type==='time'?' tm':''); el.setAttribute('role','dialog'); el.setAttribute('aria-label',i.type==='time'?'시간 고르기':'날짜 고르기'); document.body.appendChild(el);
   if(i.type==='date'){ const d=i.value?new Date(i.value+'T00:00:00'):new Date(); view=new Date(d.getFullYear(),d.getMonth(),1); drawDate(); } else drawTime();
   place(); el.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:170,easing:'cubic-bezier(.23,1,.32,1)'});
