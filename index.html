@@ -2959,7 +2959,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-ln{display:grid;gap:2px;min-width:0;padding:10px 10px;border:0;background:none;font:inherit;text-align:left;cursor:pointer}.stk-ln b{font-size:17.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stk-ln small{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stk-ln:focus-visible{outline:2px solid var(--pri);border-radius:12px}.stk-st{font-size:14.5px;font-weight:700;color:var(--mute);white-space:nowrap}.stk-ll li.req .stk-st{color:#8E1B3A}.stk-ll li.late .stk-st{color:#B4372F}
 .stk-la{grid-column:1/-1;display:flex;gap:8px;padding:0 0 10px 10px}.stk-la .btn{min-height:40px;font-size:15px}
-.stk-n.hot{background:#8E1B3A;color:#fff}
+.stk-n.hot{background:#C8303D;color:#fff}
 .stk-lo{display:grid;gap:14px}.stk-los{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 16px;border-radius:14px;background:var(--card2);color:var(--ink);font-size:18px}
 .stk-los.req{background:#FDF0F1;color:#8E1B3A}.stk-los.late{background:#FDF1F1;color:#B4372F}.stk-los span{font-weight:800}
 .stk-lod{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 12px;margin:0;font-size:17.5px}.stk-lod dt{color:var(--mute);font-weight:700}.stk-lod dd{margin:0;font-weight:700}.stk-lod small{color:var(--mute);font-weight:600}
@@ -3008,7 +3008,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-wt{margin:0 0 16px;font-size:17px;line-height:1.65;color:var(--ink)}.stk-wt b{color:#B4372F}
 .stk-wl{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:w}
 .stk-wl li{display:grid;grid-template-columns:minmax(0,1.5fr) auto auto auto auto;align-items:center;gap:18px;padding:16px 18px;border-radius:16px;background:#fff;border:1.5px solid #F0D3D3;box-shadow:inset 5px 0 0 #B4372F}
-.stk-wn1{display:grid;gap:3px;min-width:0}.stk-wn1 b{font-size:19px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stk-wn1 small{font-size:14.5px;font-weight:600;color:var(--mute)}
+.stk-wn1{display:grid;gap:3px;min-width:0}.stk-wn1 b{font-size:19px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stk-wn1 small{font-size:14.5px;font-weight:600;color:var(--mute)}.stk-wby,.stk-lby{color:var(--ink);font-weight:800}
 .stk-wq{font-size:28px;font-weight:800;color:#2F6FCF;white-space:nowrap}.stk-wq small{margin-left:2px;font-size:15px;color:var(--mute)}
 .stk-wd{display:grid;gap:1px}.stk-wd small{font-size:13px;font-weight:700;color:var(--mute)}.stk-wd b{font-size:19px;font-weight:800}
 .stk-wlate{padding:6px 12px;border-radius:12px;background:#B4372F;color:#fff;font-size:22px;font-weight:900;white-space:nowrap}.stk-wlate small{margin-left:3px;font-size:14px;font-weight:700}
@@ -3081,7 +3081,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 #bCal .bc-more{font-size:13.5px}
 @media (max-width:560px){#bCal .bc-bar{font-size:12px;padding:0 4px}#bCal .bc-c b{width:28px;height:28px;font-size:15px}#bCal .bc-wh span{font-size:12.5px}}
 
-/* 교구 상태 색: 정상(쓰는 중)=파랑 · 확인 기다림=노랑 · 늦음=빨강 · 반납=초록. 자주색은 오늘 · 선택에만 */
+/* 교구 상태 색: 정상(쓰는 중)=파랑 · 늦음=빨강 · 반납=초록 · (예전 신청)=노랑. 자주색은 오늘 · 선택에만 */
 .stk-cd{background:#F5F6F8}.stk-cd:hover{background:#ECEEF2}
 .stk-cd[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--pri)}
 .stk-load{background:linear-gradient(90deg,#9FB3CF calc(var(--w)*100%),transparent 0)}
@@ -3102,7 +3102,6 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-ol button{background:#F7F8FA;box-shadow:inset 4px 0 0 #2F6FCF}
 .stk-ol li.req button{background:#FFF7E3;box-shadow:inset 4px 0 0 #E39A0F}.stk-ol li.req .stk-old em{color:#8A5300}
 .stk-ol li.late button{background:#FDECEC;box-shadow:inset 4px 0 0 #C8303D}
-.stk-n.wait{background:#F2A516;color:#3D2600}
 .stk-unit{display:grid;gap:8px}.stk-uc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stk-uc button{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:var(--mute);cursor:pointer;transition:transform .16s var(--ease-out)}
 .stk-uc [aria-checked=true]{border-color:var(--pri);background:#FDF0F1;color:var(--prid)}.stk-uc button:active{transform:scale(.95)}.stk-uc button:focus-visible{outline:2px solid var(--pri)}
@@ -5980,8 +5979,6 @@ function stkDemo() {
  mv(-15, 'K4', '나감', 8, '당진초등학교', d(5), '강민규'); mv(-12, 'K1', '회수', 10, '신방초등학교'); mv(-12, 'K1', '분실', 1, '신방초등학교');
  mv(-6, 'K5', '나감', 6, '홍성초등학교', d(14)); mv(-5, 'K3', '분실', 1); mv(-3, 'K2', '회수', 5, '아산배방초등학교'); mv(-2, 'K6', '나감', 10, '대전갈마초등학교', d(-1), '용미지');
  mv(-1, 'K7', '나감', 4, '김하늘 강사', d(30)); mv(-9, 'K8', '나감', 3, '천안신당초등학교', d(-1), '최수지');
- M.find(m => m.item === 'K2' && m.type === '나감').req = { t: '반납', qty: 10, due: '', memo: '수업이 끝났어요', by: '최수지', at: d(0) };
- M.find(m => m.item === 'K3' && m.type === '나감').req = { t: '연장', qty: 0, due: d(27), memo: '방학 수업 한 주 연장', by: '한이슬', at: d(0) };
  return { items, moves: M };
 }
 async function stkLoad(force) { if (STK.items && !force) return; if (!HUB.api) { const d = stkDemo(); STK.items = d.items; STK.moves = d.moves; return; }
@@ -6025,8 +6022,8 @@ VIEWS.stock = async el => {
  el.innerHTML = `<div class="stk">
   <header class="stk-h"><div><h1 class="pt">교구대장</h1><p class="stk-sub">교구가 지금 창고에 있는지, 어디에 나가 있는지, 얼마나 사라졌는지</p></div>
    <div class="stk-act"><button type="button" class="btn" id="stkAdd">교구 등록</button><button type="button" class="btn p" id="stkMv">기록하기</button></div></header>
-  <div class="stk-tbar">${(() => { const L = stkMyLate(), W = STK.moves ? stkLoans().filter(l => l.late && l.req && l.m.by === stkMe()) : [];
-   return L.length ? `<button type="button" class="stk-alarm" id="stkAlarm"><span class="stk-ab" aria-hidden="true"></span><b>반납 늦은 교구 ${L.length}건</b><span>반납 신청하기</span></button>`
+  <div class="stk-tbar">${(() => { const L = stkLateAll(), W = [];
+   return L.length ? `<button type="button" class="stk-alarm" id="stkAlarm"><span class="stk-ab" aria-hidden="true"></span><b>반납 늦은 교구 ${L.length}건</b><span>반납 처리하기</span></button>`
     : `<button type="button" class="stk-alarm calm" id="stkAlarm"><span class="stk-ab" aria-hidden="true"></span><b>${W.length ? `반납 확인 기다림 ${W.length}건` : '반납 늦은 교구 없음'}</b><span>내가 빌린 교구 보기</span></button>`; })()}
   <div class="stk-tabs" role="tablist" aria-label="사업단"><span class="stk-thumb" aria-hidden="true"></span>${[{ name: 'all', c: '#8E1B3A' }, ...P, { name: '', c: '#6E6368' }].map(p => { const n = p.name === 'all' ? STK.items.length : STK.items.filter(x => x.pj === p.name).length; return `<button type="button" role="tab" class="stk-tab" data-pj="${esc(p.name)}" style="--c:${p.c}" aria-selected="${STK.pj === p.name}"><i aria-hidden="true"></i>${p.name === 'all' ? '전체' : p.name === '' ? '공통 교구' : esc(stkPjName(p.name))}<b class="num">${n}</b></button>`; }).join('')}</div></div>
   <section class="stk-kpis" aria-label="요약">
@@ -6070,7 +6067,7 @@ VIEWS.stock = async el => {
  $('#stkCmp', el).onclick = () => stkCompare(list[0] && list[0].id, list[1] && list[1].id);
  el.querySelectorAll('[data-pgi]').forEach(b => b.onclick = () => stkDetail(b.dataset.pgi, el));
  el.querySelectorAll('[data-loan]').forEach(b => b.onclick = () => stkLoanDlg(b.dataset.loan, el));
- { const A = $('#stkAlarm', el); if (A) A.onclick = () => { const L = stkMyLate(); if (L.length) stkNotice(L); else { const t = $('#stkMy', el); t && t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }; }
+ { const A = $('#stkAlarm', el); if (A) A.onclick = () => { const L = stkLateAll(); if (L.length) stkNotice(L); else { const t = $('#stkLt', el) || $('#stkMy', el); t && t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }; }
  el.querySelectorAll('[data-lq]').forEach(b => b.onclick = () => { const [id, t] = b.dataset.lq.split('|'); stkLoanDlg(id, el, t); });
  el.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => { STK.calD = b.dataset.cd; const y0 = scrollY; VIEWS.stock(el); scrollTo(0, y0); });
  el.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { const d = +b.dataset.cm, V = STK.calM; STK.calM = d ? new Date(V.getFullYear(), V.getMonth() + d, 1) : new Date(today.getFullYear(), today.getMonth(), 1); const y0 = scrollY; VIEWS.stock(el); scrollTo(0, y0); });
@@ -6107,7 +6104,7 @@ function stkCompare(a, b) {
   </tbody></table><p class="stk-cn">많은 쪽 숫자를 진하게 표시했어요</p>`; };
  md.querySelectorAll('[data-ci]').forEach(s => s.onchange = draw); draw();
 }
-/* ───────── 대여(나감 한 건 = 대여 한 건): 쓰는 기간(나가는 날 ~ 돌려받을 날) · 반납 신청 · 연장 신청 · 담당자 확인 ─────────
+/* ───────── 대여(나감 한 건 = 대여 한 건): 쓰는 기간(나가는 날 ~ 돌려받을 날) · 반납 처리 · 연장(바로 반영) ─────────
    나감 기록: {…, due: 돌려받을 날, req: {t:'반납'|'연장', qty, due, memo, by, at} | null}
    회수 기록: {…, link: 나감 기록 ID(반납 확인으로 생긴 것)}. 연결 없는 회수 · 밖에서 소모/분실은 같은 교구 · 같은 곳의 오래된 대여부터 줄여 감 */
 function stkLoans() {
@@ -6121,10 +6118,10 @@ function stkLoans() {
 }
 /* 미리보기(예시 교구)에서 로그인 이름이 없으면 예시 담당자 「최수지」로 보여 줌 */
 const stkMe = () => (AUTH.u || {}).name || (HUB.api ? '' : '최수지');
-/* 내가 빌렸고 돌려받을 날이 지났는데 반납 · 연장 신청을 안 한 대여 */
-const stkMyLate = () => STK.moves ? stkLoans().filter(l => l.late && !l.req && l.m.by === stkMe()) : [];
+/* 돌려받을 날이 지났는데 반납 · 연장 처리를 안 한 대여(빌린 사람 상관없이 모두) */
+const stkLateAll = () => STK.moves ? stkLoans().filter(l => l.late && !l.req) : [];
 const stkLateDays = l => Math.round((new Date(ymd(today) + 'T00:00:00') - new Date(l.due + 'T00:00:00')) / 864e5);
-/* 하루라도 늦었으면 들어올 때 · 로그인할 때마다 경고장. 반납 · 연장 신청을 하기 전까지 계속 */
+/* 하루라도 늦은 대여가 하나라도 있으면(누가 빌렸든) 들어올 때 · 로그인할 때마다 경고장. 반납 · 연장 처리 전까지 계속 */
 /* 반납 지연 경고장: 알림 상자를 누를 때 · 들어올 때마다(늦은 교구 전부) */
 function stkNotice(L) {
  const d = new Date(), no = `${ymd(today).replace(/-/g, '')}-${String(L.length).padStart(2, '0')}`;
@@ -6132,21 +6129,21 @@ function stkNotice(L) {
   <header class="stk-wh"><span class="stk-wi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg></span>
    <div><small>교구대장 · 반납 지연 안내</small><b>반납 지연 경고</b></div><span class="stk-wno num">No. ${esc(no)}</span></header>
   <div class="stk-wb"><span class="stk-stamp" aria-hidden="true">반납 지연</span>
-   <dl class="stk-wm"><div><dt>받는 사람</dt><dd>${esc(stkMe() || '담당자')} 님</dd></div><div><dt>보낸 곳</dt><dd>AI·SW교육센터 교구 담당</dd></div><div><dt>알린 날</dt><dd class="num">${esc(fmtDate(ymd(today)))} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</dd></div></dl>
-   <p class="stk-wt">아래 교구가 <b>돌려받을 날을 지났습니다.</b> 반납했다면 「반납 신청」을, 더 써야 한다면 「연장 신청」을 바로 해 주세요.</p>
-   <ol class="stk-wl">${L.map(l => { const n = stkLateDays(l); return `<li><div class="stk-wn1"><b>${esc(l.x.name)}</b><small>${esc(l.m.where)}${l.m.to ? ` · ${esc(l.m.to)}` : ''}</small></div>
+   <dl class="stk-wm"><div><dt>받는 사람</dt><dd>교구를 빌린 연구원 모두</dd></div><div><dt>보낸 곳</dt><dd>AI·SW교육센터 교구 담당</dd></div><div><dt>알린 날</dt><dd class="num">${esc(fmtDate(ymd(today)))} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</dd></div></dl>
+   <p class="stk-wt">아래 교구가 <b>돌려받을 날을 지났습니다.</b> 돌려받았다면 「반납 처리」를, 더 써야 한다면 「연장」을 바로 눌러 주세요.</p>
+   <ol class="stk-wl">${L.map(l => { const n = stkLateDays(l); return `<li><div class="stk-wn1"><b>${esc(l.x.name)}</b><small>${esc(l.m.where)}${l.m.to ? ` · ${esc(l.m.to)}` : ''} · 빌린 사람 <b class="stk-wby">${esc(l.m.by || '—')}</b></small></div>
     <span class="stk-wq num">${stkNum(l.rem)}<small>${esc(l.x.unit)}</small></span>
     <span class="stk-wd"><small>돌려받을 날</small><b class="num">${esc(fmtDate(l.due))}</b></span>
     <span class="stk-wlate num">${n}일<small>늦음</small></span>
-    <span class="stk-wa"><button type="button" class="btn p" data-pl="${l.m.id}|반납">반납 신청</button><button type="button" class="btn" data-pl="${l.m.id}|연장">연장 신청</button></span></li>`; }).join('')}</ol>
-   <p class="stk-wf">반납이나 연장 신청을 하기 전까지 들어올 때마다 이 경고장이 떠요.</p></div>
+    <span class="stk-wa"><button type="button" class="btn p" data-pl="${l.m.id}|반납">반납 처리</button><button type="button" class="btn" data-pl="${l.m.id}|연장">연장</button></span></li>`; }).join('')}</ol>
+   <p class="stk-wf">반납이나 연장을 처리하기 전까지 들어올 때마다 모든 연구원에게 이 경고장이 떠요.</p></div>
   <div class="stk-wfoot"><button type="button" class="btn" data-x>닫기</button></div></div>`, { cls: 'stk-dlg stk-warn' });
  md.querySelector('[data-x]').onclick = close;
  md.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { const [id, t] = b.dataset.pl.split('|'); close(); const go_ = () => stkLoanDlg(id, $('#view'), t); if (location.hash === '#stock') setTimeout(go_, 180); else { go('stock'); setTimeout(go_, 500); } });
  return { md, close };
 }
 async function stkLatePop() { if (!canSee() || isProf()) return;
- try { await stkLoad(); } catch (e) { return; } const L = stkMyLate().filter(l => stkLateDays(l) >= 1); if (!L.length || document.querySelector('.lg-mw')) return;
+ try { await stkLoad(); } catch (e) { return; } const L = stkLateAll().filter(l => stkLateDays(l) >= 1); if (!L.length || document.querySelector('.lg-mw')) return;
  stkNotice(L); }
 const stkLoanSt = l => l.req ? (l.req.t === '반납' ? '반납 확인 기다림' : '연장 확인 기다림') : l.late ? '반납 늦음' : '사용 중';
 const stkLoanCls = l => l.req ? 'req' : l.late ? 'late' : 'on';
@@ -6156,7 +6153,7 @@ function stkLoanHTML(loans) {
  const V = STK.calM || (STK.calM = new Date(today.getFullYear(), today.getMonth(), 1)), y = V.getFullYear(), mo = V.getMonth();
  const first = new Date(y, mo, 1), start = addDays(first, -first.getDay()), days = Array.from({ length: 42 }, (_, i) => addDays(start, i)), t = ymd(today);
  const on = d => loans.filter(l => l.start <= d && d <= (l.due || l.start));
- const mine = loans.filter(l => l.m.by === stkMe()), wait = loans.filter(l => l.req);
+ const mine = loans.filter(l => l.m.by === stkMe()), lateAll = stkLateAll();
  /* 칸에는 숫자만(이날 나감 · 이날 반납일), 많이 쌓여도 칸 크기가 그대로. 날짜를 누르면 아래에 그날 목록 */
  const sel = STK.calD || t, maxOn = Math.max(1, ...days.map(dt => on(ymd(dt)).length));
  const cell = dt => { const d = ymd(dt), st = loans.filter(l => l.start === d).length, du = loans.filter(l => l.due === d), late = du.some(l => l.late), n = on(d).length;
@@ -6164,18 +6161,18 @@ function stkLoanHTML(loans) {
  const sl = d => { const a = loans.filter(l => l.start === d), z = loans.filter(l => l.due === d), u = on(d).filter(l => l.start !== d && l.due !== d); const li = l => `<li class="${stkLoanCls(l)}"><button type="button" class="stk-ln" data-loan="${l.m.id}"><b>${esc(l.x.name)} <span class="num">${l.rem}${esc(l.x.unit)}</span></b><small>${esc(l.m.where)} · ${esc(l.m.by || '')} · ${esc(fmtDate(l.start))} ~ ${l.due ? esc(fmtDate(l.due)) : '기간 없음'}</small></button><span class="stk-st">${esc(l.req ? stkLoanSt(l) : stkDday(l.due) || stkLoanSt(l))}</span></li>`;
   const grp = (h, L) => L.length ? `<div class="stk-dg"><h3>${h}<span class="num">${L.length}건</span></h3><ul class="stk-ll">${L.map(li).join('')}</ul></div>` : '';
   return `<div class="stk-day"><p class="stk-dh"><b>${esc(fmtDate(d))}</b>${d === t ? '<span>오늘</span>' : ''}</p>${grp('이날 나감', a) + grp('이날 돌려받을 날', z) + grp('쓰는 중', u) || '<p class="stk-em">이날은 대여가 없어요</p>'}</div>`; };
- const row = (l, act) => `<li class="${stkLoanCls(l)}"><button type="button" class="stk-ln" data-loan="${l.m.id}"><b>${esc(l.x.name)} <span class="num">${l.rem}${esc(l.x.unit)}</span></b><small>${esc(l.m.where)} · ${esc(fmtDate(l.start))} ~ ${l.due ? esc(fmtDate(l.due)) : '기간 없음'}${act ? '' : ` · ${esc(l.m.by)}`}</small></button><span class="stk-st">${l.req ? esc(stkLoanSt(l)) : esc(stkDday(l.due) || stkLoanSt(l))}</span>${act && !l.req ? `<span class="stk-la"><button type="button" class="btn sm" data-lq="${l.m.id}|반납">반납 신청</button><button type="button" class="btn sm" data-lq="${l.m.id}|연장">연장 신청</button></span>` : ''}</li>`;
+ const row = (l, act, who) => `<li class="${stkLoanCls(l)}"><button type="button" class="stk-ln" data-loan="${l.m.id}"><b>${esc(l.x.name)} <span class="num">${l.rem}${esc(l.x.unit)}</span></b><small>${who ? `<b class="stk-lby">${esc(l.m.by || '—')}</b> · ` : ''}${esc(l.m.where)} · ${esc(fmtDate(l.start))} ~ ${l.due ? esc(fmtDate(l.due)) : '기간 없음'}${act ? '' : ` · ${esc(l.m.by)}`}</small></button><span class="stk-st">${l.req ? esc(stkLoanSt(l)) : esc(stkDday(l.due) || stkLoanSt(l))}</span>${act && !l.req ? `<span class="stk-la"><button type="button" class="btn sm" data-lq="${l.m.id}|반납">반납 처리</button><button type="button" class="btn sm" data-lq="${l.m.id}|연장">연장</button></span>` : ''}</li>`;
  return `<section class="stk-card stk-cal" aria-labelledby="stkCt2">
   <div class="stk-calh"><h2 id="stkCt2">대여 달력</h2><div class="stk-mn"><button type="button" data-cm="-1" aria-label="지난달">‹</button><b>${y}년 ${mo + 1}월</b><button type="button" data-cm="1" aria-label="다음 달">›</button><button type="button" data-cm="0" class="stk-tdy">오늘</button></div>
-   <p class="stk-clg" aria-hidden="true"><span class="go">나감</span><span class="back">반납</span><span class="wait">확인 기다림</span><span class="late">늦음</span><span class="ld">막대: 그날 쓰는 대여 수</span></p></div>
+   <p class="stk-clg" aria-hidden="true"><span class="go">나감</span><span class="back">반납</span><span class="late">늦음</span><span class="ld">막대: 그날 쓰는 대여 수</span></p></div>
   <div class="stk-cgrid"><div class="stk-cw" aria-hidden="true">${'일월화수목금토'.split('').map(w => `<span>${w}</span>`).join('')}</div><div class="stk-cds">${days.map(cell).join('')}</div></div>
   ${sl(sel)}</section>
  <aside class="stk-loans">
   <section class="stk-card" aria-labelledby="stkMy"><h2 id="stkMy">내가 빌린 교구<span class="stk-n num">${mine.length}건</span></h2><ul class="stk-ll">${mine.map(l => row(l, true)).join('') || '<li class="stk-em">빌린 교구가 없어요</li>'}</ul></section>
-  <section class="stk-card" aria-labelledby="stkWt"><h2 id="stkWt">확인 기다림<span class="stk-n num ${wait.length ? 'wait' : ''}">${wait.length}건</span></h2><ul class="stk-ll">${wait.map(l => row(l, false)).join('') || '<li class="stk-em">확인할 신청이 없어요</li>'}</ul></section>
+  <section class="stk-card" aria-labelledby="stkLt"><h2 id="stkLt">반납 늦은 교구<span class="stk-n num ${lateAll.length ? 'hot' : ''}">${lateAll.length}건</span></h2><ul class="stk-ll">${lateAll.map(l => row(l, true, true)).join('') || '<li class="stk-em">늦은 교구가 없어요</li>'}</ul></section>
  </aside>`;
 }
-/* 대여 한 건: 정보 + (빌린 사람) 반납 신청 · 연장 신청 / (담당자) 반납 확인 · 연장 승인 · 돌려보내기 */
+/* 대여 한 건: 정보 + 반납 처리 · 연장(바로 반영). 예전에 남은 신청이 있으면 반납 확인 · 연장 승인 · 돌려보내기 */
 function stkLoanDlg(id, el, pre) {
  const l = stkLoans().find(z => z.m.id === id); if (!l) { toast('이미 반납이 끝난 대여예요'); return; }
  const mine = l.m.by === stkMe(), can = canSee(), r = l.req;
@@ -6185,7 +6182,7 @@ function stkLoanDlg(id, el, pre) {
   ${r ? `<div class="stk-rq2"><b>${esc(r.by)}님의 ${esc(r.t)} 신청</b><span>${r.t === '반납' ? `${r.qty}${esc(l.x.unit)} 돌려줌` : `${esc(fmtDate(l.due))} → ${esc(fmtDate(r.due))}`}${r.memo ? ` · ${esc(r.memo)}` : ''}</span></div>` : ''}
   <div id="stkLf" class="lf"></div><p class="lf-e" role="alert"></p>
   <div class="lf-a">${r ? `${can ? `<button type="button" class="btn" data-no>돌려보내기</button><button type="button" class="btn p" data-ok>${r.t === '반납' ? '반납 확인' : '연장 승인'}</button>` : ''}`
-   : `${mine || can ? `<button type="button" class="btn" data-rq="연장">연장 신청</button><button type="button" class="btn p" data-rq="반납">반납 신청</button>` : ''}`}</div></div>`, { cls: 'stk-dlg' });
+   : `${mine || can ? `<button type="button" class="btn" data-rq="연장">연장</button><button type="button" class="btn p" data-rq="반납">반납 처리</button>` : ''}`}</div></div>`, { cls: 'stk-dlg' });
  const E = $('.lf-e', md), F = $('#stkLf', md);
  const busy = (b, t) => { b.disabled = true; b.dataset.t0 = b.textContent; b.textContent = t; }, undo = b => { b.disabled = false; b.textContent = b.dataset.t0; };
  const send = async (action, item, b, msg) => { busy(b, '저장 중…');
@@ -6196,11 +6193,11 @@ function stkLoanDlg(id, el, pre) {
   if (!F.dataset.t || F.dataset.t !== t) { F.dataset.t = t; md.querySelectorAll('[data-rq]').forEach(y => y.classList.toggle('p', y === b));
    F.innerHTML = t === '반납' ? `<label>돌려줄 수량<input id="lqQ" type="number" inputmode="numeric" min="1" max="${l.rem}" value="${l.rem}"></label><label>메모<input id="lqM" placeholder="예: 404호 캐비닛에 두었어요…" maxlength="200" autocomplete="off"></label>`
     : `<label>언제까지 쓸까요<input id="lqD" type="date" min="${l.due || ymd(today)}" value="${ymd(addDays(new Date((l.due || ymd(today)) + 'T00:00:00'), 7))}"></label><label>연장하는 까닭<input id="lqM" placeholder="예: 겨울방학 수업이 한 주 늘었어요…" maxlength="200" autocomplete="off"></label>`;
-   b.textContent = `${t} 신청 보내기`; E.textContent = ''; return; }
+   b.textContent = t === '반납' ? '반납 처리하기' : '연장하기'; E.textContent = ''; return; }
   const item = { id: l.m.id, t, memo: $('#lqM', md).value.trim() };
   if (t === '반납') { item.qty = Math.round(+$('#lqQ', md).value || 0); if (item.qty < 1 || item.qty > l.rem) { E.textContent = `1~${l.rem}${l.x.unit} 사이로 적어 주세요`; return; } }
   else { item.due = $('#lqD', md).value; if (!item.due || (l.due && item.due <= l.due)) { E.textContent = '지금 돌려받을 날보다 뒤로 골라 주세요'; return; } }
-  send('stkReq', item, b, `${t} 신청을 보냈어요. 담당자가 확인하면 반영돼요`); });
+  send('stkReq', item, b, t === '반납' ? `${l.x.name} ${item.qty}${l.x.unit} 반납을 처리했어요` : `${l.x.name} 기간을 ${fmtDate(item.due)}까지 늘렸어요`); });
  if (pre) { const b = md.querySelector(`[data-rq="${pre}"]`); b && b.click(); }
  const ok = md.querySelector('[data-ok]'); if (ok) ok.onclick = () => send('stkReqDo', { id: l.m.id, ok: true }, ok, r.t === '반납' ? `${l.x.name} ${r.qty}${l.x.unit} 반납을 확인했어요` : `${l.x.name} 기간을 ${fmtDate(r.due)}까지 늘렸어요`);
  const no = md.querySelector('[data-no]'); if (no) no.onclick = () => { if (no.dataset.sure !== '1') { no.dataset.sure = '1'; no.classList.add('sure'); no.textContent = '한 번 더 누르면 돌려보내요'; return; } send('stkReqDo', { id: l.m.id, ok: false }, no, `${r.t} 신청을 돌려보냈어요`); };
@@ -6208,7 +6205,7 @@ function stkLoanDlg(id, el, pre) {
 /* 시트 없이(미리보기) 신청 · 확인 처리 */
 function stkLocal(action, it) {
  const m = STK.moves.find(z => z.id === it.id); if (!m) return;
- if (action === 'stkReq') m.req = { t: it.t, qty: it.qty || 0, due: it.due || '', memo: it.memo || '', by: stkMe(), at: ymd(today) };
+ if (action === 'stkReq') { if (it.t === '반납') STK.moves.push({ id: 'M' + Date.now(), date: ymd(today), item: m.item, type: '회수', qty: it.qty, where: m.where, due: '', by: stkMe(), memo: '반납' + (it.memo ? ' · ' + it.memo : ''), link: m.id }); else m.due = it.due; }
  else if (action === 'stkReqDo') { const r = m.req; if (it.ok && r) { if (r.t === '반납') STK.moves.push({ id: 'M' + Date.now(), date: ymd(today), item: m.item, type: '회수', qty: r.qty, where: m.where, due: '', by: stkMe(), memo: '반납 확인' + (r.memo ? ' · ' + r.memo : ''), link: m.id }); else m.due = r.due; } m.req = null; }
 }
 /* 기록하기: 종류 → 교구 → 수량 → 어디(나감 · 회수 · 밖에서 소모/분실) */
@@ -7076,8 +7073,8 @@ async function mgScript(){ const me=stkMe()||'', L=NT.list, out=[], ds=ymd(today
  if(B.length) out.push({h:`예산에서 챙길 일이 <b>${B.length}건</b> 있어요. 눌러 보면 그 사업 예산으로 가요.`+mgList(B.slice(0,5).map(({a,k})=>({nt:k,c:(NT_IC[a.kind]||NT_IC.msg)[0],tm:{late:'늦음',due:'마감',over:'초과'}[a.kind]||'',t:a.title,s:a.body}))),warn:1});
  if(etc.length) out.push({h:`사업단 메시지가 <b>${etc.length}건</b> 있어요.`+mgList(etc.slice(0,4).map(({a,k})=>({nt:k,c:'#2C7BD0',tm:String(a.at||'').slice(5,10).replace('-','.'),t:a.title,s:a.from||''})))});
  if(mgStkOk()){ try{ await stkLoad(); }catch(e){}
-  if(STK.moves){ const late=stkMyLate(), all=stkLoans(), wait=all.filter(l=>l.req), mine=all.filter(l=>l.m.by===stkMe()&&!l.late&&!l.req), soon=mine.filter(l=>l.due&&l.due<=ymd(addDays(today,3)));
-   if(late.length) out.push({h:`돌려받을 날이 지난 교구가 <b>${late.length}건</b> 있어요. 반납했다면 반납 신청을 해 주세요.`+mgList(late.map(l=>({c:'#B4372F',tm:`${stkLateDays(l)}일 늦음`,t:`${l.x.name} ${stkNum(l.rem)}${l.x.unit}`,s:l.m.where}))),a:mgBtn('late','반납 지연 경고장'),warn:1});
+  if(STK.moves){ const late=stkLateAll(), all=stkLoans(), wait=[], mine=all.filter(l=>l.m.by===stkMe()&&!l.late&&!l.req), soon=mine.filter(l=>l.due&&l.due<=ymd(addDays(today,3)));
+   if(late.length) out.push({h:`돌려받을 날이 지난 교구가 <b>${late.length}건</b> 있어요. 돌려받았다면 반납 처리를 해 주세요.`+mgList(late.map(l=>({c:'#B4372F',tm:`${stkLateDays(l)}일 늦음`,t:`${l.x.name} ${stkNum(l.rem)}${l.x.unit}`,s:`${l.m.where} · ${l.m.by||''}`}))),a:mgBtn('late','반납 지연 경고장'),warn:1});
    if(soon.length) out.push({h:`곧 돌려받을 날이 오는 교구가 <b>${soon.length}건</b> 있어요.`+mgList(soon.map(l=>({c:'#2F6FCF',tm:stkDday(l.due),t:`${l.x.name} ${stkNum(l.rem)}${l.x.unit}`,s:l.m.where}))),a:mgBtn('stock','교구대장')});
    if(wait.length) out.push({h:`확인을 기다리는 반납 · 연장 신청이 <b>${wait.length}건</b> 있어요.`+mgList(wait.slice(0,4).map(l=>({c:'#8E1B3A',tm:l.req.t,t:`${l.x.name} ${l.req.t==='반납'?stkNum(l.req.qty||l.rem)+l.x.unit:'→ '+fmtDate(l.req.due)}`,s:`${l.req.by||''} · ${l.m.where}`})))+mgMore(wait,4),a:mgBtn('stock','교구대장에서 확인')}); } }
  if(out.length<4) out.push({h:'오늘은 급한 일이 없어요. 여유 있는 하루네요.'});
@@ -7088,7 +7085,7 @@ function mgReply(k){
  if(k==='week'||k==='month'){ const n=k==='week'?7:30, S=mgSched(n); return S.length?{h:`앞으로 ${n}일 일정은 <b>${S.length}건</b>이에요.`+mgList(S.slice(0,10))+mgMore(S,10),a:mgBtn('cal','달력 보기')}:{h:`앞으로 ${n}일 동안 잡힌 일정이 없어요.`}; }
  if(k==='bud'){ const B=NT.list.map((a,i)=>({a,i})).filter(x=>x.a.kind!=='msg'); return B.length?{h:`예산 알림은 <b>${B.length}건</b>이에요.`+mgList(B.map(({a,i})=>({nt:i,c:(NT_IC[a.kind]||NT_IC.msg)[0],tm:{late:'늦음',due:'마감',over:'초과'}[a.kind]||'',t:a.title,s:a.body}))),a:mgBtn('budget','예산 현황')}:{h:'지금은 예산 알림이 없어요. 목표대로 잘 쓰고 있어요.'}; }
  if(k==='stk'){ if(!STK.items) return {h:'교구 정보를 불러오지 못했어요.'}; const I=STK.items, C=I.map(x=>stkCalc(x.id)), sum=f=>C.reduce((s,c)=>s+c[f],0), L=stkLoans();
-  return {h:`교구는 모두 <b>${I.length}종</b>이에요. 지금 보유 <b>${stkNum(sum('wh'))}</b>, 밖에 나가 있음 <b>${stkNum(sum('outN'))}</b>이고, 늦은 대여가 <b>${L.filter(l=>l.late&&!l.req).length}건</b>, 확인 기다림이 <b>${L.filter(l=>l.req).length}건</b>이에요.`,a:mgBtn('stock','교구대장')}; }
+  return {h:`교구는 모두 <b>${I.length}종</b>이에요. 지금 보유 <b>${stkNum(sum('wh'))}</b>, 밖에 나가 있음 <b>${stkNum(sum('outN'))}</b>이고, 늦은 대여가 <b>${L.filter(l=>l.late&&!l.req).length}건</b>이에요.`,a:mgBtn('stock','교구대장')}; }
  return null; }
 function ntDraw(){ const P=$('#ntPanel'), b=$('#ntBtn');
  P.classList.add('mg'); P.setAttribute('aria-label','캔이 매니저');
@@ -7100,7 +7097,7 @@ function ntDraw(){ const P=$('#ntPanel'), b=$('#ntBtn');
  let seq=Promise.resolve(), fast=false; try{ fast=sessionStorage.getItem('ican-mg-day')===ymd(today); sessionStorage.setItem('ican-mg-day',ymd(today)); }catch(e){}
  const act=async k=>{ if(k==='cal'){ close(); go('home'); setTimeout(()=>{ const c=$('#bCal'); c&&c.scrollIntoView({behavior:'smooth',block:'start'}); },500); }
   else if(k==='budget'){ close(); go('budget'); } else if(k==='stock'){ close(); go('stock'); }
-  else if(k==='late'){ close(); const L=stkMyLate(); if(L.length) stkNotice(L); } };
+  else if(k==='late'){ close(); const L=stkLateAll(); if(L.length) stkNotice(L); } };
  const openNt=async i=>{ const a=NT.list[i]; if(!a) return; close(); if(a.kind==='msg'){ labDlg(a.title,`<div class="mg-msgd"><p>${esc(a.body||'')}</p><small>${esc(a.from||'')} → ${esc(a.to==='전체'?'모든 사업단':pjShort(a.to||''))} · ${esc(String(a.at||'').slice(0,16))}</small></div>`); return; }
   if(a.pj!=null&&a.pj!==pjCur().i){ const ok=await switchPj(a.pj); if(!ok) return; } go('budget'); };
  const bubble=(m,who)=>{ const r=document.createElement('div'); r.className=`mg-row ${who}`; r.innerHTML=who==='me'?`<div class="mg-b me">${esc(m)}</div>`:`<span class="mg-av">${MG_AV}</span><div class="mg-b ${m.warn?'warn':''}">${m.h}${m.a?`<div class="mg-acts">${m.a}</div>`:''}</div>`;
