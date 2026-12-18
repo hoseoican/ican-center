@@ -3080,6 +3080,29 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 #bCal .bc-nwb{font-size:12.5px;line-height:19px;padding:0 8px;vertical-align:1px}
 #bCal .bc-more{font-size:13.5px}
 @media (max-width:560px){#bCal .bc-bar{font-size:12px;padding:0 4px}#bCal .bc-c b{width:28px;height:28px;font-size:15px}#bCal .bc-wh span{font-size:12.5px}}
+
+/* 교구 상태 색: 정상(쓰는 중)=파랑 · 확인 기다림=노랑 · 늦음=빨강 · 반납=초록. 자주색은 오늘 · 선택에만 */
+.stk-cd{background:#F5F6F8}.stk-cd:hover{background:#ECEEF2}
+.stk-cd[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--pri)}
+.stk-load{background:linear-gradient(90deg,#9FB3CF calc(var(--w)*100%),transparent 0)}
+.stk-ct{display:inline-flex;align-items:center;gap:3px;margin-top:2px;padding:1px 8px;border-radius:7px;font-size:13.5px;font-weight:700}
+.stk-ct b{color:inherit;font-weight:800}
+.stk-ct.go{background:#E6EEFB;color:#2459B0}
+.stk-ct.back{background:#E3F3EA;color:#1C7246}
+.stk-ct.late,.stk-ct.late b{background:#C8303D;color:#fff}
+.stk-clg{flex-wrap:wrap;gap:10px 14px}
+.stk-clg span::before{width:12px;height:12px;border-radius:4px}
+.stk-clg .go::before{background:#E6EEFB;box-shadow:inset 0 0 0 1.5px #2459B0}.stk-clg .back::before{background:#E3F3EA;box-shadow:inset 0 0 0 1.5px #1C7246}
+.stk-clg .wait::before{background:#F2A516}.stk-clg .late::before{background:#C8303D}.stk-clg .ld::before{width:16px;height:4px;border-radius:99px;background:#9FB3CF;vertical-align:3px}
+.stk-ll li{background:#F7F8FA;box-shadow:inset 4px 0 0 #2F6FCF}
+.stk-ll li .stk-st{color:#2459B0}
+.stk-ll li.req{background:#FFF7E3;box-shadow:inset 4px 0 0 #E39A0F}.stk-ll li.req .stk-st{color:#8A5300}
+.stk-ll li.late{background:#FDECEC;box-shadow:inset 4px 0 0 #C8303D}.stk-ll li.late .stk-st{color:#fff;background:#C8303D;padding:2px 9px;border-radius:8px}
+.stk-los{background:#EEF3FC;color:#2459B0}.stk-los.req{background:#FFF7E3;color:#8A5300}.stk-los.late{background:#FDECEC;color:#B4231F}
+.stk-ol button{background:#F7F8FA;box-shadow:inset 4px 0 0 #2F6FCF}
+.stk-ol li.req button{background:#FFF7E3;box-shadow:inset 4px 0 0 #E39A0F}.stk-ol li.req .stk-old em{color:#8A5300}
+.stk-ol li.late button{background:#FDECEC;box-shadow:inset 4px 0 0 #C8303D}
+.stk-n.wait{background:#F2A516;color:#3D2600}
 .stk-unit{display:grid;gap:8px}.stk-uc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stk-uc button{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:var(--mute);cursor:pointer;transition:transform .16s var(--ease-out)}
 .stk-uc [aria-checked=true]{border-color:var(--pri);background:#FDF0F1;color:var(--prid)}.stk-uc button:active{transform:scale(.95)}.stk-uc button:focus-visible{outline:2px solid var(--pri)}
@@ -6137,19 +6160,19 @@ function stkLoanHTML(loans) {
  /* 칸에는 숫자만(이날 나감 · 이날 반납일), 많이 쌓여도 칸 크기가 그대로. 날짜를 누르면 아래에 그날 목록 */
  const sel = STK.calD || t, maxOn = Math.max(1, ...days.map(dt => on(ymd(dt)).length));
  const cell = dt => { const d = ymd(dt), st = loans.filter(l => l.start === d).length, du = loans.filter(l => l.due === d), late = du.some(l => l.late), n = on(d).length;
-  return `<button type="button" class="stk-cd ${dt.getMonth() !== mo ? 'out' : ''} ${d === t ? 'today' : ''}" data-cd="${d}" aria-pressed="${d === sel}" aria-label="${dt.getMonth() + 1}월 ${dt.getDate()}일${st ? ` 나감 ${st}건` : ''}${du.length ? ` 반납일 ${du.length}건` : ''}"><span class="stk-cn2">${dt.getDate()}</span>${st ? `<span class="stk-ct">나감 <b class="num">${st}</b></span>` : ''}${du.length ? `<span class="stk-ct ${late ? 'late' : ''}">반납 <b class="num">${du.length}</b></span>` : ''}${n ? `<i class="stk-load" style="--w:${Math.max(.12, n / maxOn)}" aria-hidden="true"></i>` : ''}</button>`; };
+  return `<button type="button" class="stk-cd ${dt.getMonth() !== mo ? 'out' : ''} ${d === t ? 'today' : ''}" data-cd="${d}" aria-pressed="${d === sel}" aria-label="${dt.getMonth() + 1}월 ${dt.getDate()}일${st ? ` 나감 ${st}건` : ''}${du.length ? ` 반납일 ${du.length}건` : ''}"><span class="stk-cn2">${dt.getDate()}</span>${st ? `<span class="stk-ct go">나감 <b class="num">${st}</b></span>` : ''}${du.length ? `<span class="stk-ct ${late ? 'late' : 'back'}">${late ? '늦음' : '반납'} <b class="num">${du.length}</b></span>` : ''}${n ? `<i class="stk-load" style="--w:${Math.max(.12, n / maxOn)}" aria-hidden="true"></i>` : ''}</button>`; };
  const sl = d => { const a = loans.filter(l => l.start === d), z = loans.filter(l => l.due === d), u = on(d).filter(l => l.start !== d && l.due !== d); const li = l => `<li class="${stkLoanCls(l)}"><button type="button" class="stk-ln" data-loan="${l.m.id}"><b>${esc(l.x.name)} <span class="num">${l.rem}${esc(l.x.unit)}</span></b><small>${esc(l.m.where)} · ${esc(l.m.by || '')} · ${esc(fmtDate(l.start))} ~ ${l.due ? esc(fmtDate(l.due)) : '기간 없음'}</small></button><span class="stk-st">${esc(l.req ? stkLoanSt(l) : stkDday(l.due) || stkLoanSt(l))}</span></li>`;
   const grp = (h, L) => L.length ? `<div class="stk-dg"><h3>${h}<span class="num">${L.length}건</span></h3><ul class="stk-ll">${L.map(li).join('')}</ul></div>` : '';
   return `<div class="stk-day"><p class="stk-dh"><b>${esc(fmtDate(d))}</b>${d === t ? '<span>오늘</span>' : ''}</p>${grp('이날 나감', a) + grp('이날 돌려받을 날', z) + grp('쓰는 중', u) || '<p class="stk-em">이날은 대여가 없어요</p>'}</div>`; };
  const row = (l, act) => `<li class="${stkLoanCls(l)}"><button type="button" class="stk-ln" data-loan="${l.m.id}"><b>${esc(l.x.name)} <span class="num">${l.rem}${esc(l.x.unit)}</span></b><small>${esc(l.m.where)} · ${esc(fmtDate(l.start))} ~ ${l.due ? esc(fmtDate(l.due)) : '기간 없음'}${act ? '' : ` · ${esc(l.m.by)}`}</small></button><span class="stk-st">${l.req ? esc(stkLoanSt(l)) : esc(stkDday(l.due) || stkLoanSt(l))}</span>${act && !l.req ? `<span class="stk-la"><button type="button" class="btn sm" data-lq="${l.m.id}|반납">반납 신청</button><button type="button" class="btn sm" data-lq="${l.m.id}|연장">연장 신청</button></span>` : ''}</li>`;
  return `<section class="stk-card stk-cal" aria-labelledby="stkCt2">
   <div class="stk-calh"><h2 id="stkCt2">대여 달력</h2><div class="stk-mn"><button type="button" data-cm="-1" aria-label="지난달">‹</button><b>${y}년 ${mo + 1}월</b><button type="button" data-cm="1" aria-label="다음 달">›</button><button type="button" data-cm="0" class="stk-tdy">오늘</button></div>
-   <p class="stk-clg" aria-hidden="true"><span class="ld">막대: 그날 쓰는 대여가 많을수록 길어요</span><span class="late">빨강: 반납 늦음</span></p></div>
+   <p class="stk-clg" aria-hidden="true"><span class="go">나감</span><span class="back">반납</span><span class="wait">확인 기다림</span><span class="late">늦음</span><span class="ld">막대: 그날 쓰는 대여 수</span></p></div>
   <div class="stk-cgrid"><div class="stk-cw" aria-hidden="true">${'일월화수목금토'.split('').map(w => `<span>${w}</span>`).join('')}</div><div class="stk-cds">${days.map(cell).join('')}</div></div>
   ${sl(sel)}</section>
  <aside class="stk-loans">
   <section class="stk-card" aria-labelledby="stkMy"><h2 id="stkMy">내가 빌린 교구<span class="stk-n num">${mine.length}건</span></h2><ul class="stk-ll">${mine.map(l => row(l, true)).join('') || '<li class="stk-em">빌린 교구가 없어요</li>'}</ul></section>
-  <section class="stk-card" aria-labelledby="stkWt"><h2 id="stkWt">확인 기다림<span class="stk-n num ${wait.length ? 'hot' : ''}">${wait.length}건</span></h2><ul class="stk-ll">${wait.map(l => row(l, false)).join('') || '<li class="stk-em">확인할 신청이 없어요</li>'}</ul></section>
+  <section class="stk-card" aria-labelledby="stkWt"><h2 id="stkWt">확인 기다림<span class="stk-n num ${wait.length ? 'wait' : ''}">${wait.length}건</span></h2><ul class="stk-ll">${wait.map(l => row(l, false)).join('') || '<li class="stk-em">확인할 신청이 없어요</li>'}</ul></section>
  </aside>`;
 }
 /* 대여 한 건: 정보 + (빌린 사람) 반납 신청 · 연장 신청 / (담당자) 반납 확인 · 연장 승인 · 돌려보내기 */
