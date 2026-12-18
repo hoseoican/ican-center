@@ -6088,8 +6088,8 @@ const stkMe = () => (AUTH.u || {}).name || (HUB.api ? '' : '최수지');
 /* 내가 빌렸고 돌려받을 날이 지났는데 반납 · 연장 신청을 안 한 대여 */
 const stkMyLate = () => STK.moves ? stkLoans().filter(l => l.late && !l.req && l.m.by === stkMe()) : [];
 const stkLateDays = l => Math.round((new Date(ymd(today) + 'T00:00:00') - new Date(l.due + 'T00:00:00')) / 864e5);
-/* 3일 넘게 늦었으면 로그인 뒤 한 번 팝업(한 번 닫으면 그날은 다시 안 뜸) */
-/* 반납 지연 경고장: 알림 상자를 누를 때(늦은 교구 전부) · 3일 넘게 늦으면 들어올 때 한 번(pop) */
+/* 하루라도 늦었으면 로그인 뒤 한 번 팝업(한 번 닫으면 그날은 다시 안 뜸) */
+/* 반납 지연 경고장: 알림 상자를 누를 때(늦은 교구 전부) · 하루라도 늦으면 들어올 때 한 번(pop) */
 function stkNotice(L, { pop, key } = {}) {
  const d = new Date(), no = `${ymd(today).replace(/-/g, '')}-${String(L.length).padStart(2, '0')}`;
  const { md, close } = labDlg('반납 지연 경고', `<div class="stk-wn">
@@ -6111,7 +6111,7 @@ function stkNotice(L, { pop, key } = {}) {
  return { md, close };
 }
 async function stkLatePop() { if (!canSee() || isProf()) return; const k = 'ican-stklate-' + ymd(today) + '-' + stkMe(); try { if (localStorage.getItem(k)) return; } catch (e) {}
- try { await stkLoad(); } catch (e) { return; } const L = stkMyLate().filter(l => stkLateDays(l) >= 3); if (!L.length || document.querySelector('.lg-mw')) return;
+ try { await stkLoad(); } catch (e) { return; } const L = stkMyLate().filter(l => stkLateDays(l) >= 1); if (!L.length || document.querySelector('.lg-mw')) return;
  stkNotice(L, { pop: true, key: k }); }
 const stkLoanSt = l => l.req ? (l.req.t === '반납' ? '반납 확인 기다림' : '연장 확인 기다림') : l.late ? '반납 늦음' : '사용 중';
 const stkLoanCls = l => l.req ? 'req' : l.late ? 'late' : 'on';
