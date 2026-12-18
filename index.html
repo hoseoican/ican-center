@@ -2401,7 +2401,7 @@ a.pc:focus-visible{outline:3px solid #3B6FE0;outline-offset:3px}
 .lf-sw span{position:relative;width:44px;height:26px;border-radius:999px;background:var(--line);transition:background-color .2s}.lf-sw span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .lf-sw input:checked+span{background:#2F5FD0}.lf-sw input:checked+span::after{transform:translateX(18px)}.lf-sw input:focus-visible+span{outline:2px solid #2F5FD0;outline-offset:2px}
 /* 알림 */
-.bel{position:relative}.bel-btn{position:relative;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:15px;background:var(--card);box-shadow:0 2px 8px rgba(60,20,25,.08),inset 0 0 0 1px var(--line);cursor:pointer}
+.bel{display:none}.bel-btn{position:relative;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:15px;background:var(--card);box-shadow:0 2px 8px rgba(60,20,25,.08),inset 0 0 0 1px var(--line);cursor:pointer}
 .bel-btn svg{width:28px;height:28px;transform-origin:50% 12%}.bel-btn:active{transform:scale(.95)}.bel-btn.has svg{animation:belR 6s ease-in-out 2s infinite}
 @keyframes belR{0%,90%,100%{transform:none}92%{transform:rotate(14deg)}94%{transform:rotate(-11deg)}96%{transform:rotate(7deg)}98%{transform:rotate(-3deg)}}
 .bel-n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#C8303D;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}
@@ -3052,7 +3052,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .bel-p.mg .mg-hd{cursor:grab;user-select:none;touch-action:none}.bel-p.mg.grab,.bel-p.mg.grab .mg-hd{cursor:grabbing;user-select:none}.bel-p.mg.grab{box-shadow:0 28px 60px rgba(60,20,25,.24),0 0 0 1px var(--line)}
 .mg-rs{position:absolute;right:4px;bottom:4px;width:22px;height:22px;display:grid;place-items:center;border-radius:8px;cursor:nwse-resize;touch-action:none;color:#B9B2A6}.mg-rs svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .mg-rs:hover{color:var(--ink);background:rgba(0,0,0,.04)}.mg-rs:focus-visible{outline:2px solid var(--pri)}
-.mg-dock{position:fixed;left:12px;bottom:16px;z-index:250;width:84px;display:grid;justify-items:center;gap:4px;padding:10px 4px 9px;border:0;border-radius:20px;background:var(--card);box-shadow:0 10px 26px rgba(60,20,25,.14),0 0 0 1px var(--line);font:inherit;cursor:pointer;transition:transform .16s var(--ease-out),box-shadow .2s ease}
+.mg-dock[hidden]{display:none}.mg-dock{position:fixed;left:12px;bottom:16px;z-index:250;width:84px;display:grid;justify-items:center;gap:4px;padding:10px 4px 9px;border:0;border-radius:20px;background:var(--card);box-shadow:0 10px 26px rgba(60,20,25,.14),0 0 0 1px var(--line);font:inherit;cursor:pointer;transition:transform .16s var(--ease-out),box-shadow .2s ease}
 .mg-dock:hover{box-shadow:0 14px 30px rgba(60,20,25,.2),0 0 0 1px var(--line)}.mg-dock:active{transform:scale(.96)}.mg-dock:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .mg-dav{width:46px;height:46px;border-radius:50%;background:#EAF6F8;display:grid;place-items:center;overflow:hidden;animation:mgBob 3.2s ease-in-out infinite}.mg-dav svg{width:44px;height:44px}
 .mg-dock b{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.2;text-align:center}
@@ -3131,7 +3131,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
  <aside class="rail" id="rail" aria-label="주 메뉴">
   <a class="logo" href="#home" aria-label="홈으로"><img id="railLogo" alt="I CAN" width="160" height="87"></a>
   <nav class="nav" id="nav"></nav>
-  <button type="button" class="mg-dock" id="mgDock" aria-label="캔이 매니저 열기"><span class="mg-dav" id="mgDav"></span><b>캔이 매니저</b><span class="mg-dn" id="mgDn" hidden>0</span></button>
+  <button type="button" class="mg-dock" id="mgDock" hidden aria-label="캔이 매니저 열기"><span class="mg-dav" id="mgDav"></span><b>캔이 매니저</b><span class="mg-dn" id="mgDn" hidden>0</span></button>
  </aside>
  <main class="main" id="main">
   <header class="top">
@@ -5452,7 +5452,7 @@ function loginBind(px,done,multi){ multi=true; const f=$('#'+px+'F'); const eye=
      token=j.token||''; ph=j.phone||''; pjs=Array.isArray(j.pjs)?j.pjs:[]; role=j.role||''; } else ph=SUB.info.phone||'010-1234-5678';
    if(!multi) toks[pj]={token,phone:ph}; /* 사업별 로그인은 그 사업만 */
    if(pjs.length){ const L=projects(), k=L.findIndex(p=>pjs.includes(p.name)); if(k>=0&&!pjs.includes((L[pj]||{}).name)) pj=k; }
-   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL&&!HUB.api,token,pj,toks,reg,mode:multi?'all':'one',pjs,role}); store.set('ican-pj',pj); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n}님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); setTimeout(()=>popShow(stkLatePop),700); }
+   AUTH.set({name:n,phone:ph,at:Date.now(),demo:!CONFIG.API_URL&&!HUB.api,token,pj,toks,reg,mode:multi?'all':'one',pjs,role}); store.set('ican-pj',pj); SUB.info={...SUB.info,name:n,phone:ph}; store.set('ican-info',SUB.info); drawNav(); authBox(); toast(`${n}님, 반가워요${CONFIG.API_URL?'':' (예시 로그인)'}`); done&&done(); setTimeout(()=>popShow(()=>mgWelcome(true)),700); }
   catch(err){ er.textContent='시트 서버에 연결하지 못했어요. 담당자에게 웹 앱 액세스 권한(모든 사용자)을 확인해 달라고 알려 주세요.'; b.disabled=false; b.textContent='로그인'; } }; }
 function loginGate(el,R){ el.innerHTML=`<div class="lg-gate"><section class="card lg-card"><div class="lg-ic"><img class="chr-g" src="${CHR[1]}" alt="" width="110" height="147"><span class="lg-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h1 class="pt" style="font-size:28px;margin:6px 0 4px">로그인이 필요해요</h1><p class="lead" style="margin:0 0 18px"><b>${esc(R.label)}</b> 화면은 센터 연구원만 볼 수 있어요. 연구원 명단의 이름과 비밀번호로 로그인해 주세요.</p>${loginForm('lgG')}</section>
   </div>`;
@@ -7003,7 +7003,8 @@ function alertsFor(r){ const out=[], d=r.d, C=r.C||labCalc(d), nm=pjShort(r.p.na
  return out; }
 const NT={list:[],read:new Set((()=>{ try{ return JSON.parse(localStorage.getItem('ican-ntread')||'[]'); }catch(e){ return []; } })())};
 const ntSaveRead=()=>{ try{ localStorage.setItem('ican-ntread',JSON.stringify([...NT.read].slice(-400))); }catch(e){} };
-async function bellRefresh(){ const b=$('#ntBtn'); if(!b) return; if(!canSee()||!AUTH.u&&!ADMIN.on){ b.hidden=true; return; } b.hidden=false;
+const mgWho=()=>canSee()&&!isProf()&&!!(AUTH.u||ADMIN.on); /* 캔이 매니저는 연구원만 */
+async function bellRefresh(){ const b=$('#ntBtn'); if(!b) return; const dk=$('#mgDock'); if(dk) dk.hidden=!mgWho(); if(!mgWho()){ b.hidden=true; mgClose(); return; } b.hidden=false;
  let rs=[]; if(isAll()){ const all=LAB.all||await labAll(); rs=all.filter(r=>r.d).map(r=>({...r,C:r.C||labCalc(r.d)})); } else { const d=LAB.data||await labReady(); if(d){ const p=pjCur(); rs=[{p:p.p,i:p.i,d}]; } }
  const seen=new Set(), L=[]; rs.forEach(r=>alertsFor(r).forEach(a=>{ if(a.kind==='msg'){ if(seen.has(a.id)) return; seen.add(a.id); } L.push(a); }));
  L.sort((x,y)=>(y.kind==='msg'&&y.important)-(x.kind==='msg'&&x.important)||String(y.at).localeCompare(String(x.at)));
@@ -7078,14 +7079,14 @@ function ntDraw(){ const P=$('#ntPanel'), b=$('#ntBtn');
  const say=(m,wait)=>{ seq=seq.then(()=>new Promise(res=>{ if(!P.isConnected||P.hidden) return res(); if(fast){ bubble(m,'bot'); return res(); } const t=typing(); setTimeout(()=>{ t.remove(); bubble(m,'bot'); setTimeout(res,140); },wait||520); })); return seq; };
  const t0=typing(); mgScript().then(M=>{ t0.remove(); M.forEach((m,i)=>say(m,i?520+Math.min(400,(m.h.length||0)*1.2):300)); seq.then(()=>{ if(st) st.innerHTML='<i></i>대화 중'; fast=false; }); });
  P.querySelectorAll('#mgQr [data-q]').forEach(q=>q.onclick=()=>{ const k=q.dataset.q; if(k==='send'){ close(); msgDialog(); return; } bubble(q.textContent,'me'); const m=mgReply(k); if(m) say(m,600); });
- $('.mg-x',P).onclick=()=>{ close(); b.focus(); };
+ $('.mg-x',P).onclick=()=>{ close(); const d=$('#mgDock'); d&&d.focus(); };
  NT.list.forEach(a=>NT.read.add(a.id)); ntSaveRead(); setTimeout(bellRefresh,300); }
 function bellMount(){ if($('#ntBtn')) return; const top=$('.top'); const w=document.createElement('div'); w.className='bel'; w.innerHTML=`<button type="button" class="bel-btn" id="ntBtn" aria-label="알림" aria-expanded="false" aria-haspopup="true" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#gbell"/></svg><span class="bel-n" id="ntCnt" hidden>0</span></button>`;
  const ab=$('#authBox'); top.insertBefore(w,ab||$('#mode')||null);
  const P=document.createElement('div'); P.className='bel-p mg'; P.id='ntPanel'; P.setAttribute('role','dialog'); P.hidden=true; document.body.appendChild(P);
  $('#ntBtn').onclick=e=>{ e.stopPropagation(); mgToggle('bell'); };
  const dk=$('#mgDock'); if(dk){ setTimeout(()=>{ $('#mgDav').innerHTML=MG_AV; }); dk.onclick=()=>mgToggle('dock'); }
- document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!P.hidden&&!document.querySelector('.lg-mw')){ mgClose(); $('#ntBtn').focus(); } });
+ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!P.hidden&&!document.querySelector('.lg-mw')){ mgClose(); const d=$('#mgDock'); d&&d.focus(); } });
  addEventListener('resize',()=>{ if(!P.hidden) mgPlace(); }); }
 /* 캔이 매니저 창: 머리를 잡고 옮기기, 오른쪽 아래 모서리로 크기 바꾸기. 위치 · 크기는 이 기기에 기억 */
 var MG_GEO={ get(){ try{ return JSON.parse(localStorage.getItem('ican-mg-geo')||'null'); }catch(e){ return null; } }, set(g){ try{ localStorage.setItem('ican-mg-geo',JSON.stringify(g)); }catch(e){} } };
@@ -7095,6 +7096,11 @@ function mgPlace(from){ const P=$('#ntPanel'); if(mgSmall()){ P.style.cssText=''
  if(!g){ const w=Math.min(600,W-24), h=Math.min(Math.round(H*.82),860); g=from==='dock'?{x:116,y:H-h-16,w,h}:{x:W-w-20,y:64,w,h}; }
  const w=Math.max(360,Math.min(g.w,W-16)), h=Math.max(380,Math.min(g.h,H-16)), x=Math.max(8,Math.min(g.x,W-w-8)), y=Math.max(8,Math.min(g.y,H-h-8));
  Object.assign(P.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'}); }
+/* 로그인하면 바로 캔이 매니저가 말을 걺(연구원만). 이미 들어와 있던 화면은 하루 한 번만. 늦은 교구 경고장은 그 위에 */
+async function mgWelcome(login){ if(!mgWho()){ stkLatePop(); return; } const k='ican-mg-auto-'+ymd(today)+'-'+(stkMe()||'');
+ let go_=login; if(!login){ try{ go_=!localStorage.getItem(k); }catch(e){} } try{ localStorage.setItem(k,'1'); }catch(e){}
+ if(go_){ try{ await bellRefresh(); }catch(e){} const P=$('#ntPanel'); if(P&&P.hidden) mgToggle('dock'); }
+ setTimeout(stkLatePop, go_?1200:0); }
 function mgClose(){ const P=$('#ntPanel'); if(!P||P.hidden) return; P.hidden=true; $('#ntBtn').setAttribute('aria-expanded','false'); }
 function mgToggle(from){ const P=$('#ntPanel'), b=$('#ntBtn'); if(!P.hidden){ mgClose(); return; } P.hidden=false; b.setAttribute('aria-expanded','true'); mgPlace(from); ntDraw(); mgGrab(P);
  P.animate([{opacity:0,transform:'translateY(-8px) scale(.97)'},{opacity:1,transform:'none'}],{...spring(320,24)}); }
@@ -7376,7 +7382,7 @@ function siteApply(){ const S=D.settings||{};
    lp.remove(); document.body.classList.remove('lp-on'); landing(true,true); const st=(id,x)=>{ const e=document.getElementById(id); if(e&&x) e.value=x; }; st('lpLN',v.n); st('lpLW',v.w); st('lpUN',v.un); st('lpUW',v.uw); if(v.t) $('#lcT2').click(); } }
  startTicker();
  render();
- setTimeout(()=>popShow(stkLatePop),900);
+ setTimeout(()=>popShow(()=>mgWelcome(false)),900);
 })();
 }
 </script>
