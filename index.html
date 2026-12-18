@@ -2917,9 +2917,9 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-pl .num{align-self:center;font-size:18px;font-weight:800}.stk-pl em{grid-column:1/-1;font-style:normal;font-size:14.5px;font-weight:700;color:var(--mute)}.stk-pl em.no{color:var(--mute);font-weight:700}
 .stk-pl li.late{background:#FDF1F1}.stk-pl li.late em{color:#B4372F}
 .stk-log ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.stk-log li{display:grid;grid-template-columns:40px 56px minmax(0,1.4fr) 96px minmax(0,1fr) 70px 70px;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;font-size:17px}
+.stk-log li{display:grid;grid-template-columns:36px 44px minmax(90px,1.2fr) 82px minmax(70px,1fr) 176px 52px 46px;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;font-size:17px}
 .stk-log li:nth-child(odd){background:var(--card2)}
-.stk-lic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.stk-lic{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,#fff)}
 .stk-lt{font-weight:800;color:color-mix(in srgb,var(--c) 85%,#1d1013)}.stk-log b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stk-lq{text-align:right;font-weight:800}.stk-lw{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stk-lb,.stk-log time{font-size:15px;color:var(--mute);text-align:right}
 /* 기록하기 · 교구 등록 창 */
@@ -3103,7 +3103,25 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-ol li.req button{background:#FFF7E3;box-shadow:inset 4px 0 0 #E39A0F}.stk-ol li.req .stk-old em{color:#8A5300}
 .stk-ol li.late button{background:#FDECEC;box-shadow:inset 4px 0 0 #C8303D}
 .stk-colL{display:grid;gap:22px;min-width:0}
-.stk-lnm{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.stk-lnm b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stk-lnm small{flex:none;padding:2px 9px;border-radius:8px;background:#F1F2F5;font-size:13.5px;font-weight:700;color:var(--mute);white-space:nowrap}.stk-lnm em{font-style:normal;color:var(--ink);font-weight:800}
+.stk-lr{display:inline-flex;align-items:baseline;gap:4px;justify-self:start;padding:4px 10px;border-radius:10px;background:#F1F2F5;font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}.stk-lr i{font-style:normal;font-weight:800;color:#9AA0AA;margin-right:3px}.stk-lr b{font-size:16px;font-weight:800;color:var(--ink)}.stk-lr .sep{color:#C3C7CE}
+.stk-log{container-type:inline-size}
+/* 최근 기록 칸이 좁으면: 이름 아래에 장소를 작게, 나머지 칸은 그대로(수량 → = 결과 → 담당자 → 날짜) */
+@media (min-width:721px){@container (max-width:860px){
+ .stk-log li{grid-template-columns:36px 44px minmax(0,1fr) 74px 170px 52px 44px;grid-template-rows:auto auto;row-gap:1px}
+ .stk-log li>*{grid-row:1/3;align-self:center}
+ .stk-log li>.stk-lic{grid-column:1}.stk-log li>.stk-lt{grid-column:2}
+ .stk-log li>b{grid-column:3;grid-row:1;align-self:end}
+ .stk-log li>.stk-lw{grid-column:3;grid-row:2;align-self:start;font-size:13.5px;color:var(--mute)}
+ .stk-log li>.stk-lq{grid-column:4}.stk-log li>.stk-lr{grid-column:5}.stk-log li>.stk-lb{grid-column:6}.stk-log li>time{grid-column:7}
+}}
+@media (max-width:720px){
+ .stk .stk-log li{grid-template-columns:36px minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:2px 10px}
+ .stk .stk-log li>.stk-lt,.stk .stk-log li>.stk-lb{display:none}
+ .stk .stk-log li>.stk-lic{display:grid;grid-column:1;grid-row:1/4;align-self:start}
+ .stk .stk-log li>b{grid-column:2;grid-row:1}.stk .stk-log li>.stk-lq{grid-column:3;grid-row:1}
+ .stk .stk-log li>.stk-lw{grid-column:2;grid-row:2;font-size:13.5px;color:var(--mute);display:block}.stk .stk-log li>time{grid-column:3;grid-row:2;display:block}
+ .stk .stk-log li>.stk-lr{display:inline-flex;grid-column:2/4;grid-row:3;margin-top:4px}
+}
 .stk-unit{display:grid;gap:8px}.stk-uc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stk-uc button{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:var(--mute);cursor:pointer;transition:transform .16s var(--ease-out)}
 .stk-uc [aria-checked=true]{border-color:var(--pri);background:#FDF0F1;color:var(--prid)}.stk-uc button:active{transform:scale(.95)}.stk-uc button:focus-visible{outline:2px solid var(--pri)}
@@ -6027,7 +6045,7 @@ VIEWS.stock = async el => {
  const log = STK.moves.filter(m => stkPjOk(stkItem(m.item).pj)).sort((a, b) => String(b.date).localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, 8);
  const LH = (h => { const q = h.indexOf('<aside class="stk-loans">'); return { cal: h.slice(0, q), side: h.slice(q) }; })(stkLoanHTML(stkLoans().filter(l => stkPjOk(l.x.pj))));
  const LOGH = `<section class="stk-card stk-log" aria-labelledby="stkGt"><h2 id="stkGt">최근 기록</h2>
-   <ol>${log.map(m => { const x = stkItem(m.item), t = STK_T[m.type] || {}; return `<li style="--c:${t.c}"><span class="stk-lic">${stkIc(m.type)}</span><span class="stk-lt">${esc(stkLb(m.type))}</span><span class="stk-lnm"><b>${esc(x.name || '')}</b>${(c => `<small class="num">보유 <em>${stkNum(c.wh)}</em> · 총 ${stkNum(c.total)}${esc(x.unit || '')}</small>`)(stkCalcAt(m))}</span><span class="num stk-lq">${t.s === '±' ? (m.qty > 0 ? '+' : '') : t.s}${stkNum(Math.abs(m.qty))}${esc(x.unit || '')}</span><span class="stk-lw">${esc(m.where || '창고')}</span><span class="stk-lb">${esc(m.by || '')}</span><time>${esc(fmtDate(m.date))}</time></li>`; }).join('') || '<li class="stk-em">아직 기록이 없어요</li>'}</ol></section>`;
+   <ol>${log.map(m => { const x = stkItem(m.item), t = STK_T[m.type] || {}; return `<li style="--c:${t.c}"><span class="stk-lic">${stkIc(m.type)}</span><span class="stk-lt">${esc(stkLb(m.type))}</span><b>${esc(x.name || '')}</b><span class="num stk-lq">${t.s === '±' ? (m.qty > 0 ? '+' : '') : t.s}${stkNum(Math.abs(m.qty))}${esc(x.unit || '')}</span><span class="stk-lw">${esc(m.where || '창고')}</span>${(c => `<span class="stk-lr num"><i aria-hidden="true">=</i>보유 <b>${stkNum(c.wh)}</b><span class="sep">·</span>총 <b>${stkNum(c.total)}</b>${esc(x.unit || '')}</span>`)(stkCalcAt(m))}<span class="stk-lb">${esc(m.by || '')}</span><time>${esc(fmtDate(m.date))}</time></li>`; }).join('') || '<li class="stk-em">아직 기록이 없어요</li>'}</ol></section>`;
  el.innerHTML = `<div class="stk">
   <header class="stk-h"><div><h1 class="pt">교구대장</h1><p class="stk-sub">교구가 지금 창고에 있는지, 어디에 나가 있는지, 얼마나 사라졌는지</p></div>
    <div class="stk-act"><button type="button" class="btn" id="stkAdd">교구 등록</button><button type="button" class="btn p" id="stkMv">기록하기</button></div></header>
