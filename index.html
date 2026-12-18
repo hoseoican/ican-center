@@ -3102,6 +3102,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-ol button{background:#F7F8FA;box-shadow:inset 4px 0 0 #2F6FCF}
 .stk-ol li.req button{background:#FFF7E3;box-shadow:inset 4px 0 0 #E39A0F}.stk-ol li.req .stk-old em{color:#8A5300}
 .stk-ol li.late button{background:#FDECEC;box-shadow:inset 4px 0 0 #C8303D}
+.stk-colL{display:grid;gap:22px;min-width:0}
 .stk-unit{display:grid;gap:8px}.stk-uc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stk-uc button{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:var(--mute);cursor:pointer;transition:transform .16s var(--ease-out)}
 .stk-uc [aria-checked=true]{border-color:var(--pri);background:#FDF0F1;color:var(--prid)}.stk-uc button:active{transform:scale(.95)}.stk-uc button:focus-visible{outline:2px solid var(--pri)}
@@ -6019,6 +6020,9 @@ VIEWS.stock = async el => {
  const kpi = (k, n, unit, sub, c, ic) => `<div class="stk-k" style="--c:${c}" data-k="${k}"><span class="stk-kic">${ic}</span><span class="stk-kl">${k}</span><b class="num">${stkNum(n)}<small>${unit}</small></b><span class="stk-ks">${sub}</span></div>`;
  const bar = c => { const t = Math.max(1, c.wh + c.outN + c.gone); return `<span class="stk-bar" aria-hidden="true"><i class="w" style="width:${c.wh / t * 100}%"></i><i class="o" style="width:${c.outN / t * 100}%"></i><i class="g" style="width:${c.gone / t * 100}%"></i></span>`; };
  const log = STK.moves.filter(m => stkPjOk(stkItem(m.item).pj)).sort((a, b) => String(b.date).localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, 8);
+ const LH = (h => { const q = h.indexOf('<aside class="stk-loans">'); return { cal: h.slice(0, q), side: h.slice(q) }; })(stkLoanHTML(stkLoans().filter(l => stkPjOk(l.x.pj))));
+ const LOGH = `<section class="stk-card stk-log" aria-labelledby="stkGt"><h2 id="stkGt">최근 기록</h2>
+   <ol>${log.map(m => { const x = stkItem(m.item), t = STK_T[m.type] || {}; return `<li style="--c:${t.c}"><span class="stk-lic">${stkIc(m.type)}</span><span class="stk-lt">${esc(stkLb(m.type))}</span><b>${esc(x.name || '')}</b><span class="num stk-lq">${t.s === '±' ? (m.qty > 0 ? '+' : '') : t.s}${stkNum(Math.abs(m.qty))}${esc(x.unit || '')}</span><span class="stk-lw">${esc(m.where || '창고')}</span><span class="stk-lb">${esc(m.by || '')}</span><time>${esc(fmtDate(m.date))}</time></li>`; }).join('') || '<li class="stk-em">아직 기록이 없어요</li>'}</ol></section>`;
  el.innerHTML = `<div class="stk">
   <header class="stk-h"><div><h1 class="pt">교구대장</h1><p class="stk-sub">교구가 지금 창고에 있는지, 어디에 나가 있는지, 얼마나 사라졌는지</p></div>
    <div class="stk-act"><button type="button" class="btn" id="stkAdd">교구 등록</button><button type="button" class="btn p" id="stkMv">기록하기</button></div></header>
@@ -6031,7 +6035,7 @@ VIEWS.stock = async el => {
    ${kpi('지금 보유', sum('wh'), '개', '창고에 있어 바로 쓸 수 있어요', '#8E1B3A', '<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M8 20v-6h8v6"/></svg>')}
    ${kpi('밖에 나가 있음', sum('outN'), '개', `${PL.length}곳${late ? ` · <em>회수 늦음 ${late}곳</em>` : ''}`, '#2F6FCF', '<svg viewBox="0 0 24 24"><path d="M5 12h12M13 6l6 6-6 6"/></svg>')}
   </section>
-  <div class="stk-main">
+  <div class="stk-main"><div class="stk-colL">
    <section class="stk-card stk-list" aria-labelledby="stkLt">
     <div class="stk-ch"><div class="stk-by" role="tablist" aria-label="보는 방법">${[['item', '교구별'], ['prog', '프로그램별']].map(([k, l]) => `<button type="button" role="tab" data-by="${k}" aria-selected="${STK.by === k}">${l}</button>`).join('')}</div><h2 id="stkLt" class="sr">교구 목록</h2><span class="stk-n num">${list.length}종</span><button type="button" class="btn sm stk-cmpb" id="stkCmp">교구 비교</button>
      <div class="stk-seg" role="radiogroup" aria-label="보기">${[['all', '전체'], ...(STK.pj !== 'all' && stkNeul(STK.pj) ? [] : [['반납형', '반납형'], ['소모형', '소모형']]), ['low', '창고 0']].map(([k, l]) => `<button type="button" role="radio" data-f="${k}" aria-checked="${STK.f === k}">${l}</button>`).join('')}</div>
@@ -6045,16 +6049,16 @@ VIEWS.stock = async el => {
       <button type="button" class="stk-rq" data-ed="${x.id}" aria-label="${esc(x.name)} 수정">수정</button></li>`; }).join('') || `<li class="stk-em">${STK.items.length ? '조건에 맞는 교구가 없어요' : '아직 등록된 교구가 없어요. 오른쪽 위 「교구 등록」으로 시작해 보세요'}</li>`}</ul>
     <p class="stk-lg" aria-hidden="true"><span><i class="w"></i>지금 보유</span><span><i class="o"></i>나가 있음</span><span><i class="g"></i>사라짐</span></p>`}
    </section>
+   ${LH.cal}
+   ${LOGH}</div>
    <aside class="stk-side">
     <section class="stk-card" aria-labelledby="stkQt"><h2 id="stkQt">빠른 기록</h2>
      <div class="stk-quick">${['나감', '회수', '소모', '분실'].map(t => `<button type="button" data-qt="${t}" style="--c:${STK_T[t].c}"><span>${stkIc(t)}</span><b>${t}</b><small>${STK_T[t].d}</small></button>`).join('')}</div></section>
     <section class="stk-card" aria-labelledby="stkOt"><h2 id="stkOt">밖에 나가 있는 곳<span class="stk-n num">${PL.length}곳</span></h2>
      <ul class="stk-pl">${PL.map(([w, p]) => { const lt = p.due && p.due < ymd(today); return `<li class="${lt ? 'late' : ''}"><p class="stk-plh"><span>${esc(w)}</span>${p.due ? `<em>${lt ? '회수 늦음 · ' : '회수 '}${esc(fmtDate(p.due))}</em>` : '<em class="no">회수 없음</em>'}</p>${p.items.map(y => `<p class="stk-pli"><b>${esc(y.x.name)}</b><span class="num">${stkNum(y.n)}<small>${esc(y.x.unit)}</small></span></p>`).join('')}</li>`; }).join('') || '<li class="stk-em">밖에 나가 있는 교구가 없어요</li>'}</ul></section>
+   ${LH.side}
    </aside>
   </div>
-  <div class="stk-calw">${stkLoanHTML(stkLoans().filter(l => stkPjOk(l.x.pj)))}</div>
-  <section class="stk-card stk-log" aria-labelledby="stkGt"><h2 id="stkGt">최근 기록</h2>
-   <ol>${log.map(m => { const x = stkItem(m.item), t = STK_T[m.type] || {}; return `<li style="--c:${t.c}"><span class="stk-lic">${stkIc(m.type)}</span><span class="stk-lt">${esc(stkLb(m.type))}</span><b>${esc(x.name || '')}</b><span class="num stk-lq">${t.s === '±' ? (m.qty > 0 ? '+' : '') : t.s}${stkNum(Math.abs(m.qty))}${esc(x.unit || '')}</span><span class="stk-lw">${esc(m.where || '창고')}</span><span class="stk-lb">${esc(m.by || '')}</span><time>${esc(fmtDate(m.date))}</time></li>`; }).join('') || '<li class="stk-em">아직 기록이 없어요</li>'}</ol></section>
  </div>`;
  /* 고른 사업단 표시가 옆으로 미끄러져 옮겨 감: 누르기 전 자리 → 새 자리 */
  const tabs = $('.stk-tabs', el), thumb = $('.stk-thumb', el), at = b => b && { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight, c: getComputedStyle(b).getPropertyValue('--c') };
@@ -6153,7 +6157,8 @@ function stkLoanHTML(loans) {
  const V = STK.calM || (STK.calM = new Date(today.getFullYear(), today.getMonth(), 1)), y = V.getFullYear(), mo = V.getMonth();
  const first = new Date(y, mo, 1), start = addDays(first, -first.getDay()), days = Array.from({ length: 42 }, (_, i) => addDays(start, i)), t = ymd(today);
  const on = d => loans.filter(l => l.start <= d && d <= (l.due || l.start));
- const mine = loans.filter(l => l.m.by === stkMe()), lateAll = stkLateAll();
+ const byDue = (a, b) => (a.due || '9999').localeCompare(b.due || '9999');   /* 돌려받을 날이 가까운 순(늦은 것이 맨 위) */
+ const mine = loans.filter(l => l.m.by === stkMe()).sort(byDue), lateAll = stkLateAll().sort(byDue);
  /* 칸에는 숫자만(이날 나감 · 이날 반납일), 많이 쌓여도 칸 크기가 그대로. 날짜를 누르면 아래에 그날 목록 */
  const sel = STK.calD || t, maxOn = Math.max(1, ...days.map(dt => on(ymd(dt)).length));
  const cell = dt => { const d = ymd(dt), st = loans.filter(l => l.start === d).length, du = loans.filter(l => l.due === d), late = du.some(l => l.late), n = on(d).length;
