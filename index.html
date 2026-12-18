@@ -47,7 +47,7 @@ em{font-style:normal;color:var(--em);font-weight:700}
 .nav a:hover{background:var(--card);color:var(--ink)}
 .nav a[aria-current=page]{background:var(--card);color:var(--em);box-shadow:var(--sh);font-weight:700}
 .main{padding:18px clamp(14px,2.4vw,32px) 48px;max-width:1320px;width:100%}
-@media (min-width:1400px){.main{max-width:min(1880px,100%)}.sf-in{max-width:1880px}#bCal .bc-bar{font-size:12.5px;height:22px;line-height:22px}}
+@media (min-width:1400px){.main{max-width:min(1880px,100%)}.sf-in{max-width:1880px}#bCal .bc-bar{font-size:15px}}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;flex:1 1 380px}
 .brand .mlogo{display:none;height:30px;width:auto;flex:none}
@@ -3069,6 +3069,17 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .mg-body{margin:6px 0 0}.mg-from{margin:6px 0 0;font-size:.82em;color:var(--mute)}
 .mg-msgd p{margin:0 0 12px;font-size:16px;line-height:1.65;white-space:pre-line}.mg-msgd small{color:var(--mute)}
 @media (max-width:560px){.bel-p.mg{left:12px;right:12px;top:70px;width:auto;height:calc(100dvh - 90px)}.mg-rs{display:none}}
+
+/* 달력 글씨 크게 */
+#bCal .bc-hd strong{font-size:25px}
+#bCal .bc-wh span{padding:13px 0;font-size:15px}
+#bCal .bc-c{padding:8px 8px 0}
+#bCal .bc-c b{width:34px;height:34px;font-size:17px;font-weight:700}
+#bCal .bc-pd{font-size:12.5px;padding:3px 8px}
+#bCal .bc-bar{height:27px;line-height:27px;padding:0 9px;font-size:14.5px;font-weight:700}
+#bCal .bc-nwb{font-size:12.5px;line-height:19px;padding:0 8px;vertical-align:1px}
+#bCal .bc-more{font-size:13.5px}
+@media (max-width:560px){#bCal .bc-bar{font-size:12px;padding:0 4px}#bCal .bc-c b{width:28px;height:28px;font-size:15px}#bCal .bc-wh span{font-size:12.5px}}
 .stk-unit{display:grid;gap:8px}.stk-uc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stk-uc button{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:var(--mute);cursor:pointer;transition:transform .16s var(--ease-out)}
 .stk-uc [aria-checked=true]{border-color:var(--pri);background:#FDF0F1;color:var(--prid)}.stk-uc button:active{transform:scale(.95)}.stk-uc button:focus-visible{outline:2px solid var(--pri)}
@@ -3771,7 +3782,7 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
  const chip=d=>{ const dd=dday(d); return dd===0?'오늘':dd>0?'D-'+dd:fmtDate(d); };
  /* 막대 색: 사업단 색(센터 공통은 회색). 옅게 칠하고 왼쪽에 진한 선 */
  const colOf=s=>{ const p=pjOfSched(s); return p&&p.c?p.c:'#8A93A6'; };
- const BT=36, LH=24, MAXL=4;
+ const BT=46, LH=31, MAXL=4;   /* 날짜 줄 높이 · 일정 막대 한 줄 높이(글씨 키움) */
  /* 달마다 계절 색: [이름, 진한 색, 옅은 바탕, 글자색]. 달 제목 · 요일 줄 · 오늘 동그라미에만 씀(막대는 사업단 색) */
  const SEASON=[['겨울 눈','#4A78C8','#E4ECFA','#1E3F7A'],['겨울 끝','#6B8FD6','#E8EEFB','#2A4380'],['새싹','#6DB04A','#EAF5E2','#2E5C1A'],['벚꽃','#E5739A','#FCE6EE','#7A2443'],['신록','#2FA36B','#E1F4EA','#14573A'],['초여름','#1FA3B8','#DFF4F7','#0E5560'],['바다','#2B86D6','#E0EEFB','#123F6B'],['햇볕','#E99A1F','#FDF0D9','#6E430A'],['초가을','#D9822B','#FBEBDB','#6B3A0E'],['단풍','#D0532C','#FBE3DA','#6B220E'],['낙엽','#9C6B43','#F3E9DF','#4E331C'],['겨울 밤','#2F5F9E','#E3EAF5','#162F52']];
  let SLIDE=0;
@@ -3783,7 +3794,7 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
    const segs=[]; SS.forEach((s,si)=>{ if(s.type==='지출일'&&!(s.end&&s.end>s.date)) return; schedOcc(s,ws,we).forEach(o=>{ const a=o.s<ws?ws:o.s, e=o.e>we?we:o.e; segs.push({s,si,c0:dayDiff(ws,a),c1:dayDiff(ws,e),cl:o.s<ws,cr:o.e>we}); }); });
    segs.sort((p,q)=>p.c0-q.c0||(q.c1-q.c0)-(p.c1-p.c0)); const lanes=[]; segs.forEach(g=>{ let l=0; while((lanes[l]||[]).some(x=>!(g.c1<x.c0||g.c0>x.c1))) l++; (lanes[l] ||= []).push(g); g.l=l; });
    const hid=Array(7).fill(0); segs.forEach(g=>{ if(g.l>=MAXL) for(let c=g.c0;c<=g.c1;c++) hid[c]++; });
-   const nL=Math.max(innerWidth>=1400?3:1,Math.min(MAXL,lanes.length)), more=hid.some(Boolean), H=BT+nL*LH+(more?20:0)+8;
+   const nL=Math.max(innerWidth>=1400?3:1,Math.min(MAXL,lanes.length)), more=hid.some(Boolean), H=BT+nL*LH+(more?26:0)+10;
    let cells=''; for(let d=0;d<7;d++){ const dt=addDays(g0,w*7+d), k=ymd(dt), inM=dt.getMonth()===m, pay=(by[k]||[]).filter(x=>x.s.type==='지출일'&&x.s.kind!=='card'), cardD=(by[k]||[]).filter(x=>x.s.kind==='card');
     cells+=`<button type="button" class="bc-c ${inM?'':'out'} ${k===ymd(today)?'on':''} ${k===BC_SEL?'sel':''} ${d===0?'sun':d===6?'sat':''}" data-day="${k}" aria-label="${dt.getMonth()+1}월 ${dt.getDate()}일${pay.length?' 지출일':''}${cardD.length?' 법인카드 결제일':''}"><span class="bc-dh"><b>${dt.getDate()}</b>${pay.length?'<i class="bc-pd p">지출일</i>':''}${cardD.length?'<i class="bc-pd k">카드</i>':''}</span></button>`; }
    const bars=segs.filter(g=>g.l<MAXL).map(g=>{ const t=g.s.title.replace(/[\[\]{}]/g,''); return `<button type="button" class="bc-bar ${g.cl?'cl':''} ${g.cr?'cr':''} ${g.s.rn?'bc-nw':''}" ${g.s.inv?`data-inv="${esc(g.s.inv)}"`:''} data-si="${g.si}" style="left:calc(${g.c0}/7*100% + 3px);width:calc(${g.c1-g.c0+1}/7*100% - 6px);top:${BT+g.l*LH}px;--c:${colOf(g.s)}" title="${esc(t)}${g.s.rn?` · 새 회신 ${g.s.rn}건`:''}">${g.s.rn?`<b class="bc-nwb">새 회신 ${g.s.rn}</b>`:''}${g.s.type==='마감'?'<em>마감</em>':''}${esc(t)}</button>`; }).join('')
