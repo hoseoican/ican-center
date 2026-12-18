@@ -3813,6 +3813,8 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
  drawAll(); }
 /* 일정 저장: 화면에 먼저 반영하고, 시트 저장은 뒤에서 차례로(줄 번호가 꼬이지 않게 한 줄로 세움). 실패하면 그 건만 되돌림 */
 const SAVEQ={p:Promise.resolve(),n:0,objs:new Set()};
+/* 캘린더 반영은 저장과 따로 보냄(기다리지 않음). 서버는 저장 때 「대기」만 표시해 두고 이 요청이나 1분 예약 작업이 반영함 */
+const calFlushBg=tk=>{ if(!CONFIG.API_URL||!tk) return; try{ fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'calFlush',token:tk})}).catch(()=>{}); }catch(e){} };
 function savePill(st,msg){ let el=$('#svPill'); if(!el){ el=document.createElement('div'); el.id='svPill'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
  clearTimeout(el._t); el.className='sv-pill '+st; el.innerHTML=`<i aria-hidden="true"></i>${esc(msg)}`; el.hidden=false; if(st!=='busy') el._t=setTimeout(()=>{ el.hidden=true; },st==='ok'?1800:5000); }
 async function schedSave(action,item){ if(!canSee()){ landing(true); return null; }
@@ -3836,7 +3838,7 @@ async function schedSave(action,item){ if(!canSee()){ landing(true); return null
   catch(e){ err='시트 서버에 연결하지 못했어요'; }
   delete obj._p; SAVEQ.objs.delete(obj); SAVEQ.n--;
   if(!ok){ undo(); savePill('bad','저장하지 못했어요'); toast(`「${item.title||obj.title||'일정'}」 ${action==='schedDel'?'삭제':'저장'}를 되돌렸어요${err?': '+err:''}`); schedRedraw(); }
-  if(!SAVEQ.n){ if(ok) savePill('ok','저장됨'); loadContent().then(()=>{ if(!SAVEQ.n) schedRedraw(); }); }   // 다 올라가면 조용히 맞춰 봄
+  if(!SAVEQ.n){ if(ok){ savePill('ok','저장됨'); calFlushBg(u.token); } loadContent().then(()=>{ if(!SAVEQ.n) schedRedraw(); }); }   // 다 올라가면 조용히 맞춰 봄
  });
  return {ok:true}; }
 /* 열린 창이 없을 때만 달력을 다시 그림(쓰는 중인 화면을 건드리지 않게) */
