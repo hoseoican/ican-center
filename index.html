@@ -3103,6 +3103,7 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-ol li.req button{background:#FFF7E3;box-shadow:inset 4px 0 0 #E39A0F}.stk-ol li.req .stk-old em{color:#8A5300}
 .stk-ol li.late button{background:#FDECEC;box-shadow:inset 4px 0 0 #C8303D}
 .stk-colL{display:grid;gap:22px;min-width:0}
+.stk-lnm{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.stk-lnm b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stk-lnm small{flex:none;padding:2px 9px;border-radius:8px;background:#F1F2F5;font-size:13.5px;font-weight:700;color:var(--mute);white-space:nowrap}.stk-lnm em{font-style:normal;color:var(--ink);font-weight:800}
 .stk-unit{display:grid;gap:8px}.stk-uc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stk-uc button{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:var(--mute);cursor:pointer;transition:transform .16s var(--ease-out)}
 .stk-uc [aria-checked=true]{border-color:var(--pri);background:#FDF0F1;color:var(--prid)}.stk-uc button:active{transform:scale(.95)}.stk-uc button:focus-visible{outline:2px solid var(--pri)}
@@ -5990,6 +5991,10 @@ async function stkApi(action, item) { try { const j = await apiPost({ action, to
   toast(j && j.error === 'NEED_LOGIN' ? '로그인이 끝났어요. 다시 로그인해 주세요' : j && j.error === '알 수 없는 요청' ? '시트 코드를 새 버전으로 배포해야 교구대장을 쓸 수 있어요' : (j && j.error) || '저장하지 못했어요'); }
  catch (e) { toast('시트 서버에 연결하지 못했어요'); } return null; }
 /* 품목별 수량: wh 창고, out {곳: 수}, gone 사라짐(소모+분실), total 보유(창고+밖) */
+/* 기록 한 줄이 들어간 바로 뒤의 수량(그날까지 · 같은 날은 먼저 적은 것까지) */
+function stkCalcAt(m) { const all = STK.moves, k = all.indexOf(m);
+ STK.moves = all.filter((z, i) => z.item === m.item && (String(z.date) < String(m.date) || (z.date === m.date && i <= k)));
+ try { return stkCalc(m.item); } finally { STK.moves = all; } }
 function stkCalc(id) {
  let wh = 0, gone = 0; const out = {}, due = {};
  STK.moves.filter(m => m.item === id).sort((a, b) => String(a.date).localeCompare(b.date)).forEach(m => {
@@ -6022,7 +6027,7 @@ VIEWS.stock = async el => {
  const log = STK.moves.filter(m => stkPjOk(stkItem(m.item).pj)).sort((a, b) => String(b.date).localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, 8);
  const LH = (h => { const q = h.indexOf('<aside class="stk-loans">'); return { cal: h.slice(0, q), side: h.slice(q) }; })(stkLoanHTML(stkLoans().filter(l => stkPjOk(l.x.pj))));
  const LOGH = `<section class="stk-card stk-log" aria-labelledby="stkGt"><h2 id="stkGt">최근 기록</h2>
-   <ol>${log.map(m => { const x = stkItem(m.item), t = STK_T[m.type] || {}; return `<li style="--c:${t.c}"><span class="stk-lic">${stkIc(m.type)}</span><span class="stk-lt">${esc(stkLb(m.type))}</span><b>${esc(x.name || '')}</b><span class="num stk-lq">${t.s === '±' ? (m.qty > 0 ? '+' : '') : t.s}${stkNum(Math.abs(m.qty))}${esc(x.unit || '')}</span><span class="stk-lw">${esc(m.where || '창고')}</span><span class="stk-lb">${esc(m.by || '')}</span><time>${esc(fmtDate(m.date))}</time></li>`; }).join('') || '<li class="stk-em">아직 기록이 없어요</li>'}</ol></section>`;
+   <ol>${log.map(m => { const x = stkItem(m.item), t = STK_T[m.type] || {}; return `<li style="--c:${t.c}"><span class="stk-lic">${stkIc(m.type)}</span><span class="stk-lt">${esc(stkLb(m.type))}</span><span class="stk-lnm"><b>${esc(x.name || '')}</b>${(c => `<small class="num">보유 <em>${stkNum(c.wh)}</em> · 총 ${stkNum(c.total)}${esc(x.unit || '')}</small>`)(stkCalcAt(m))}</span><span class="num stk-lq">${t.s === '±' ? (m.qty > 0 ? '+' : '') : t.s}${stkNum(Math.abs(m.qty))}${esc(x.unit || '')}</span><span class="stk-lw">${esc(m.where || '창고')}</span><span class="stk-lb">${esc(m.by || '')}</span><time>${esc(fmtDate(m.date))}</time></li>`; }).join('') || '<li class="stk-em">아직 기록이 없어요</li>'}</ol></section>`;
  el.innerHTML = `<div class="stk">
   <header class="stk-h"><div><h1 class="pt">교구대장</h1><p class="stk-sub">교구가 지금 창고에 있는지, 어디에 나가 있는지, 얼마나 사라졌는지</p></div>
    <div class="stk-act"><button type="button" class="btn" id="stkAdd">교구 등록</button><button type="button" class="btn p" id="stkMv">기록하기</button></div></header>
