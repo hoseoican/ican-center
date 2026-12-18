@@ -3036,6 +3036,46 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-wfoot{display:flex;justify-content:flex-end;gap:10px;padding:16px 30px 24px}
 @media (max-width:760px){.stk-wh{padding:20px 60px 18px 20px}.stk-wh b{font-size:24px}.stk-wno{display:none}.stk-wb{padding:20px 20px 6px}.stk-stamp{display:none}.stk-wm{max-width:none}
  .stk-wl li{grid-template-columns:1fr auto;gap:10px}.stk-wd{grid-column:1}.stk-wlate{grid-column:2;justify-self:end}.stk-wa{grid-column:1/-1}.stk-wa .btn{flex:1}.stk-wfoot{padding:14px 20px 20px}}
+.mg-hd{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid #EEEBE4;background:rgba(251,250,247,.92)}
+.mg-hd b{display:block;font-size:16px;font-weight:900;letter-spacing:-.01em}
+.mg-hd small{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--mute)}.mg-hd small i{width:7px;height:7px;border-radius:50%;background:#2E9E62;box-shadow:0 0 0 3px var(--goodT)}
+.mg-x{width:36px;height:36px;border-radius:12px;border:1px solid #EAE6DD;background:#fff;display:grid;place-items:center}.mg-x svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.mg-av{flex:none;width:30px;height:30px;border-radius:50%;background:#EAF6F8;display:grid;place-items:center;overflow:hidden}.mg-av svg{width:28px;height:28px}
+.mg-av.big{width:42px;height:42px}.mg-av.big svg{width:40px;height:40px}
+.mg-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 10px;display:flex;flex-direction:column;gap:10px}
+.mg-row{display:flex;align-items:flex-end;gap:8px;max-width:100%}
+.mg-row.me{justify-content:flex-end}
+.mg-b{max-width:84%;padding:11px 14px;border-radius:20px 20px 20px 6px;background:#EFEDE8;color:var(--ink);font-size:14.5px;line-height:1.55;word-break:keep-all}
+.mg-b b{font-weight:800}
+.mg-b.me{border-radius:20px 20px 6px 20px;background:#E6DFD2;color:#3C342A;font-weight:600}
+.mg-b.warn{background:#FCEFE2}
+.mg-b.ty{display:flex;gap:5px;padding:14px 16px}.mg-b.ty i{width:7px;height:7px;border-radius:50%;background:#9C978C}
+.mg-ls{list-style:none;margin:8px 0 2px;padding:8px 10px;border-radius:14px;background:#fff;display:grid;gap:6px}
+.mg-ls li{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline;padding-left:10px;position:relative;font-size:13.5px}
+.mg-ls li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--c)}
+.mg-ls span{font-size:13.5px;color:var(--mute);font-weight:700}.mg-ls b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-ls small{grid-column:2;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bel-p.mg{width:min(720px,calc(100vw - 24px));height:min(92vh,1000px)}.bel-p.mg .mg-hd{padding:18px 18px 16px 20px}.bel-p.mg .mg-hd b{font-size:22px}.bel-p.mg .mg-hd small{font-size:15.5px}.bel-p.mg .mg-av.big{transform:scale(1.25);transform-origin:left center;margin-right:8px}
+.bel-p.mg .mg-b{font-size:18.5px;line-height:1.6;padding:15px 20px;max-width:90%}.bel-p.mg .mg-ls li,.bel-p.mg .mg-ls span{font-size:16.5px}.bel-p.mg .mg-ls small{font-size:15px}.bel-p.mg .mg-ls{padding:10px 14px;gap:8px}
+.bel-p.mg .mg-act{font-size:16px}.bel-p.mg .mg-qr{flex-wrap:wrap;overflow:visible;padding:14px 18px 18px;gap:8px}.bel-p.mg .mg-qr button{height:46px;padding:0 20px;font-size:16px}
+.mg-more{margin:4px 0 0;font-size:13.5px;color:var(--mute)}
+.mg-acts{margin-top:8px}
+.mg-act{display:flex;justify-content:center;padding:9px 12px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 1px 2px rgba(21,32,43,.06)}
+.mg-act:hover{background:#F6F4EF}.mg-act:active{transform:scale(.97)}
+.mg-qr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 14px 14px;border-top:1px solid #EEEBE4}
+.mg-qr::-webkit-scrollbar{display:none}
+.mg-qr button{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1px solid #E3DED3;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink);transition:background .2s}
+.mg-qr button:hover{background:#F3F0EA}.mg-qr button:active{transform:scale(.96)}
+
+.bel-p.mg{display:flex;flex-direction:column;padding:0;overflow:hidden;width:min(640px,calc(100vw - 24px));height:min(86vh,900px);max-height:none;background:#FBFAF7;border-radius:26px}
+.bel-p.mg[hidden]{display:none}
+.mg-hd .sp{flex:1}.mg-hd small i{width:8px;height:8px;border-radius:50%;background:#2E9E62}
+.mg-ls li[data-nt]{cursor:pointer;border-radius:10px}.mg-ls li[data-nt]:hover{background:rgba(142,27,58,.06)}.mg-ls li[data-nt]:focus-visible{outline:2px solid var(--pri)}
+.mg-act{width:100%;border:1px solid #EAE6DD;background:#fff;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.mg-imp{display:inline-block;padding:1px 8px;border-radius:6px;background:#C8303D;color:#fff;font-size:.8em;font-weight:800;vertical-align:1px}
+.mg-body{margin:6px 0 0}.mg-from{margin:6px 0 0;font-size:.82em;color:var(--mute)}
+.mg-msgd p{margin:0 0 12px;font-size:16px;line-height:1.65;white-space:pre-line}.mg-msgd small{color:var(--mute)}
+@media (max-width:560px){.bel-p.mg{position:fixed;left:12px;right:12px;top:70px;width:auto;height:calc(100dvh - 90px)}}
 .stk-unit{display:grid;gap:8px}.stk-uc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stk-uc button{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:var(--mute);cursor:pointer;transition:transform .16s var(--ease-out)}
 .stk-uc [aria-checked=true]{border-color:var(--pri);background:#FDF0F1;color:var(--prid)}.stk-uc button:active{transform:scale(.95)}.stk-uc button:focus-visible{outline:2px solid var(--pri)}
@@ -6994,16 +7034,76 @@ async function bellRefresh(){ const b=$('#ntBtn'); if(!b) return; if(!canSee()||
  L.sort((x,y)=>(y.kind==='msg'&&y.important)-(x.kind==='msg'&&x.important)||String(y.at).localeCompare(String(x.at)));
  NT.list=L; const n=L.filter(a=>!NT.read.has(a.id)).length; const c=$('#ntCnt'); c.textContent=n>99?'99+':n; c.hidden=!n; b.classList.toggle('has',!!n); b.setAttribute('aria-label',`알림 ${n}개 안 읽음`);
  if(n&&!NT.rung){ NT.rung=1; b.querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(16deg)'},{transform:'rotate(-13deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(0)'}],{duration:900,easing:'ease-out',delay:600}); }
- if(!$('#ntPanel').hidden) ntDraw(); }
+ }
 const NT_IC={late:['#E9792A','i-warn'],due:['#C8303D','i-cal'],over:['#C8303D','i-won'],msg:['#2C7BD0','i-bell']};
-function ntDraw(){ const P=$('#ntPanel'), L=NT.list, pj=projects();
- P.innerHTML=`<div class="bel-h"><b>알림</b>${L.some(a=>!NT.read.has(a.id))?'<button type="button" class="more" id="ntAll">모두 읽음</button>':''}${isAll()?'<button type="button" class="btn p sm" id="ntSend"><svg class="i"><use href="#i-pen"/></svg>메시지 보내기</button>':''}</div>
-  <ul class="bel-l">${L.map((a,k)=>{ const [c,ic]=NT_IC[a.kind]||NT_IC.msg, p=pj[a.pj]||{}; return `<li class="${NT.read.has(a.id)?'':'new'} ${a.important?'imp':''}"><button type="button" data-nt="${k}" style="--c:${c}"><span class="bel-ic"><svg class="i"><use href="#${ic}"/></svg></span><span class="bel-t"><b>${a.important?'<em>중요</em>':''}${esc(a.title)}</b><small>${a.kind==='msg'?`${esc(a.from||'')} → ${esc(a.to==='전체'?'모든 사업단':pjShort(a.to))} · `:''}${esc(String(a.at||'').slice(5,16).replace('-','.'))}</small><span class="bel-b">${esc(a.body||'')}</span></span></button></li>`; }).join('')||`<li class="bel-e"><img src="${CHR[3]}" alt="" width="70" height="89"><p>새 알림이 없어요</p></li>`}</ul>`;
- P.querySelectorAll('[data-nt]').forEach(b=>b.onclick=async()=>{ const a=L[+b.dataset.nt]; NT.read.add(a.id); ntSaveRead(); const li=b.parentNode; li.classList.remove('new'); li.classList.toggle('open'); bellRefresh();
-  if(a.kind!=='msg'&&!li.classList.contains('open')) return; if(a.kind!=='msg'){ P.hidden=true; $('#ntBtn').setAttribute('aria-expanded','false'); if(a.pj!=null&&a.pj!==pjCur().i){ const ok=await switchPj(a.pj); if(!ok) return; } go('budget'); } });
- const ra=$('#ntAll',P); if(ra) ra.onclick=()=>{ L.forEach(a=>NT.read.add(a.id)); ntSaveRead(); bellRefresh(); ntDraw(); };
- const sd=$('#ntSend',P); if(sd) sd.onclick=()=>{ P.hidden=true; msgDialog(); };
- P.querySelectorAll('.bel-l li').forEach((x,k)=>k<10&&springIn(x,k)); }
+const MG_AV=`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mgC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ED3DE"/><stop offset=".55" stop-color="#B7E8EE"/><stop offset="1" stop-color="#6CC6D3"/></linearGradient></defs>
+ <ellipse cx="32" cy="58" rx="16" ry="3" fill="rgba(21,32,43,.10)"/><rect x="14" y="10" width="36" height="46" rx="9" fill="url(#mgC)"/><ellipse cx="32" cy="11" rx="18" ry="5" fill="#E3F6F8"/><ellipse cx="32" cy="11" rx="13" ry="3" fill="#BFE6EC"/>
+ <rect x="14" y="40" width="36" height="7" fill="#D6F06A" opacity=".9"/><circle cx="25.5" cy="28" r="2.6" fill="#24424B"/><circle cx="38.5" cy="28" r="2.6" fill="#24424B"/><circle cx="26.3" cy="27.2" r=".8" fill="#fff"/><circle cx="39.3" cy="27.2" r=".8" fill="#fff"/>
+ <ellipse cx="21" cy="33" rx="3" ry="1.8" fill="#F7A9A0" opacity=".65"/><ellipse cx="43" cy="33" rx="3" ry="1.8" fill="#F7A9A0" opacity=".65"/><path d="M28.5 33 Q32 36 35.5 33" fill="none" stroke="#24424B" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+/* ── 캔이 매니저: 알림 종을 누르면 오늘 챙길 것(메시지 · 일정 · 예산 알림 · 교구)을 대화로 알려 줌 ── */
+const MG_WD=['일','월','화','수','목','금','토'];
+function mgGreet(){ const h=new Date().getHours(); return h<11?'좋은 아침이에요':h<14?'점심은 챙겨 드셨어요?':h<18?'오후도 힘내요':'오늘 하루 수고 많으셨어요'; }
+const mgList=L=>`<ul class="mg-ls">${L.map(x=>`<li style="--c:${x.c||'#8E1B3A'}"${x.nt!=null?` data-nt="${x.nt}" tabindex="0" role="button"`:''}><span class="num">${esc(x.tm||'')}</span><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</li>`).join('')}</ul>`;
+const mgBtn=(k,l)=>`<button type="button" class="mg-act" data-ma="${k}">${l}</button>`;
+const mgMore=(L,n)=>L.length>n?`<p class="mg-more">외 ${L.length-n}건</p>`:'';
+const mgDay=k=>`${+k.slice(5,7)}.${+k.slice(8,10)} ${MG_WD[new Date(k+'T00:00:00').getDay()]}`;
+/* 앞으로 days일 일정(센터 일정 · 사업 일정 · 지출일) */
+function mgSched(days){ const from=ymd(today), to=ymd(addDays(today,days-1)), out=[];
+ [...(D.schedule||[]).filter(s=>s.type!=='지출일'),...paySched(),...extSched()].filter(s=>s&&s.date&&!(s.pj&&(pjOfSched(s)||{}).go==='locked')).forEach(s=>schedOcc(s,from,to).forEach(o=>{ const k=o.s<from?from:o.s, P=pjOfSched(s);
+  out.push({k,tm:mgDay(k),c:s.type==='마감'?'#C8303D':s.type==='지출일'||s.kind==='지출일'?'#2E9E62':(P&&P.c)||'#8E1B3A',t:String(s.title||s.type||''),s:[P?(P.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(P.name):'',s.t1?s.t1+(s.t2?'~'+s.t2:''):'',s.place||''].filter(Boolean).join(' · ')}); }));
+ const seen=new Set(); return out.filter(x=>{ const id=x.k+x.t+x.s; if(seen.has(id)) return false; seen.add(id); return true; }).sort((a,b)=>a.k.localeCompare(b.k)); }
+const mgStkOk=()=>canSee()&&!isProf();
+async function mgScript(){ const me=stkMe()||'', L=NT.list, out=[], ds=ymd(today);
+ out.push({h:`${me?esc(me)+'님, ':''}${mgGreet()}! 오늘은 ${today.getMonth()+1}월 ${today.getDate()}일 ${MG_WD[today.getDay()]}요일이에요.`});
+ const msg=L.map((a,k)=>({a,k})).filter(x=>x.a.kind==='msg'), imp=msg.filter(x=>x.a.important), etc=msg.filter(x=>!x.a.important);
+ imp.forEach(({a})=>out.push({h:`<span class="mg-imp">중요</span> <b>${esc(a.title)}</b>${a.body?`<p class="mg-body">${esc(a.body)}</p>`:''}<p class="mg-from">${esc(a.from||'')} · ${esc(String(a.at||'').slice(5,16).replace('-','.'))}</p>`,warn:1}));
+ const S=mgSched(7), td=S.filter(x=>x.k===ds);
+ if(td.length) out.push({h:`오늘 일정이 <b>${td.length}건</b> 있어요.`+mgList(td.slice(0,6))+mgMore(td,6),a:mgBtn('cal','일정 보기'),warn:td.some(x=>x.c==='#C8303D')});
+ else out.push({h:'오늘은 잡힌 일정이 없어요.'});
+ const wk=S.filter(x=>x.k>ds); if(wk.length) out.push({h:`이번 주 남은 일정은 <b>${wk.length}건</b>이에요.`+mgList(wk.slice(0,6))+mgMore(wk,6),a:mgBtn('cal','달력 보기')});
+ const B=L.map((a,k)=>({a,k})).filter(x=>x.a.kind!=='msg');
+ if(B.length) out.push({h:`예산에서 챙길 일이 <b>${B.length}건</b> 있어요. 눌러 보면 그 사업 예산으로 가요.`+mgList(B.slice(0,5).map(({a,k})=>({nt:k,c:(NT_IC[a.kind]||NT_IC.msg)[0],tm:{late:'늦음',due:'마감',over:'초과'}[a.kind]||'',t:a.title,s:a.body}))),warn:1});
+ if(etc.length) out.push({h:`사업단 메시지가 <b>${etc.length}건</b> 있어요.`+mgList(etc.slice(0,4).map(({a,k})=>({nt:k,c:'#2C7BD0',tm:String(a.at||'').slice(5,10).replace('-','.'),t:a.title,s:a.from||''})))});
+ if(mgStkOk()){ try{ await stkLoad(); }catch(e){}
+  if(STK.moves){ const late=stkMyLate(), all=stkLoans(), wait=all.filter(l=>l.req), mine=all.filter(l=>l.m.by===stkMe()&&!l.late&&!l.req), soon=mine.filter(l=>l.due&&l.due<=ymd(addDays(today,3)));
+   if(late.length) out.push({h:`돌려받을 날이 지난 교구가 <b>${late.length}건</b> 있어요. 반납했다면 반납 신청을 해 주세요.`+mgList(late.map(l=>({c:'#B4372F',tm:`${stkLateDays(l)}일 늦음`,t:`${l.x.name} ${stkNum(l.rem)}${l.x.unit}`,s:l.m.where}))),a:mgBtn('late','반납 지연 경고장'),warn:1});
+   if(soon.length) out.push({h:`곧 돌려받을 날이 오는 교구가 <b>${soon.length}건</b> 있어요.`+mgList(soon.map(l=>({c:'#2F6FCF',tm:stkDday(l.due),t:`${l.x.name} ${stkNum(l.rem)}${l.x.unit}`,s:l.m.where}))),a:mgBtn('stock','교구대장')});
+   if(wait.length) out.push({h:`확인을 기다리는 반납 · 연장 신청이 <b>${wait.length}건</b> 있어요.`+mgList(wait.slice(0,4).map(l=>({c:'#8E1B3A',tm:l.req.t,t:`${l.x.name} ${l.req.t==='반납'?stkNum(l.req.qty||l.rem)+l.x.unit:'→ '+fmtDate(l.req.due)}`,s:`${l.req.by||''} · ${l.m.where}`})))+mgMore(wait,4),a:mgBtn('stock','교구대장에서 확인')}); } }
+ if(out.length<4) out.push({h:'오늘은 급한 일이 없어요. 여유 있는 하루네요.'});
+ out.push({h:'더 궁금한 게 있으면 아래에서 골라 주세요.'});
+ return out; }
+const mgQ=()=>[['week','이번 주 일정'],['month','이번 달 일정'],['bud','예산 알림'],...(mgStkOk()?[['stk','교구 현황']]:[]),...(isAll()?[['send','메시지 보내기']]:[])];
+function mgReply(k){
+ if(k==='week'||k==='month'){ const n=k==='week'?7:30, S=mgSched(n); return S.length?{h:`앞으로 ${n}일 일정은 <b>${S.length}건</b>이에요.`+mgList(S.slice(0,10))+mgMore(S,10),a:mgBtn('cal','달력 보기')}:{h:`앞으로 ${n}일 동안 잡힌 일정이 없어요.`}; }
+ if(k==='bud'){ const B=NT.list.map((a,i)=>({a,i})).filter(x=>x.a.kind!=='msg'); return B.length?{h:`예산 알림은 <b>${B.length}건</b>이에요.`+mgList(B.map(({a,i})=>({nt:i,c:(NT_IC[a.kind]||NT_IC.msg)[0],tm:{late:'늦음',due:'마감',over:'초과'}[a.kind]||'',t:a.title,s:a.body}))),a:mgBtn('budget','예산 현황')}:{h:'지금은 예산 알림이 없어요. 목표대로 잘 쓰고 있어요.'}; }
+ if(k==='stk'){ if(!STK.items) return {h:'교구 정보를 불러오지 못했어요.'}; const I=STK.items, C=I.map(x=>stkCalc(x.id)), sum=f=>C.reduce((s,c)=>s+c[f],0), L=stkLoans();
+  return {h:`교구는 모두 <b>${I.length}종</b>이에요. 지금 보유 <b>${stkNum(sum('wh'))}</b>, 밖에 나가 있음 <b>${stkNum(sum('outN'))}</b>이고, 늦은 대여가 <b>${L.filter(l=>l.late&&!l.req).length}건</b>, 확인 기다림이 <b>${L.filter(l=>l.req).length}건</b>이에요.`,a:mgBtn('stock','교구대장')}; }
+ return null; }
+function ntDraw(){ const P=$('#ntPanel'), b=$('#ntBtn');
+ P.classList.add('mg'); P.setAttribute('aria-label','캔이 매니저');
+ P.innerHTML=`<div class="mg-hd"><span class="mg-av big">${MG_AV}</span><div><b>캔이 매니저</b><small id="mgSt"><i></i>오늘 일을 살펴보는 중</small></div><span class="sp"></span><button type="button" class="mg-x" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="mg-log" id="mgLog" role="log" aria-live="polite"></div>
+  <div class="mg-qr" id="mgQr">${mgQ().map(([k,l])=>`<button type="button" data-q="${k}">${l}</button>`).join('')}</div>`;
+ const log=$('#mgLog',P), st=$('#mgSt',P), close=()=>{ P.hidden=true; b.setAttribute('aria-expanded','false'); };
+ let seq=Promise.resolve(), fast=false; try{ fast=sessionStorage.getItem('ican-mg-day')===ymd(today); sessionStorage.setItem('ican-mg-day',ymd(today)); }catch(e){}
+ const act=async k=>{ if(k==='cal'){ close(); go('home'); setTimeout(()=>{ const c=$('#bCal'); c&&c.scrollIntoView({behavior:'smooth',block:'start'}); },500); }
+  else if(k==='budget'){ close(); go('budget'); } else if(k==='stock'){ close(); go('stock'); }
+  else if(k==='late'){ close(); const L=stkMyLate(); if(L.length) stkNotice(L); } };
+ const openNt=async i=>{ const a=NT.list[i]; if(!a) return; close(); if(a.kind==='msg'){ labDlg(a.title,`<div class="mg-msgd"><p>${esc(a.body||'')}</p><small>${esc(a.from||'')} → ${esc(a.to==='전체'?'모든 사업단':pjShort(a.to||''))} · ${esc(String(a.at||'').slice(0,16))}</small></div>`); return; }
+  if(a.pj!=null&&a.pj!==pjCur().i){ const ok=await switchPj(a.pj); if(!ok) return; } go('budget'); };
+ const bubble=(m,who)=>{ const r=document.createElement('div'); r.className=`mg-row ${who}`; r.innerHTML=who==='me'?`<div class="mg-b me">${esc(m)}</div>`:`<span class="mg-av">${MG_AV}</span><div class="mg-b ${m.warn?'warn':''}">${m.h}${m.a?`<div class="mg-acts">${m.a}</div>`:''}</div>`;
+  log.appendChild(r); r.animate([{opacity:0,transform:'translateY(10px) scale(.94)',transformOrigin:who==='me'?'100% 100%':'0 100%'},{opacity:1,transform:'none',transformOrigin:who==='me'?'100% 100%':'0 100%'}],{...spring(300,19)});
+  r.querySelectorAll('[data-ma]').forEach(x=>x.onclick=()=>act(x.dataset.ma));
+  r.querySelectorAll('[data-nt]').forEach(x=>{ x.onclick=()=>openNt(+x.dataset.nt); x.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openNt(+x.dataset.nt); } }; });
+  log.scrollTo({top:log.scrollHeight,behavior:'smooth'}); return r; };
+ const typing=()=>{ const r=document.createElement('div'); r.className='mg-row bot'; r.innerHTML=`<span class="mg-av">${MG_AV}</span><div class="mg-b ty" aria-label="입력 중"><i></i><i></i><i></i></div>`; log.appendChild(r);
+  r.querySelectorAll('.ty i').forEach((d,i)=>d.animate([{transform:'translateY(0)',opacity:.4},{transform:'translateY(-4px)',opacity:1},{transform:'translateY(0)',opacity:.4}],{duration:900,iterations:Infinity,delay:i*150,easing:'ease-in-out'}));
+  log.scrollTo({top:log.scrollHeight,behavior:'smooth'}); return r; };
+ const say=(m,wait)=>{ seq=seq.then(()=>new Promise(res=>{ if(!P.isConnected||P.hidden) return res(); if(fast){ bubble(m,'bot'); return res(); } const t=typing(); setTimeout(()=>{ t.remove(); bubble(m,'bot'); setTimeout(res,140); },wait||520); })); return seq; };
+ const t0=typing(); mgScript().then(M=>{ t0.remove(); M.forEach((m,i)=>say(m,i?520+Math.min(400,(m.h.length||0)*1.2):300)); seq.then(()=>{ if(st) st.innerHTML='<i></i>대화 중'; fast=false; }); });
+ P.querySelectorAll('#mgQr [data-q]').forEach(q=>q.onclick=()=>{ const k=q.dataset.q; if(k==='send'){ close(); msgDialog(); return; } bubble(q.textContent,'me'); const m=mgReply(k); if(m) say(m,600); });
+ $('.mg-x',P).onclick=()=>{ close(); b.focus(); };
+ NT.list.forEach(a=>NT.read.add(a.id)); ntSaveRead(); setTimeout(bellRefresh,300); }
 function bellMount(){ if($('#ntBtn')) return; const top=$('.top'); const w=document.createElement('div'); w.className='bel'; w.innerHTML=`<button type="button" class="bel-btn" id="ntBtn" aria-label="알림" aria-expanded="false" aria-haspopup="true" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#gbell"/></svg><span class="bel-n" id="ntCnt" hidden>0</span></button><div class="bel-p" id="ntPanel" role="dialog" aria-label="알림" hidden></div>`;
  const ab=$('#authBox'); top.insertBefore(w,ab||$('#mode')||null);
  const b=$('#ntBtn'), P=$('#ntPanel'); b.onclick=e=>{ e.stopPropagation(); const op=P.hidden; P.hidden=!op; b.setAttribute('aria-expanded',String(op)); if(op){ ntDraw(); P.animate([{opacity:0,transform:'translateY(-8px) scale(.97)'},{opacity:1,transform:'none'}],{...spring(320,24)}); } };
