@@ -3519,7 +3519,8 @@ const myPjs=()=>((AUTH.u||{}).pjs)||[];
 const myAll=()=>!myPjs().length;
 function isAll(){ return canSee()&&myPjs().length!==1; }
 /* 교수 계정(연구원 탭 직위에 「교수」): 예산 · 운영 · 직원 요청 메뉴는 아예 보이지 않고(주소로 들어오면 안내), 홈의 예산 카드 · 공지 · 직원 요청도 보이지 않음 */
-const isProf=()=>canSee()&&/교수/.test((AUTH.u||{}).role||'');
+/* 교수 계정: 직위에 「교수」가 있으면 잠금. 다만 센터장은 교수여도 연구원처럼 다 봄 */
+const isProf=()=>canSee()&&/교수/.test((AUTH.u||{}).role||'')&&!/센터장/.test((AUTH.u||{}).role||'');
 const PROF_LOCK=new Set(['budget','spend','close','vouch','ipay','kit','report','ops','overview','past','reqs','stock']);
 const profLocked=id=>isProf()&&PROF_LOCK.has(id);
 function profGate(el,R){ el.innerHTML=`<div class="pf-gate"><span class="pf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h1>교수님 계정에서는 볼 수 없는 메뉴예요</h1><p>${esc(R.label||'이 메뉴')} 같은 예산 · 운영 현황은 센터 연구원만 볼 수 있어요. 필요하시면 센터 담당자에게 문의해 주세요.</p><button type="button" class="btn p" data-home>홈으로</button></div>`; el.querySelector('[data-home]').onclick=()=>go('home'); }
@@ -3828,7 +3829,7 @@ const pdLab=d=>d>=32?'말일':d+'일';
 function paySched(){ const C=payCfgC(), out=[]; Object.entries(C).forEach(([k,v])=>{ if(!v) return; const pj=k==='공통'?'':k, dd=d=>`2020-01-${String(Math.min(d,31)).padStart(2,'0')}`;
   (v.days||[]).forEach(d=>out.push({type:'지출일',rep:'매월',date:dd(d),title:'지출일',pj,cfg:true}));
   if(v.card) out.push({type:'지출일',kind:'card',rep:'매월',date:dd(v.card),title:'법인카드 결제',pj,cfg:true}); }); return out; }
-function payDialog(){ if(!canSee()){ landing(true); return; } const P=projects().filter(p=>p.go==='here'); let C=payCfgC(), key='공통';
+function payDialog(){ if(!canSee()){ landing(true); return; } if(isProf()) return; const P=projects().filter(p=>p.go==='here'); let C=payCfgC(), key='공통';
  const {md,close}=labDlg('지출일 설정',`<div class="pdl">
   <p class="lkd-n">여기서 정한 날은 현황 센터 달력과 연결된 사업단 사이트(운영센터 등)에 똑같이 들어가요. 사업단에서는 고칠 수 없고 받아서 써요.</p>
   <label class="pdl-pj">적용할 곳<select id="pdP"><option value="공통">센터 공통 (모든 사업단)</option>${P.map(p=>`<option value="${esc(p.name)}">${esc((p.name.match(/\(([^)]+)\)\s*$/)||[])[1]||pjShort(p.name))}만 따로</option>`).join('')}</select></label>
@@ -3919,6 +3920,8 @@ function initBigCal(){ const box=$('#bCal'); if(!box) return; BC_VIEW=BC_VIEW||n
  const bp=$('#bcPay',box); if(canSee()&&!myAll()) bp.style.display='none'; else bp.onclick=payDialog;
  $('#bcMail',box).onclick=()=>inviteDialog(BC_PJ);
  $('#bcGc',box).onclick=gcalDialog;
+ /* 교수 계정: 구글 캘린더 · 지출일 설정 · 일정 보내기는 안 보이고 쓰지도 못함(서버에서도 막음) */
+ if(isProf()) ['#bcGc','#bcPay','#bcMail'].forEach(q=>{ const b=$(q,box); if(b){ b.style.display='none'; b.onclick=null; } });
  $('#bcAdd',box).onclick=()=>schedDialog({date:BC_SEL||ymd(today),pj:BC_PJ&&BC_PJ!=='-'?BC_PJ:''});
  drawAll(); }
 /* 일정 저장: 화면에 먼저 반영하고, 시트 저장은 뒤에서 차례로(줄 번호가 꼬이지 않게 한 줄로 세움). 실패하면 그 건만 되돌림 */
@@ -4029,7 +4032,7 @@ const PICK_HTML=`<div class="rpk"><div class="pk-h"><input class="pk-q" type="se
  <div class="pk-f" role="group" aria-label="사업으로 걸러 보기" hidden></div><div class="pk-l"><p class="pk-e">명단을 불러오는 중…</p></div>
  <div class="sm-ex"><input class="sm-ei" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="명단에 없는 주소를 적고 Enter… (여러 개는 쉼표로)" aria-label="메일 주소 더하기"></div></div>`;
 /* ── 구글 캘린더: 일정을 「센터 공통」 + 사업단별 구글 캘린더로 보냄(한쪽 방향). 공유는 시트 「연구원」 탭(이메일 · 사업)대로 「공유 맞추기」 ── */
-function gcalDialog(){ if(!canSee()){ landing(true); return; }
+function gcalDialog(){ if(!canSee()){ landing(true); return; } if(isProf()) return;
  const adm=myAll();
  const {md}=labDlg('구글 캘린더',`<div class="gc">
   <div class="gc-st" id="gcS" aria-live="polite"><span class="gc-dot"></span><div><b>연결 상태를 확인하는 중…</b></div></div>
@@ -4088,7 +4091,7 @@ const BigPick=(()=>{ let el=null, inp=null, view=null;
  document.addEventListener('click',e=>{ const t=e.target; if(t&&t.tagName==='INPUT'&&(t.type==='date'||t.type==='time')&&!t.disabled&&!t.readOnly){ e.preventDefault(); open(t); } });
  document.addEventListener('keydown',e=>{ const t=e.target; if(t&&t.tagName==='INPUT'&&(t.type==='date'||t.type==='time')&&(e.key==='Enter'||(e.altKey&&e.key==='ArrowDown'))){ e.preventDefault(); open(t); } });
  return {open,close}; })();
-function inviteDialog(tab){ if(!canSee()){ landing(true); return; }
+function inviteDialog(tab){ if(!canSee()){ landing(true); return; } if(isProf()) return;
  const P=projects().filter(p=>p.go==='here'), t0=ymd(today);
  /* 시간: 시 · 분을 따로 골라 모두 같은 모양(14:00~17:00)으로 저장. 끝 시간은 「없음」 가능 */
  const tmSel=(hid,mid,h0,m0,lab,opt,suf)=>`<span class="iv-tp"><select id="${hid}" class="iv-h" aria-label="${lab} 시">${opt?'<option value="">끝 없음</option>':''}${[...Array(17)].map((_,i)=>{ const h=i+6; return `<option value="${h}" ${h===h0?'selected':''}>${h<12?'오전':'오후'} ${h%12||12}시</option>`; }).join('')}</select><select id="${mid}" class="iv-m" aria-label="${lab} 분">${[0,10,20,30,40,50].map(m=>`<option value="${m}" ${m===m0?'selected':''}>${String(m).padStart(2,'0')}분</option>`).join('')}</select><span class="iv-tl">${suf}</span></span>`;
@@ -4238,7 +4241,7 @@ function rsvpPage(t,pv){ const old=$('#rsvp'); if(old) old.remove(); const w=doc
 /* 「새 회신」 깜빡임 끄기: 명단의 「확인」을 눌렀을 때만 */
 function invSeenOff(id){ D.schedule.forEach(x=>{ if(x.inv===id) x.rn=0; }); document.querySelectorAll(`.bc-nw[data-inv="${CSS.escape(id)}"]`).forEach(e=>e.classList.contains('bc-nwb')?e.remove():(e.classList.remove('bc-nw'),e.querySelector('.bc-nwb')&&e.querySelector('.bc-nwb').remove())); }
 const INV_DEMO=()=>({inv:{...RSVP_DEMO.inv,id:'Vdemo'},list:[{name:'최수지',email:'demo1@hoseo.edu',att:'참석',meal:'식사함',ex:{'숙박':'예'},memo:'',at:'12.17 10:21',isNew:true},{name:'강민규',email:'demo2@hoseo.edu',att:'',meal:'',memo:'',at:''},{name:'이슬',email:'demo3@hoseo.edu',att:'불참',meal:'',memo:'다른 출장과 겹쳐요',at:'12.17 15:40'},{name:'박선생',email:'guest@school.kr',att:'참석',meal:'식사 안 함',ex:{'숙박':'아니요'},memo:'10분 정도 늦을 수 있어요',at:'12.18 09:02',isNew:true}]});
-async function invLoad(box,id,grow){ let d;
+async function invLoad(box,id,grow){ if(isProf()){ box.innerHTML=''; return; } let d;
  try{ if(!CONFIG.API_URL||id==='Vdemo') d=INV_DEMO(); else { const j=await apiPost({action:'inviteGet',token:(AUTH.u||{}).token||'',pj:pjCur().p.name,item:{id}},HUB.api||CONFIG.API_URL); if(!j||!j.ok) throw new Error(j&&j.error==='알 수 없는 요청'?'시트 코드를 새 버전으로 배포해야 회신 명단을 볼 수 있어요':'회신 명단을 불러오지 못했어요'); d=j.data; } }
  catch(e){ box.innerHTML=`<p class="dcv-rl">${esc(e.message)}</p>`; return; }
  const L=d.list, v=d.inv, nw=L.filter(x=>x.isNew).length||((D.schedule.find(x=>x.inv===id)||{}).rn||0), yes=L.filter(x=>x.att==='참석'), no=L.filter(x=>x.att==='불참'), wait=L.filter(x=>!x.at), meal=L.filter(x=>x.meal==='식사함');
