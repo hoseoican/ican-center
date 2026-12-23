@@ -6153,7 +6153,7 @@ function stkNoState(id, g = '') {
  const S = {}, unk = {}, I = {}; let next = 1;
  STK.moves.map((m, i) => ({ m, i })).filter(z => z.m.item === id && (z.m.grp || '') === g).sort((a, b) => String(a.m.date).localeCompare(b.m.date) || a.i - b.i).forEach(({ m }) => {
   const q = Math.abs(+m.qty || 0), nos = m.nos || [];
-  if (m.type === '들어옴' || (m.type === '맞춤' && m.qty > 0)) (nos.length ? nos : Array.from({ length: q }, (_, k) => next + k)).forEach(n => { S[n] = { st: 'wh', m }; I[n] = I[n] || m; next = Math.max(next, n + 1); });
+  if (m.type === '들어옴' || (m.type === '맞춤' && m.qty > 0)) (nos.length ? nos : Array.from({ length: q }, (_, k) => next + k)).forEach(n => { if (!(S[n] && S[n].st === 'out')) S[n] = { st: 'wh', m }; I[n] = I[n] || m; next = Math.max(next, n + 1); });   /* 나감을 들어옴보다 앞 날짜로 적어도(옛 대장 옮길 때) 나간 번호는 나간 채로 */
   else if (m.type === '나감') { if (nos.length) nos.forEach(n => { S[n] = { st: 'out', m }; }); else unk[m.id] = (unk[m.id] || 0) + q; }
   else if (m.type === '회수') { if (nos.length) nos.forEach(n => { S[n] = { st: 'wh', m }; }); else { const k = m.link && unk[m.link] ? m.link : stkWhereLoan(unk, m.where); if (k) unk[k] = Math.max(0, unk[k] - q); } }
   else if (m.type === '소모' || m.type === '분실') { if (nos.length) nos.forEach(n => { S[n] = { st: 'gone', m }; }); else if (m.where) { const k = stkWhereLoan(unk, m.where); if (k) unk[k] = Math.max(0, unk[k] - q); } }
