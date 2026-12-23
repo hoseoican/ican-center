@@ -3232,6 +3232,13 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .ow-k.dk span,.ow-k.dk b small,.ow-k.dk em{color:#4A5634}
 .ow-k.dk .bt-e{background:rgba(255,255,255,.65);color:#3F4B2A}
 .lk-chip.on{background:#E6EBDA;color:#3F4B2A}.lk-chip.on i{background:#8FA170;box-shadow:0 0 0 3px #DCE4CC}
+
+/* 교구 자산 구분 */
+.stk-as{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:999px;background:#E6EAEE;color:#3E5068;font-size:12.5px;font-weight:800;white-space:nowrap}
+.stk-as::before{content:"";width:6px;height:6px;border-radius:2px;background:#5B7189}
+.stk-nm small .stk-as{flex:none}
+.stk-asw{display:grid;gap:8px}
+.stk-r.as{background:linear-gradient(90deg,#EAF0E1 0,#EAF0E1 calc(var(--nmw,40%)),#FBFAF6 calc(var(--nmw,40%) + 60px))}   /* 자산 교구: 노란 공통 바탕 대신 옅은 세이지 */
 </style>
 <script>new MutationObserver(()=>{for(const s of document.querySelectorAll('svg.i:not([aria-hidden]),.ill svg:not([aria-hidden])'))s.setAttribute('aria-hidden','true');for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#6B7D4C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -6088,7 +6095,7 @@ function stkDemo() {
   ['AI 스피커', 2, '대'], ['위즈브릭카', 2, '대'], ['노트북', -1, '대'], ['스파이크 확장 세트', 1, '세트']
  ].map((x, i) => ({ id: 'K' + (i + 1), name: x[0], pj: x[1] < 0 ? '' : pj(x[1]), kind: '반납형', unit: x[2], place: i % 3 ? '지하 3층 창고' : '404호', memo: '', progs: [], serial: x[2] === '대' && x[1] < 0, nby: '', groups: [] }));
  const GT = ['갤럭시 탭 S9', '아이패드 9세대'], GL = [P[0] || '소외지역형', P[1] || 'ANCHOR'];
- Object.assign(items[0], { serial: true, nby: 'pj', groups: GL }); Object.assign(items[2], { nby: 'model', groups: GT }); items[3].serial = true;
+ Object.assign(items[0], { serial: true, nby: 'pj', groups: GL }); Object.assign(items[2], { nby: 'model', groups: GT, asset: true }); items[3].serial = true;
  const pn = n => (progsOf(n).map(p => p.name));
  items.forEach((x, i) => { const L = pn(x.pj); if (L.length) x.progs = [L[i % L.length], ...(i % 2 ? [] : [L[(i + 3) % L.length]])].filter((v, k, a) => v && a.indexOf(v) === k); });
  const d = n => ymd(addDays(today, n)), M = [];
@@ -6221,7 +6228,7 @@ VIEWS.stock = async el => {
  const places = {}; I.forEach(x => Object.entries(C[x.id].out).forEach(([w, n]) => { const p = places[w] = places[w] || { n: 0, items: [], due: '' }; p.n += n; p.items.push({ x, n }); const du = C[x.id].due[w]; if (du && (!p.due || du < p.due)) p.due = du; }));
  const PL = Object.entries(places).sort((a, b) => (a[1].due || '9').localeCompare(b[1].due || '9'));
  const late = PL.filter(([, p]) => p.due && p.due < ymd(today)).length;
- const q = STK.q.trim(), list = stkSort(I).filter(x => (!q || (x.name + x.memo + (x.place || '') + stkOwnerName(x)).includes(q)) && (!STK.place || x.place === STK.place) && (STK.f === 'all' || (STK.f === 'low' ? C[x.id].wh <= 0 : x.kind === STK.f)));
+ const q = STK.q.trim(), list = stkSort(I).filter(x => (!q || (x.name + x.memo + (x.place || '') + stkOwnerName(x)).includes(q)) && (!STK.place || x.place === STK.place) && (STK.f === 'all' || (STK.f === 'low' ? C[x.id].wh <= 0 : STK.f === 'asset' ? !!x.asset : STK.f === 'nonasset' ? !x.asset : x.kind === STK.f)));
  const kpi = (k, n, unit, sub, c, ic) => `<div class="stk-k" style="--c:${c}" data-k="${k}"><span class="stk-kic">${ic}</span><span class="stk-kl">${k}</span><b class="num">${stkNum(n)}<small>${unit}</small></b><span class="stk-ks">${sub}</span></div>`;
  const bar = c => { const t = Math.max(1, c.wh + c.outN + c.gone); return `<span class="stk-bar" aria-hidden="true"><i class="w" style="width:${c.wh / t * 100}%"></i><i class="o" style="width:${c.outN / t * 100}%"></i><i class="g" style="width:${c.gone / t * 100}%"></i></span>`; };
  const log = STK.moves.filter(stkMoveOk).sort((a, b) => String(b.date).localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, 8);
@@ -6243,12 +6250,12 @@ VIEWS.stock = async el => {
   <div class="stk-main"><div class="stk-colL">
    <section class="stk-card stk-list" aria-labelledby="stkLt">
     <div class="stk-ch"><div class="stk-by" role="tablist" aria-label="보는 방법">${[['item', '교구별'], ['prog', '프로그램별']].map(([k, l]) => `<button type="button" role="tab" data-by="${k}" aria-selected="${STK.by === k}">${l}</button>`).join('')}</div><h2 id="stkLt" class="sr">교구 목록</h2><span class="stk-n num">${list.length}종</span><button type="button" class="btn sm stk-cmpb" id="stkCmp">교구 비교</button>
-     <div class="stk-seg" role="radiogroup" aria-label="보기">${[['all', '전체'], ...(STK.pj !== 'all' && stkNeul(STK.pj) ? [] : [['반납형', '반납형'], ['소모형', '소모형']]), ['low', '창고 0']].map(([k, l]) => `<button type="button" role="radio" data-f="${k}" aria-checked="${STK.f === k}">${l}</button>`).join('')}</div>
+     <div class="stk-seg" role="radiogroup" aria-label="보기">${[['all', '전체'], ...(STK.pj !== 'all' && stkNeul(STK.pj) ? [] : [['반납형', '반납형'], ['소모형', '소모형']]), ...(STK.pj === 'all' || STK.pj === '' ? [['asset', '자산'], ['nonasset', '자산 아님']] : []), ['low', '창고 0']].map(([k, l]) => `<button type="button" role="radio" data-f="${k}" aria-checked="${STK.f === k}">${l}</button>`).join('')}</div>
      <label class="stk-pf"><span class="sr">보관 장소</span><select id="stkPl"><option value="">보관 장소 전체</option>${stkPlaces().map(p => `<option ${STK.place === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></label>
      <label class="stk-q"><span class="sr">교구 찾기</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="stkQ" type="search" placeholder="교구 이름 찾기…" value="${esc(STK.q)}" autocomplete="off"></label></div>
     ${STK.by === 'prog' ? stkProgView(list, C) : `<div class="stk-th" aria-hidden="true"><span>교구</span><span>총 보유량</span><span class="o"><i></i>나가 있음</span><span>사라짐</span><span class="w"><i></i>지금 보유</span><span></span></div>
-    <ul class="stk-rows">${list.map(x => { const c = C[x.id]; return `<li><button type="button" class="stk-r${stkCommon(x) ? ' cm' : ''}" data-id="${x.id}" aria-label="${esc(x.name)} 자세히"${(f => f ? ` style="--fc:${PFC[f] || '#8A6D72'}" data-fd="${esc(f)}"` : '')(stkField(x))}>
-      <span class="stk-nm"><b>${esc(x.name)}</b><small>${(f => f ? `<span class="stk-fd" style="--fc:${PFC[f] || '#8A6D72'}">${esc(f)}</span>` : '')(stkField(x))}${stkNeul(x.pj) ? '' : `<span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>`}${x.place ? `<span class="stk-pc">${esc(x.place)}</span>` : ''}${stkCommon(x) ? '<span class="stk-cm">공통 교구</span>' : STK.pj === 'all' ? esc(stkOwnerName(x)) : ''}</small>${(x.progs || []).length ? `<small class="stk-pg">${x.progs.map(n => esc(n.replace(/\s*\[.*$/, ''))).join(' · ')}</small>` : ''}</span>
+    <ul class="stk-rows">${list.map(x => { const c = C[x.id]; return `<li><button type="button" class="stk-r${stkCommon(x) ? ' cm' : ''}${x.asset ? ' as' : ''}" data-id="${x.id}" aria-label="${esc(x.name)} 자세히"${(f => f ? ` style="--fc:${PFC[f] || '#8A6D72'}" data-fd="${esc(f)}"` : '')(stkField(x))}>
+      <span class="stk-nm"><b>${esc(x.name)}</b><small>${(f => f ? `<span class="stk-fd" style="--fc:${PFC[f] || '#8A6D72'}">${esc(f)}</span>` : '')(stkField(x))}${stkNeul(x.pj) ? '' : `<span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>`}${x.asset ? '<span class="stk-as">자산</span>' : ''}${x.place ? `<span class="stk-pc">${esc(x.place)}</span>` : ''}${stkCommon(x) ? '<span class="stk-cm">공통 교구</span>' : STK.pj === 'all' ? esc(stkOwnerName(x)) : ''}</small>${(x.progs || []).length ? `<small class="stk-pg">${x.progs.map(n => esc(n.replace(/\s*\[.*$/, ''))).join(' · ')}</small>` : ''}</span>
       <span class="num t">${stkNum(c.total)}</span><span class="num o">${c.outN ? stkNum(c.outN) : '—'}</span><span class="num g">${c.gone ? stkNum(c.gone) : '—'}</span>
       <span class="stk-tot"><b class="num ${c.wh <= 0 ? 'zero' : ''}">${stkNum(c.wh)}<small>${esc(x.unit)}</small></b>${bar(c)}</span></button>
       <button type="button" class="stk-rq" data-ed="${x.id}" aria-label="${esc(x.name)} 수정">수정</button></li>`; }).join('') || `<li class="stk-em">${STK.items.length ? '조건에 맞는 교구가 없어요' : '아직 등록된 교구가 없어요. 오른쪽 위 「교구 등록」으로 시작해 보세요'}</li>`}</ul>
@@ -6501,6 +6508,7 @@ function stkItemDlg(x, el) {
   <div class="stk-pp"><span class="stk-ppl">쓰는 프로그램<small>여러 개 고를 수 있어요</small></span><div id="siPg" class="stk-ppc"></div></div>
   <label>보관 장소<input id="siL" value="${esc(x.place || (isNew ? STK_PLACES0[0] : ''))}" list="siLs" placeholder="예: 지하 3층 창고…" autocomplete="off" maxlength="40"><datalist id="siLs">${stkPlaces().map(p => `<option value="${esc(p)}">`).join('')}</datalist></label>
   <div class="stk-kinds" role="radiogroup" aria-label="종류" id="siK">${[['반납형', '쓰고 돌려받는 교구 (예: 로봇 · 태블릿)'], ['소모형', '쓰면 없어지는 교구 (예: 재료 · 활동지)']].map(([k, d]) => `<button type="button" role="radio" data-k="${k}" aria-checked="${x.kind === k}"><b>${k}</b><small>${d}</small></button>`).join('')}</div>
+  <div class="stk-asw"><span class="stk-ppl" id="siAl">자산 구분</span><div class="stk-kinds stk-asg" role="radiogroup" aria-labelledby="siAl" id="siA">${[[1, '자산', '자산번호가 붙은 물품 (예: 센터 태블릿)'], [0, '자산 아님', '함께 쓰지만 자산으로 잡지 않는 교구']].map(([k, l, d]) => `<button type="button" role="radio" data-as="${k}" aria-checked="${!!x.asset === !!k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
   <div class="stk-nmw"><span class="stk-ppl">번호로 관리<small>고가 교구는 1번부터 번호를 붙여 몇 번이 어디 있는지 봐요</small></span>
    <div class="stk-gseg" id="siNm" role="radiogroup" aria-label="번호로 관리">${[['', '안 함'], ['one', '한 줄 번호'], ['model', '기종별'], ['pj', '사업단별']].map(([k, l]) => `<button type="button" role="radio" data-nm="${k}" aria-selected="${(stkSerial(x) ? x.nby || 'one' : '') === k}">${l}</button>`).join('')}</div>
    <div id="siGw" class="stk-gw" hidden></div></div>
@@ -6534,6 +6542,7 @@ function stkItemDlg(x, el) {
    W.querySelectorAll('[data-gc]').forEach(b => b.onclick = () => { const r = PG[+b.dataset.gc]; r.on = !r.on; drawG(); });
    W.querySelectorAll('[data-gq]').forEach(e => e.oninput = () => { PG[+e.dataset.gq].qty = Math.max(0, Math.round(+e.value || 0)); }); } };
  md.querySelectorAll('[data-nm]').forEach(b => b.onclick = () => { nm = b.dataset.nm; drawG(); }); drawG();
+ let asset = !!x.asset; md.querySelectorAll('[data-as]').forEach(b => b.onclick = () => { asset = b.dataset.as === '1'; md.querySelectorAll('[data-as]').forEach(y => y.setAttribute('aria-checked', String(y === b))); });
  let kind = x.kind; md.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { kind = b.dataset.k; md.querySelectorAll('[data-k]').forEach(y => y.setAttribute('aria-checked', String(y === b))); }); neul();
  $('form', md).onsubmit = async ev => { ev.preventDefault(); const n = $('#siN', md).value.trim(), E = $('.lf-e', md); if (!n) { E.textContent = '교구 이름을 적어 주세요'; $('#siN', md).focus(); return; }
   if (STK.items.some(y => y !== x && y.name === n && y.pj === $('#siP', md).value)) { E.textContent = '같은 사업단에 같은 이름의 교구가 있어요'; return; }
@@ -6542,7 +6551,7 @@ function stkItemDlg(x, el) {
   if (nm === 'model' && new Set(GS.map(r => r.g)).size !== GS.length) { E.textContent = '같은 이름의 기종이 있어요'; return; }
   const B = $('#siB', md); B.disabled = true; B.textContent = '저장 중…';
   const grouped = nm === 'model' || nm === 'pj', gq = grouped ? GS.filter(r => r.qty > 0).map(r => ({ g: r.g, qty: r.qty })) : null;
-  const v = { name: n, pj: $('#siP', md).value, unit: unit || '개', kind, place: $('#siL', md).value.trim(), progs: [...pick], memo: $('#siM', md).value.trim(), serial: !!nm, nby: grouped ? nm : '', groups: grouped ? GS.map(r => r.g) : [] };
+  const v = { name: n, pj: $('#siP', md).value, unit: unit || '개', kind, asset, place: $('#siL', md).value.trim(), progs: [...pick], memo: $('#siM', md).value.trim(), serial: !!nm, nby: grouped ? nm : '', groups: grouped ? GS.map(r => r.g) : [] };
   const inG = id => (gq || []).forEach(r => STK.moves.push({ id: 'M' + Date.now() + r.g, date: ymd(today), item: id, type: '들어옴', qty: r.qty, where: '', due: '', by: stkMe(), memo: isNew ? '처음 등록' : '추가', grp: r.g, nos: [] }));
   if (HUB.api) { const j = await stkApi('stkItemSave', { ...v, id: isNew ? '' : x.id, qty: grouped ? 0 : Math.max(0, Math.round(+$('#siQ', md).value || 0)), ...(gq ? { gq } : {}) }); if (!j) { B.disabled = false; B.textContent = isNew ? '등록' : '저장'; return; } stkSet(j.data); }
   else if (isNew) { const id = 'K' + Date.now(); STK.items.push({ id, ...v }); inG(id); const q = grouped ? 0 : Math.round(+$('#siQ', md).value || 0); if (q > 0) STK.moves.push({ id: 'M' + Date.now(), date: ymd(today), item: id, type: '들어옴', qty: q, where: '', due: '', by: (AUTH.u || {}).name || '', memo: '처음 등록' }); }
@@ -6558,7 +6567,7 @@ function stkItemDlg(x, el) {
 function stkDetail(id, el) {
  const x = stkItem(id), c = stkCalc(id), SP = stkSerial(x), K = [`<div><span>총 보유량</span><b class="num">${stkNum(c.total)}<small>${esc(x.unit)}</small></b></div>`,`<div class="w"><span>지금 보유</span><b class="num">${stkNum(c.wh)}</b></div>`,`<div class="o"><span>나가 있음</span><b class="num">${stkNum(c.outN)}</b></div>`,`<div class="g"><span>사라짐</span><b class="num">${stkNum(c.gone)}</b></div>`], L = STK.moves.filter(m => m.item === id && (stkPjG(x) == null || (m.grp || '') === stkPjG(x))).sort((a, b) => String(b.date).localeCompare(a.date));
  const { md, close } = labDlg(x.name, `<div class="stk-dt">
-  <p class="stk-dm">${stkNeul(x.pj) ? '' : `<span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>`}${x.place ? `<span class="stk-pc">${esc(x.place)}</span>` : ''}${esc(stkOwnerName(x, true))}${x.memo ? ` · ${esc(x.memo)}` : ''}</p>
+  <p class="stk-dm">${stkNeul(x.pj) ? '' : `<span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>`}${x.asset ? '<span class="stk-as">자산</span>' : ''}${x.place ? `<span class="stk-pc">${esc(x.place)}</span>` : ''}${esc(stkOwnerName(x, true))}${x.memo ? ` · ${esc(x.memo)}` : ''}</p>
   ${SP ? `<div class="stk-dsplit"><div class="stk-dL"><div class="stk-dk two">${K[0]}${K[1]}</div>${stkBoard(id, true)}</div><div class="stk-dR"><div class="stk-dk two">${K[2]}${K[3]}</div>` : `<div class="stk-dk">${K.join('')}</div>`}
   ${(LO => LO.length ? `<h3>나가 있는 곳</h3><ul class="stk-ol">${LO.map(l => `<li class="${stkLoanCls(l)}"><button type="button" data-dl="${l.m.id}"><span class="stk-olw"><span class="stk-olt"><b>${esc(l.m.where)}</b><i class="stk-mgr">담당 ${esc(l.m.by || '—')}</i></span>${l.m.to ? `<small>받는 사람 ${esc(l.m.to)}</small>` : ''}${(z => stkNoChips(id, z.nos, 6, z.g) + (z.unk ? `<small class="stk-unk1">번호 미정 ${z.unk}${esc(x.unit)}</small>` : ''))(stkLoanNos(l))}</span>
    <span class="stk-old"><small>쓰는 기간</small><b class="num">${esc(fmtDate(l.start))} ~ ${l.due ? esc(fmtDate(l.due)) : '—'}</b>${l.due ? `<em>${esc(l.req ? stkLoanSt(l) : stkDday(l.due))}</em>` : ''}</span>
