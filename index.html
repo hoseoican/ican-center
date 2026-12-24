@@ -3239,6 +3239,17 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-ca
 .stk-nm small .stk-as{flex:none}
 .stk-asw{display:grid;gap:8px}
 .stk-r.as{background:linear-gradient(90deg,#EAF0E1 0,#EAF0E1 calc(var(--nmw,40%)),#FBFAF6 calc(var(--nmw,40%) + 60px))}   /* 자산 교구: 노란 공통 바탕 대신 옅은 세이지 */
+
+/* 사업단 운영센터에서 받은 교구 재고(읽기만) */
+.stk-lkh{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:8px 6px 2px;font-size:13.5px;color:var(--mute)}
+.stk-lkh b{color:var(--ink);font-size:14.5px}
+.stk-lkb{padding:2px 10px;border-radius:999px;background:#E6EAEE;color:#3E5068;font-weight:800;font-size:12.5px}
+.stk-lkh a{margin-left:auto;font-weight:700;color:#4A5E75}
+.stk-r.lk{cursor:default;background:linear-gradient(90deg,#EEF1F4 0,#EEF1F4 40%,var(--card) calc(40% + 60px))}
+.stk-r.lk:hover{transform:none}
+.stk-rq.lk{visibility:hidden}
+.stk-r.lk .stk-nm b{color:var(--ink)}
+.stk-lks{padding:1px 8px;border-radius:7px;background:#FBE6DF;color:#A83A1E;font-weight:800}
 </style>
 <script>new MutationObserver(()=>{for(const s of document.querySelectorAll('svg.i:not([aria-hidden]),.ill svg:not([aria-hidden])'))s.setAttribute('aria-hidden','true');for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#6B7D4C"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -6108,9 +6119,13 @@ function stkDemo() {
  mv(-1, 'K7', '나감', 4, '김하늘 강사', d(30), '최수지', [3, 4, 7, 8]); mv(-8, 'K7', '나감', 2, '신방초등학교', d(-2), '용미지', [5, 6]); mv(-9, 'K8', '나감', 3, '천안신당초등학교', d(-1), '최수지');
  return { items, moves: M };
 }
-async function stkLoad(force) { if (STK.items && !force) return; if (!HUB.api) { const d = stkDemo(); STK.items = d.items; STK.moves = d.moves; return; }
+async function stkLoad(force) { if (STK.items && !force) return; if (!HUB.api) { const d = stkDemo(); STK.items = d.items; STK.moves = d.moves; STK.linked = stkLinkDemo(); return; }
  const j = await stkApi('stkList', {}); if (j) stkSet(j.data); else { STK.items = STK.items || []; STK.moves = STK.moves || []; } }
-const stkSet = d => { STK.items = (d && d.items) || []; STK.moves = (d && d.moves) || []; if (HUB.api) try { sessionStorage.setItem('ican-stk', JSON.stringify({ api: HUB.api, d: { items: STK.items, moves: STK.moves } })); } catch (e) {} };
+const stkSet = d => { STK.items = (d && d.items) || []; STK.moves = (d && d.moves) || []; STK.linked = (d && d.linked) || []; if (HUB.api) try { sessionStorage.setItem('ican-stk', JSON.stringify({ api: HUB.api, d: { items: STK.items, moves: STK.moves, linked: STK.linked } })); } catch (e) {} };
+/* 사업단 운영센터가 보낸 교구 재고(읽기만, 숫자는 운영센터 「교구 관리 > 재고」에서 고침) */
+function stkLinkDemo() { const pj = (projects().find(p => /소외지역형/.test(p.name)) || {}).name; if (!pj) return [];
+ return [{ pj, at: ymd(today) + ' 09:30', src: '운영센터', site: '', items: [['코딩 로봇 키트', 1, 60, 18, 0, 42, 20], ['태블릿', 1, 40, 12, 1, 27, 30], ['보드게임 세트', 1, 12, 4, 0, 8, 10], ['만들기 재료 꾸러미', 0, 300, 0, 120, 180, 90], ['강사용 교구 상자', 1, 16, 6, 0, 10, 4]].map(([name, back, own, out, gone, left, need]) => ({ name, back: !!back, own, out, gone, lost: back ? gone : 0, left, need, short: Math.max(0, need - left), progs: [] })) }]; }
+const stkLinkedNow = () => (STK.linked || []).filter(g => STK.pj === 'all' || g.pj === STK.pj);
 /* 교구대장을 다시 열 때: 마지막으로 받은 목록을 바로 보여 주고, 서버 목록은 뒤에서 받아 바뀐 게 있을 때만 다시 그림 */
 const stkCached = () => { try { const o = JSON.parse(sessionStorage.getItem('ican-stk') || 'null'); return o && o.api === HUB.api && o.d ? o.d : null; } catch (e) { return null; } };
 function stkBgRefresh(el) { if (!HUB.api || STK.bg) return; STK.bg = true; const sig = JSON.stringify([STK.items, STK.moves]);
@@ -6227,12 +6242,13 @@ const stkPjName = n => n ? ((String(n).match(/\(([^)]+)\)\s*$/) || [])[1] || pjS
 const stkNum = n => (+n || 0).toLocaleString('ko-KR');
 
 VIEWS.stock = async el => {
- if (!STK.items && HUB.api) { const c = stkCached(); if (c) { STK.items = c.items || []; STK.moves = c.moves || []; } }
+ if (!STK.items && HUB.api) { const c = stkCached(); if (c) { STK.items = c.items || []; STK.moves = c.moves || []; STK.linked = c.linked || []; } }
  if (!STK.items) { el.innerHTML = '<div class="stk"><p class="stk-ld">교구대장을 불러오는 중…</p></div>'; await stkLoad(); STK.fresh = true; setTimeout(() => { STK.fresh = false; }, 60000); }
  else if (HUB.api && !STK.fresh) { STK.fresh = true; setTimeout(() => { STK.fresh = false; }, 60000); stkBgRefresh(el); }
  if (!el.isConnected || !(location.hash || '').startsWith('#stock')) return;
  const P = projects().filter(p => p.go === 'here'), I = STK.items.filter(stkItemOk), C = Object.fromEntries(I.map(x => [x.id, stkCalc(x.id)]));
- const sum = k => I.reduce((s, x) => s + C[x.id][k], 0), month = ymd(today).slice(0, 7);
+ const LK = STK.by === 'prog' ? [] : stkLinkedNow(), LKs = { total: 'own', wh: 'left', outN: 'out' };
+ const sum = k => I.reduce((s, x) => s + C[x.id][k], 0) + (LKs[k] ? LK.reduce((a, g) => a + g.items.reduce((b, it) => b + (+it[LKs[k]] || 0), 0), 0) : 0), month = ymd(today).slice(0, 7);
  const places = {}; I.forEach(x => Object.entries(C[x.id].out).forEach(([w, n]) => { const p = places[w] = places[w] || { n: 0, items: [], due: '' }; p.n += n; p.items.push({ x, n }); const du = C[x.id].due[w]; if (du && (!p.due || du < p.due)) p.due = du; }));
  const PL = Object.entries(places).sort((a, b) => (a[1].due || '9').localeCompare(b[1].due || '9'));
  const late = PL.filter(([, p]) => p.due && p.due < ymd(today)).length;
@@ -6251,7 +6267,7 @@ VIEWS.stock = async el => {
     : `<button type="button" class="stk-alarm calm" id="stkAlarm"><span class="stk-ab" aria-hidden="true"></span><b>${W.length ? `반납 확인 기다림 ${W.length}건` : '반납 늦은 교구 없음'}</b><span>내가 빌린 교구 보기</span></button>`; })()}
   <div class="stk-tabs" role="tablist" aria-label="사업단"><span class="stk-thumb" aria-hidden="true"></span>${[{ name: 'all', c: '#8E1B3A' }, ...P, { name: '', c: '#6E6368' }].map(p => { const n = p.name === 'all' ? STK.items.length : STK.items.filter(x => p.name === '' ? stkCommon(x) : stkOwns(x, p.name)).length; return `<button type="button" role="tab" class="stk-tab" data-pj="${esc(p.name)}" style="--c:${p.c}" aria-selected="${STK.pj === p.name}"><i aria-hidden="true"></i>${p.name === 'all' ? '전체' : p.name === '' ? '공통 교구' : esc(stkPjName(p.name))}<b class="num">${n}</b></button>`; }).join('')}</div></div>
   <section class="stk-kpis" aria-label="요약">
-   ${kpi('총 보유량', sum('total'), '개', `품목 ${I.length}종`, '#8E1B3A', '<svg viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></svg>')}
+   ${kpi('총 보유량', sum('total'), '개', `품목 ${I.length + LK.reduce((a, g) => a + g.items.length, 0)}종`, '#8E1B3A', '<svg viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></svg>')}
    ${kpi('지금 보유', sum('wh'), '개', '창고에 있어 바로 쓸 수 있어요', '#8E1B3A', '<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M8 20v-6h8v6"/></svg>')}
    ${kpi('밖에 나가 있음', sum('outN'), '개', `${PL.length}곳${late ? ` · <em>회수 늦음 ${late}곳</em>` : ''}`, '#2F6FCF', '<svg viewBox="0 0 24 24"><path d="M5 12h12M13 6l6 6-6 6"/></svg>')}
   </section>
@@ -6266,7 +6282,12 @@ VIEWS.stock = async el => {
       <span class="stk-nm"><b>${esc(x.name)}</b><small>${(f => f ? `<span class="stk-fd" style="--fc:${PFC[f] || '#8A6D72'}">${esc(f)}</span>` : '')(stkField(x))}${stkNeul(x.pj) ? '' : `<span class="stk-kd ${x.kind === '소모형' ? 'c' : ''}">${x.kind}</span>`}${x.asset ? '<span class="stk-as">자산</span>' : ''}${x.place ? `<span class="stk-pc">${esc(x.place)}</span>` : ''}${stkCommon(x) ? '<span class="stk-cm">공통 교구</span>' : STK.pj === 'all' ? esc(stkOwnerName(x)) : ''}</small>${(x.progs || []).length ? `<small class="stk-pg">${x.progs.map(n => esc(n.replace(/\s*\[.*$/, ''))).join(' · ')}</small>` : ''}</span>
       <span class="num t">${stkNum(c.total)}</span><span class="num o">${c.outN ? stkNum(c.outN) : '—'}</span><span class="num g">${c.gone ? stkNum(c.gone) : '—'}</span>
       <span class="stk-tot"><b class="num ${c.wh <= 0 ? 'zero' : ''}">${stkNum(c.wh)}<small>${esc(x.unit)}</small></b>${bar(c)}</span></button>
-      <button type="button" class="stk-rq" data-ed="${x.id}" aria-label="${esc(x.name)} 수정">수정</button></li>`; }).join('') || `<li class="stk-em">${STK.items.length ? '조건에 맞는 교구가 없어요' : '아직 등록된 교구가 없어요. 오른쪽 위 「교구 등록」으로 시작해 보세요'}</li>`}</ul>
+      <button type="button" class="stk-rq" data-ed="${x.id}" aria-label="${esc(x.name)} 수정">수정</button></li>`; }).join('') || (LK.length ? '' : `<li class="stk-em">${STK.items.length ? '조건에 맞는 교구가 없어요' : '아직 등록된 교구가 없어요. 오른쪽 위 「교구 등록」으로 시작해 보세요'}</li>`)}
+    ${LK.map(g => { const its = g.items.filter(it => (!q || it.name.includes(q)) && (STK.f === 'all' || (STK.f === 'low' ? it.left <= 0 : STK.f === '반납형' ? it.back : STK.f === '소모형' ? !it.back : false))); if (!its.length) return '';
+     return `<li class="stk-lkh"><span class="stk-lkb">운영센터에서 받음</span><b>${esc(stkPjName(g.pj))}</b><span class="num">${esc(String(g.at || '').slice(5).replace('-', '.'))} 기준</span>${g.site ? `<a href="${esc(g.site)}#kitm" target="_blank" rel="noopener">운영센터에서 고치기</a>` : ''}</li>`
+      + its.map(it => { const t = Math.max(1, it.left + it.out + it.gone); return `<li><div class="stk-r lk" role="group" aria-label="${esc(it.name)} · 운영센터에서 받음"><span class="stk-nm"><b>${esc(it.name)}</b><small><span class="stk-kd ${it.back ? '' : 'c'}">${it.back ? '반납형' : '소모형'}</span><span class="stk-pc">${esc(stkPjName(g.pj))}</span>${it.short ? `<span class="stk-lks">부족 ${it.short}</span>` : ''}</small></span>
+       <span class="num t">${stkNum(it.own)}</span><span class="num o">${it.out ? stkNum(it.out) : '—'}</span><span class="num g">${it.gone ? stkNum(it.gone) : '—'}</span>
+       <span class="stk-tot"><b class="num ${it.left <= 0 ? 'zero' : ''}">${stkNum(it.left)}<small>개</small></b><span class="stk-bar" aria-hidden="true"><i class="w" style="width:${it.left / t * 100}%"></i><i class="o" style="width:${it.out / t * 100}%"></i><i class="g" style="width:${it.gone / t * 100}%"></i></span></span></div><span class="stk-rq lk" aria-hidden="true"></span></li>`; }).join(''); }).join('')}</ul>
     <p class="stk-lg" aria-hidden="true"><span><i class="w"></i>지금 보유</span><span><i class="o"></i>나가 있음</span><span><i class="g"></i>사라짐</span></p>`}
    </section>
    ${LH.cal}
